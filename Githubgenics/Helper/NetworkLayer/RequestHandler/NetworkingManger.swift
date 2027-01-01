@@ -10,6 +10,7 @@ import UIKit
 
 class NetworkingManger {
     static let shared = NetworkingManger()
+    private let decodingQueue = DispatchQueue(label: "comm.product.Genics.network.decoding", qos: .userInitiated)
     let afSession: Session = {
         let networkLogger = NetworkLogger()
         let interceptor = RequestIntercptor()
@@ -18,19 +19,23 @@ class NetworkingManger {
             eventMonitors: [networkLogger])
     }()
     
-    func performRequest<T: Decodable>(dataModel: T.Type, requestData: URLRequestConvertible, pagination isPaginating: Bool = false, completion: @escaping (Result<T, Error>) -> Void) {
-        DispatchQueue.global(qos: .background).asyncAfter(deadline: .now() + (isPaginating ? 0.5 : 0)) {
-            self.afSession.request(requestData)
-                .validate(statusCode: 200...300)
-                .responseDecodable(of: T.self, completionHandler: { response in
+    func performRequest<T: Decodable>(
+        dataModel: T.Type,
+        requestData: URLRequestConvertible,
+        pagination isPaginating: Bool = false,
+        completion: @escaping (Result<T, Error>) -> Void
+    ) {
+        self.afSession.request(requestData)
+            .validate(statusCode: 200...300)
+            .responseDecodable(of: T.self, queue: decodingQueue) { response in
+                DispatchQueue.main.async {
                     switch response.result {
-                    case .success(_):
-                        guard let value = response.value else {return}
+                    case .success(let value):
                         completion(.success(value))
                     case .failure(let error):
                         completion(.failure(error))
                     }
-                })
-        }
+                }
+            }
     }
 }

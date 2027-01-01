@@ -33,9 +33,9 @@ class CustomFailScreen: UIView {
 }
 extension UIViewController {
     private struct Holder {
-        static var myComputedProperty: CustomFailScreen?
+        static weak var myComputedProperty: CustomFailScreen?
     }
-   var customFailureView: CustomFailScreen? {
+    var customFailureView: CustomFailScreen? {
         get {
             return Holder.myComputedProperty
         }

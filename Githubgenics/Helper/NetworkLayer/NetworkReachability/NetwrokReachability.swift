@@ -33,29 +33,33 @@ class GitNetwrokReachability {
     }()
     
     func startNetworkMonitoring() {
-        reachabilityManager?.startListening { status in
+        reachabilityManager?.startListening { [weak self] status in
             switch status {
             case .notReachable:
-                self.showOfflineAlert()
+                self?.showOfflineAlert()
             case .reachable(.cellular):
-                self.dismissOfflineAlert()
+                self?.dismissOfflineAlert()
             case .reachable(.ethernetOrWiFi):
-                self.dismissOfflineAlert()
+                self?.dismissOfflineAlert()
             case .unknown:
                 AppLogger.network.debug("Network reachability state unknown")
             }
         }
     }
+
+    func stopNetworkMonitoring() {
+        reachabilityManager?.stopListening()
+    }
     
     func retryOnce() {
-        reachabilityManager?.startListening { status in
+        reachabilityManager?.startListening { [weak self] status in
             switch status {
             case .notReachable:
-                self.show()
+                self?.show()
             case .reachable(.cellular):
-                self.dismissOfflineAlert()
+                self?.dismissOfflineAlert()
             case .reachable(.ethernetOrWiFi):
-                self.dismissOfflineAlert()
+                self?.dismissOfflineAlert()
             case .unknown:
                 AppLogger.network.debug("Network reachability state unknown")
             }

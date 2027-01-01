@@ -96,30 +96,30 @@ extension BookmarksViewController: UITableViewDelegate , UITableViewDataSource {
     }
     func tableView( _ tableView: UITableView, contextMenuConfigurationForRowAt indexPath: IndexPath, point: CGPoint) -> UIContextMenuConfiguration? {
         let identifier = "\(String(describing: index))" as NSString
-        return UIContextMenuConfiguration( identifier: identifier, previewProvider: nil) { _ in
+        return UIContextMenuConfiguration( identifier: identifier, previewProvider: nil) { [weak self] _ in
             switch indexPath.section {
             case 0:
                 let safariAction = UIAction(
                     title: Titles.urlTitle,
-                    image: UIImage(systemName: "link")) { _ in
-                    self.openUserInSafari(indexPath: indexPath)
+                    image: UIImage(systemName: "link")) { [weak self] _ in
+                    self?.openUserInSafari(indexPath: indexPath)
                 }
                 let shareAction = UIAction(
                     title: Titles.share,
-                    image: UIImage(systemName: "square.and.arrow.up")) { _ in
-                    self.shareUser(indexPath: indexPath)
+                    image: UIImage(systemName: "square.and.arrow.up")) { [weak self] _ in
+                    self?.shareUser(indexPath: indexPath)
                 }
                 return UIMenu(title: "", image: nil, children: [safariAction, shareAction])
             default:
                 let safariAction = UIAction(
                     title: Titles.urlTitle,
-                    image: UIImage(systemName: "link")) { _ in
-                    self.openRepoInSafari(indexPath: indexPath)
+                    image: UIImage(systemName: "link")) { [weak self] _ in
+                    self?.openRepoInSafari(indexPath: indexPath)
                 }
                 let shareAction = UIAction(
                     title: Titles.share,
-                    image: UIImage(systemName: "square.and.arrow.up")) { _ in
-                    self.shareRepo(indexPath: indexPath)
+                    image: UIImage(systemName: "square.and.arrow.up")) { [weak self] _ in
+                    self?.shareRepo(indexPath: indexPath)
                 }
                 return UIMenu(title: "", image: nil, children: [safariAction, shareAction])
             }

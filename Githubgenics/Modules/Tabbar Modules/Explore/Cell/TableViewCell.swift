@@ -27,25 +27,6 @@ class TableViewCell: UITableViewCell {
                 CustomViews.shared.showAlert(message: error.localizedDescription, title: "Error")
             }
         }
-        NetworkingManger.shared.performRequest(dataModel: Repositories.self, requestData: GitRequestRouter.gitPublicRepositories(1, "language:Dart")) { [weak self] (result) in
-            switch result {
-            case .success(let result):
-                self?.bestPython = result.items
-                self?.collectionView.reloadData()
-            case .failure(let error):
-                CustomViews.shared.showAlert(message: error.localizedDescription, title: "Error")
-            }
-        }
-        NetworkingManger.shared.performRequest(dataModel: Repositories.self, requestData: GitRequestRouter.gitPublicRepositories(1, "language:Java")) { [weak self] (result) in
-            switch result {
-            case .success(let result):
-                self?.bestJavaScript = result.items
-                self?.collectionView.reloadData()
-            case .failure(let error):
-                CustomViews.shared.showAlert(message: error.localizedDescription, title: "Error")
-            }
-        }
-        
     }
     
     override func setSelected(_ selected: Bool, animated: Bool) {

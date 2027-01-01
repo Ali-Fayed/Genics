@@ -67,20 +67,19 @@ class LoginViewController: CommonViews {
         // vibaration when sign in
         HapticsManger.shared.selectionVibrate(for: .medium)
         let sheet = UIAlertController(title: "", message: Titles.makeSure , preferredStyle: .actionSheet)
-        sheet.addAction(UIAlertAction(title: Titles.signInWithGithubTitle, style: .default, handler: {_ in
-            // call authentication method
-            self.getGitHubAccessToken ()
+        sheet.addAction(UIAlertAction(title: Titles.signInWithGithubTitle, style: .default, handler: { [weak self] _ in
+            self?.getGitHubAccessToken()
         }))
         
         // sheet alert between guest and authenticated member
-        sheet.addAction(UIAlertAction(title: Titles.guestModeTitle , style: .default, handler: {_ in
+        sheet.addAction(UIAlertAction(title: Titles.guestModeTitle , style: .default, handler: { [weak self] _ in
+            guard let self else { return }
             let alert = UIAlertController(title: "", message: Titles.byContinue , preferredStyle: .alert)
             alert.view.tintColor = UIColor.black
-            let action = UIAlertAction(title: Titles.continueLabel, style: .default) {_ in
-
+            let action = UIAlertAction(title: Titles.continueLabel, style: .default) { [weak self] _ in
                 let tabBarView = TabBarViewController.instaintiate(on: .tabBarView)
                 tabBarView.modalPresentationStyle = .fullScreen
-                self.navigationController?.pushViewController(tabBarView, animated: true)
+                self?.navigationController?.pushViewController(tabBarView, animated: true)
             }
             action.setValue(UIColor(named: "Color"), forKey: "titleTextColor")
             alert.addAction(action)

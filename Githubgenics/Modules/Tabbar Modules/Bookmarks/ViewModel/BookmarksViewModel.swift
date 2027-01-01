@@ -80,19 +80,19 @@ class BookmarksViewModel {
 }
     
     func deleteAndFetchUsers(at indexPath: IndexPath , tableView: UITableView, conditionLabel: UILabel) {
-        let item = getUsersViewModel(at: indexPath)
-        DataBaseManger().delete(returnType: UsersDataBase.self, delete: item)
-        DataBaseManger().fetch(returnType: UsersDataBase.self) { (users) in
-            self.bookmarkedUsers = users
+        guard let item = bookmarkedUsers[safe: indexPath.row] else { return }
+        DataBaseManger.shared.delete(returnType: UsersDataBase.self, delete: item)
+        DataBaseManger.shared.fetch(returnType: UsersDataBase.self) { [weak self] (users) in
+            self?.bookmarkedUsers = users
         }
         noBookmarksState(tableView: tableView, conditionLabel: conditionLabel)
     }
     
     func deleteAndFetchRepos(at indexPath: IndexPath , tableView: UITableView, conditionLabel: UILabel) {
-        let item = savedRepositories[indexPath.row]
-        DataBaseManger().delete(returnType: SavedRepositories.self, delete: item)
-        DataBaseManger().fetch(returnType: SavedRepositories.self) { (repos) in
-            self.savedRepositories = repos
+        guard let item = savedRepositories[safe: indexPath.row] else { return }
+        DataBaseManger.shared.delete(returnType: SavedRepositories.self, delete: item)
+        DataBaseManger.shared.fetch(returnType: SavedRepositories.self) { [weak self] (repos) in
+            self?.savedRepositories = repos
         }
         noBookmarksState(tableView: tableView, conditionLabel: conditionLabel)
     }

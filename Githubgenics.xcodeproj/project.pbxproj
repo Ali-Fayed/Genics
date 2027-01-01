@@ -10,6 +10,7 @@
 		0DBD8AD0B11390F4B46A1C79 /* CoreDataStorageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 425EDB81E0000939D0B9AB88 /* CoreDataStorageTests.swift */; };
 		1236590A0BED2B0471B7DB77 /* GitRequestRouterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2CEDC1FEB9BD04A54A4AB8C /* GitRequestRouterTests.swift */; };
 		1EE0BDE24250F4957F02A044 /* SecurityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF136A2E0F2620FCD446401F /* SecurityTests.swift */; };
+		2C0BDD62B638BE8D97F42718 /* PerformanceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBC9E46CFAF3FEF12579F70D /* PerformanceTests.swift */; };
 		4C922974E97E891B828B592A /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0C00FFDBDEAB69966CB85437 /* Foundation.framework */; };
 		4E32D8F477D7CF1C5E637AAD /* Pods_Githubgenics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6C956E6BB032E64279D0C86D /* Pods_Githubgenics.framework */; };
 		5028D5D4BE9BD9AB367EF9A3 /* KeychainAndTokenTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E80F396354B2D4D252F3691C /* KeychainAndTokenTests.swift */; };
@@ -321,6 +322,7 @@
 		EAFD8FCE26006A6B008ABA1E /* Issues.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = Issues.storyboard; sourceTree = "<group>"; };
 		EAFD8FD126006B92008ABA1E /* Issues.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Issues.swift; sourceTree = "<group>"; };
 		EAFD8FD526008AE2008ABA1E /* GithubViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GithubViewController.swift; sourceTree = "<group>"; };
+		EBC9E46CFAF3FEF12579F70D /* PerformanceTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PerformanceTests.swift; sourceTree = "<group>"; };
 		F2CEDC1FEB9BD04A54A4AB8C /* GitRequestRouterTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GitRequestRouterTests.swift; sourceTree = "<group>"; };
 		F775D8AAAF1809213AA01523 /* Pods-GithubgenicsTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-GithubgenicsTests.debug.xcconfig"; path = "Target Support Files/Pods-GithubgenicsTests/Pods-GithubgenicsTests.debug.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -1487,6 +1489,7 @@
 				452F107843AB4C24309FD110 /* LocalizationAndConfigTests.swift */,
 				0DE98A0D8D0B800F1078F232 /* SafetyTests.swift */,
 				CF136A2E0F2620FCD446401F /* SecurityTests.swift */,
+				EBC9E46CFAF3FEF12579F70D /* PerformanceTests.swift */,
 			);
 			name = GithubgenicsTests;
 			path = GithubgenicsTests;
@@ -1683,6 +1686,7 @@
 				F113CC1C8D100574C464C881 /* LocalizationAndConfigTests.swift in Sources */,
 				CACF306B7423E119C5E983E5 /* SafetyTests.swift in Sources */,
 				1EE0BDE24250F4957F02A044 /* SecurityTests.swift in Sources */,
+				2C0BDD62B638BE8D97F42718 /* PerformanceTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

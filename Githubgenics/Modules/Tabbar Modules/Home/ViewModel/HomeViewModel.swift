@@ -99,10 +99,10 @@ class HomeViewModel {
         viewController.present(repoVC, animated: true)
     }
     func handleDelete (at indexPath: IndexPath) {
-        let item = getSearchHistoryCellViewModel(at: indexPath)
+        guard let item = searchHistory[safe: indexPath.row] else { return }
         DataBaseManger.shared.delete(returnType: SearchHistory.self, delete: item)
-        DataBaseManger.shared.fetch(returnType: SearchHistory.self) { (history) in
-            self.searchHistory = history
+        DataBaseManger.shared.fetch(returnType: SearchHistory.self) { [weak self] (history) in
+            self?.searchHistory = history
         }
     }
 }

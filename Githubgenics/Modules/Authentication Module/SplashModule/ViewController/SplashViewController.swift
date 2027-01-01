@@ -35,13 +35,14 @@ class SplashViewController: CommonViews {
     }
     
     func handleAnimation() {
-        DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2) { [weak self] in
+            guard let self else { return }
             if self.isLoggedIn {
                 let tabBarView = TabBarViewController.instaintiate(on: .tabBarView)
-                    self.navigationController?.pushViewController(tabBarView, animated: true)
+                self.navigationController?.pushViewController(tabBarView, animated: true)
             } else {
                 let loginView = LoginViewController.instaintiate(on: .loginView)
-                    self.navigationController?.pushViewController(loginView, animated: true)
+                self.navigationController?.pushViewController(loginView, animated: true)
             }
         }
     }

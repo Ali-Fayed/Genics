@@ -55,25 +55,26 @@ class HomeViewController: CommonViews {
 //MARK: - SearchBar
 extension HomeViewController: UISearchBarDelegate {
     func searchBarTextDidBeginEditing(_ searchBar: UISearchBar) {
-        DispatchQueue.main.async { [self] in
+        DispatchQueue.main.async { [weak self] in
+            guard let self else { return }
             self.searchHistoryTableView.reloadData()
-            if searchController.searchBar.text?.isEmpty == true {
-                homeTableView.isHidden = true
-                searchOptionsTableView.isHidden = true
-                reloadTableViewData(tableView: self.searchHistoryTableView, tableView1: self.searchOptionsTableView, tableView2: nil)
+            if self.searchController.searchBar.text?.isEmpty == true {
+                self.homeTableView.isHidden = true
+                self.searchOptionsTableView.isHidden = true
+                self.reloadTableViewData(tableView: self.searchHistoryTableView, tableView1: self.searchOptionsTableView, tableView2: nil)
 
-                switch viewModel.searchHistory.isEmpty {
+                switch self.viewModel.searchHistory.isEmpty {
                 case true:
-                    searchHistoryTableView.isHidden = true
-                    conditionLabel.isHidden = false
+                    self.searchHistoryTableView.isHidden = true
+                    self.conditionLabel.isHidden = false
                 default:
-                    searchHistoryTableView.isHidden = false
-                    conditionLabel.isHidden = true
+                    self.searchHistoryTableView.isHidden = false
+                    self.conditionLabel.isHidden = true
                 }
             } else {
-                homeTableView.isHidden = true
-                searchHistoryTableView.isHidden = true
-                searchOptionsTableView.isHidden = false
+                self.homeTableView.isHidden = true
+                self.searchHistoryTableView.isHidden = true
+                self.searchOptionsTableView.isHidden = false
             }
         }
     }

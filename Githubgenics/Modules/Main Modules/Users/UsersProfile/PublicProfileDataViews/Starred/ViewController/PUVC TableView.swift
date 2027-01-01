@@ -51,23 +51,22 @@ extension PublicStarredViewController : UITableViewDataSource , UITableViewDeleg
     
     func tableView( _ tableView: UITableView, contextMenuConfigurationForRowAt indexPath: IndexPath, point: CGPoint) -> UIContextMenuConfiguration? {
         let identifier = "\(String(describing: index))" as NSString
-        return UIContextMenuConfiguration( identifier: identifier, previewProvider: nil) { _ in
+        return UIContextMenuConfiguration( identifier: identifier, previewProvider: nil) { [weak self] _ in
             
-            let bookmarkAction = UIAction(title: "Bookmark", image: UIImage(systemName: "bookmark.fill")) { _ in
-                self.viewModel.saveRepoToBookmarks(at: indexPath)
+            let bookmarkAction = UIAction(title: "Bookmark", image: UIImage(systemName: "bookmark.fill")) { [weak self] _ in
+                self?.viewModel.saveRepoToBookmarks(at: indexPath)
             }
             
             let safariAction = UIAction(
                 title: Titles.openInSafari,
-                image: UIImage(systemName: "link")) { _ in
-                self.openInSafari(indexPath: indexPath)
+                image: UIImage(systemName: "link")) { [weak self] _ in
+                self?.openInSafari(indexPath: indexPath)
             }
             
             let shareAction = UIAction(
                 title: Titles.share,
-                image: UIImage(systemName: "square.and.arrow.up")) { _ in
-                self.share(indexPath: indexPath)
-
+                image: UIImage(systemName: "square.and.arrow.up")) { [weak self] _ in
+                self?.share(indexPath: indexPath)
             }
             
             return UIMenu(title: "", image: nil, children: [safariAction, bookmarkAction, shareAction])

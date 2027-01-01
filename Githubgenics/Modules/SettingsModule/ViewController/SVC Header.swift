@@ -15,7 +15,8 @@ class HeaderView: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        NetworkingManger.shared.afSession.request(GitRequestRouter.gitAuthenticatedUser).responseJSON { (response) in
+        NetworkingManger.shared.afSession.request(GitRequestRouter.gitAuthenticatedUser).responseJSON { [weak self] (response) in
+            guard let self else { return }
             switch response.result {
             case .success(let responseJSON) :
                 let recievedJson = JSON(responseJSON)
@@ -28,7 +29,6 @@ class HeaderView: UIViewController {
             case .failure(let error):
                 AppLogger.network.error("Failed to load authenticated user header: \(error.localizedDescription, privacy: .public)")
             }
-            
         }
     }
 }
