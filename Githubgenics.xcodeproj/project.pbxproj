@@ -16,29 +16,6 @@
 		3F14035CBF18692571925056 /* CoordinatorKit in Frameworks */ = {isa = PBXBuildFile; productRef = CFA965BC4CF7086EA1F8C945 /* CoordinatorKit */; };
 		03F466DC38BA61D88EC02E91 /* IQKeyboardManagerSwift in Frameworks */ = {isa = PBXBuildFile; productRef = F22C3EDFE22394FE7088740B /* IQKeyboardManagerSwift */; };
 		211AA3D922246EF4589D7C29 /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = F4CEE32E7D8C0D8C48E4EA07 /* Lottie */; };
-		32B0240E2AAEF77313D2389F /* RxSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 978BF64E7D3FDCFC925639CA /* RxSwift */; };
-		4C922974E97E891B828B592A /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0C00FFDBDEAB69966CB85437 /* Foundation.framework */; };
-/* End PBXContainerItemProxy section */
-
-/* Begin PBXFileReference section */
-		0C00FFDBDEAB69966CB85437 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
-		0E8613B7E9F3950CFB178406 /* Shared.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = Shared.xcconfig; sourceTree = "<group>"; };
-		15C9BCB853FCF8F80CE4B75B /* Release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = Release.xcconfig; sourceTree = "<group>"; };
-		3B8B310E849158F2A7205052 /* GithubgenicsTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GithubgenicsTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		47F4BD3ED586E600650DEBCE /* Debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = Debug.xcconfig; sourceTree = "<group>"; };
-		4A86EB0BFD5E6B92B89366F6 /* Tests.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = Tests.xcconfig; sourceTree = "<group>"; };
-		EA566FE525927B9D00596E6A /* Githubgenics.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Githubgenics.app; sourceTree = BUILT_PRODUCTS_DIR; };
-/* End PBXFileReference section */
-
-/* Begin PBXFrameworksBuildPhase section */
-		382DA9BEF497E3B39A6250DB /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				4C922974E97E891B828B592A /* Foundation.framework in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		EA566FE225927B9D00596E6A /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -57,7 +34,6 @@
 				A2FB656C60D976822CCE8F0C /* SwiftyJSON in Frameworks */,
 				F7A73595B39A1F70924319CC /* JGProgressHUD in Frameworks */,
 				71821F401C5DDBCE36E8E393 /* SnapKit in Frameworks */,
-				32B0240E2AAEF77313D2389F /* RxSwift in Frameworks */,
 				787F13B292A77B5D1A0A3AA5 /* RxCocoa in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -193,8 +169,6 @@
 				F4CEE32E7D8C0D8C48E4EA07 /* Lottie */,
 				81AE0C1C528ACC27C5C1FBA2 /* JGProgressHUD */,
 				CDFD7CC7382F9EF0CA380556 /* SnapKit */,
-				978BF64E7D3FDCFC925639CA /* RxSwift */,
-				3F108EF6266B82437F818DAB /* RxCocoa */,
 			);
 			productName = Githubgenics;
 			productReference = EA566FE525927B9D00596E6A /* Githubgenics.app */;
@@ -238,7 +212,6 @@
 				F7514424AFC93FCF0A9C92C0 /* XCRemoteSwiftPackageReference "lottie-spm" */,
 				9199495AB13980569876DD22 /* XCRemoteSwiftPackageReference "JGProgressHUD" */,
 				91A63CC1E70F07F8266B0C36 /* XCRemoteSwiftPackageReference "SnapKit" */,
-				DF349DDA3FC9B6CF33720EAE /* XCRemoteSwiftPackageReference "RxSwift" */,
 			);
 			productRefGroup = EA566FE625927B9D00596E6A /* Products */;
 			projectDirPath = "";
@@ -433,14 +406,6 @@
 				version = 1.30.4;
 			};
 		};
-		DF349DDA3FC9B6CF33720EAE /* XCRemoteSwiftPackageReference "RxSwift" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/ReactiveX/RxSwift";
-			requirement = {
-				kind = exactVersion;
-				version = 6.2.0;
-			};
-		};
 		F708DDBBE3B0C26B11A8D5D0 /* XCRemoteSwiftPackageReference "Kingfisher" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/onevcat/Kingfisher";
@@ -495,20 +460,10 @@
 			package = 87D07B43025390B8384EA4D4 /* XCLocalSwiftPackageReference "Packages/CoordinatorKit" */;
 			productName = CoordinatorKit;
 		};
-		3F108EF6266B82437F818DAB /* RxCocoa */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = DF349DDA3FC9B6CF33720EAE /* XCRemoteSwiftPackageReference "RxSwift" */;
-			productName = RxCocoa;
-		};
 		81AE0C1C528ACC27C5C1FBA2 /* JGProgressHUD */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 9199495AB13980569876DD22 /* XCRemoteSwiftPackageReference "JGProgressHUD" */;
 			productName = JGProgressHUD;
-		};
-		978BF64E7D3FDCFC925639CA /* RxSwift */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = DF349DDA3FC9B6CF33720EAE /* XCRemoteSwiftPackageReference "RxSwift" */;
-			productName = RxSwift;
 		};
 		A17081A41B17B1083365A619 /* SkeletonView */ = {
 			isa = XCSwiftPackageProductDependency;
