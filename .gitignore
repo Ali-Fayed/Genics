@@ -1,10 +1,22 @@
 # Local OAuth secrets (never commit)
 Secrets.plist
 
-# Xcode user data and macOS metadata
+# Xcode user data, build artifacts, and SwiftPM
 xcuserdata/
 *.xcuserstate
 *.xcscmblueprint
 *.xccheckout
-.DS_Store
+*.moved-aside
+*.pbxuser
+*.mode1v3
+*.mode2v3
+*.perspectivev3
 DerivedData/
+build/
+.build/
+.swiftpm/
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+.DS_Store
