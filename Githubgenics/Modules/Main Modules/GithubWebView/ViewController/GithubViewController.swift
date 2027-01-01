@@ -94,4 +94,38 @@ class GithubViewController : CommonViews, WKNavigationDelegate {
     @objc func refresh () {
         webView.reload()
     }
+
+    static func isAllowedWebURL(_ url: URL) -> Bool {
+        guard
+            let scheme = url.scheme?.lowercased(),
+            scheme == "https",
+            let host = url.host?.lowercased()
+        else {
+            return false
+        }
+        let allowedHosts = ["github.com", "github.blog", "docs.github.com"]
+        let isAllowedHost = allowedHosts.contains(host)
+            || host.hasSuffix(".github.com")
+            || host.hasSuffix(".githubusercontent.com")
+        guard isAllowedHost else { return false }
+
+        let path = url.path.lowercased()
+        if host == "github.com", (path == "/login" || path.hasPrefix("/login/") || path == "/session") {
+            return false
+        }
+        return true
+    }
+
+    func webView(
+        _ webView: WKWebView,
+        decidePolicyFor navigationAction: WKNavigationAction,
+        decisionHandler: @escaping (WKNavigationActionPolicy) -> Void
+    ) {
+        guard let url = navigationAction.request.url, Self.isAllowedWebURL(url) else {
+            AppLogger.network.warning("Blocked disallowed web view navigation")
+            decisionHandler(.cancel)
+            return
+        }
+        decisionHandler(.allow)
+    }
 }

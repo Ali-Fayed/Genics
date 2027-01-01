@@ -5,12 +5,19 @@
 //  Created by Ali Fayed on 30/12/2020.
 //
 
+import Foundation
+
 class TokenManager {
     
     let userAccount = "accessToken"
     static let shared = TokenManager()
     
     func fetchAccessToken(accessToken: String, completion: @escaping (Bool) -> Void) {
+        guard Constants.isOAuthConfigured else {
+            AppLogger.auth.error("OAuth credentials are not configured")
+            completion(false)
+            return
+        }
         NetworkingManger.shared.afSession.request(GitRequestRouter.gitAccessToken(accessToken))
             .responseDecodable(of: AccessToken.self) { response in
                 guard let token = response.value else { return completion(false) }
@@ -42,10 +49,40 @@ class TokenManager {
     }
     
     func clearAccessToken() {
+        let existingToken = fetchAccessToken()
         do {
             try secureStore.removeValue(for: userAccount)
         } catch {
             AppLogger.auth.error("Failed to clear access token from Keychain")
         }
+        if let existingToken {
+            revokeAccessTokenOnServer(existingToken)
+        }
+    }
+
+    private func revokeAccessTokenOnServer(_ token: String) {
+        guard
+            Constants.isOAuthConfigured,
+            let url = URL(string: "https://api.github.com/applications/\(Constants.clientID)/token"),
+            let credentialsData = "\(Constants.clientID):\(Constants.clientSecret)".data(using: .utf8),
+            let body = try? JSONSerialization.data(withJSONObject: ["access_token": token])
+        else {
+            return
+        }
+        var request = URLRequest(url: url)
+        request.httpMethod = "DELETE"
+        request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.setValue("Basic \(credentialsData.base64EncodedString())", forHTTPHeaderField: "Authorization")
+        request.httpBody = body
+
+        URLSession.shared.dataTask(with: request) { _, response, error in
+            if let error {
+                AppLogger.auth.error("Failed to revoke OAuth token on server: \(error.localizedDescription, privacy: .public)")
+                return
+            }
+            let statusCode = (response as? HTTPURLResponse)?.statusCode ?? -1
+            AppLogger.auth.debug("Server token revocation finished with status \(statusCode, privacy: .public)")
+        }.resume()
     }
 }

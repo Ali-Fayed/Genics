@@ -1,3 +1,6 @@
+# Local OAuth secrets (never commit)
+Secrets.plist
+
 # CocoaPods (removed after Step 9)
 Pods/
 

@@ -5,6 +5,7 @@
 //  Created by Ali Fayed on 21/12/2020.
 //
 
+import Security
 import UIKit
 import SafariServices
 import AuthenticationServices
@@ -91,35 +92,65 @@ class LoginViewController: CommonViews {
 }
 
 extension LoginViewController {
-    
+
+    private static func generateOAuthState() -> String? {
+        var bytes = [UInt8](repeating: 0, count: 32)
+        let status = SecRandomCopyBytes(kSecRandomDefault, bytes.count, &bytes)
+        guard status == errSecSuccess else { return nil }
+        return Data(bytes).base64EncodedString()
+            .replacingOccurrences(of: "+", with: "-")
+            .replacingOccurrences(of: "/", with: "_")
+            .replacingOccurrences(of: "=", with: "")
+    }
+
+    static func extractOAuthCode(from callbackURL: URL, expectedState: String) -> String? {
+        guard
+            callbackURL.scheme?.lowercased() == Constants.redirectURI.lowercased(),
+            let components = URLComponents(url: callbackURL, resolvingAgainstBaseURL: false),
+            let items = components.queryItems,
+            let returnedState = items.first(where: { $0.name == "state" })?.value,
+            returnedState == expectedState,
+            let code = items.first(where: { $0.name == "code" })?.value,
+            !code.isEmpty
+        else {
+            return nil
+        }
+        return code
+    }
+
     func getGitHubAccessToken () {
+        guard Constants.isOAuthConfigured, let oauthState = Self.generateOAuthState() else {
+            AppLogger.auth.error("Cannot start OAuth flow: missing configuration or random state")
+            handlesignin(success: false)
+            return
+        }
         var authorizeURLComponents = URLComponents(string: Constants.authorizeURL)
         authorizeURLComponents?.queryItems = [
             URLQueryItem(name: "client_id", value: Constants.clientID),
-            URLQueryItem(name: "scope", value: Constants.scope)
+            URLQueryItem(name: "scope", value: Constants.scope),
+            URLQueryItem(name: "state", value: oauthState)
         ]
         guard let authorizeURL = authorizeURLComponents?.url else {
             return
         }
-        webAuthenticationSession = ASWebAuthenticationSession.init(
+        webAuthenticationSession = ASWebAuthenticationSession(
             url: authorizeURL,
-            callbackURLScheme: Constants.redirectURI) { (callBack: URL?, error: Error?) in
+            callbackURLScheme: Constants.redirectURI) { [weak self] (callBack: URL?, error: Error?) in
             guard
+                let self,
                 error == nil,
-                let successURL = callBack
+                let successURL = callBack,
+                let accessCode = Self.extractOAuthCode(from: successURL, expectedState: oauthState)
             else {
-                return
-            }
-            // Retrieve access code
-            guard let accessCode = URLComponents(string: (successURL.absoluteString))?
-                    .queryItems?.first(where: { $0.name == "code" })?.value else {
+                self?.handlesignin(success: false)
                 return
             }
             // fetch token using access code
-            TokenManager.shared.fetchAccessToken(accessToken: accessCode) { isSuccess in
-                self.handlesignin(success: isSuccess)
+            TokenManager.shared.fetchAccessToken(accessToken: accessCode) { [weak self] isSuccess in
+                self?.handlesignin(success: isSuccess)
             }
         }
+        webAuthenticationSession?.prefersEphemeralWebBrowserSession = true
         webAuthenticationSession?.presentationContextProvider = self
         webAuthenticationSession?.start()
     }

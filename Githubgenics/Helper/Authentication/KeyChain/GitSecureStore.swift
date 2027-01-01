@@ -27,6 +27,7 @@ struct GitSecureStore {
     case errSecSuccess:
       var attributesToUpdate: [String: Any] = [:]
       attributesToUpdate[String(kSecValueData)] = encodedPassword
+      attributesToUpdate[String(kSecAttrAccessible)] = kSecAttrAccessibleWhenUnlockedThisDeviceOnly
 
       status = SecItemUpdate(query as CFDictionary, attributesToUpdate as CFDictionary)
       if status != errSecSuccess {
@@ -34,6 +35,7 @@ struct GitSecureStore {
       }
     case errSecItemNotFound:
       query[String(kSecValueData)] = encodedPassword
+      query[String(kSecAttrAccessible)] = kSecAttrAccessibleWhenUnlockedThisDeviceOnly
       status = SecItemAdd(query as CFDictionary, nil)
       if status != errSecSuccess {
         throw error(from: status)
@@ -64,12 +66,21 @@ struct GitSecureStore {
         else {
           throw GitSecureStoreError.dataToStringConversionError
       }
+      let currentAccessibility = queriedItem[String(kSecAttrAccessible)] as? String
+      if currentAccessibility != String(kSecAttrAccessibleWhenUnlockedThisDeviceOnly) {
+        try? migrateToThisDeviceOnly(value: password, for: userAccount)
+      }
       return password
     case errSecItemNotFound:
       return nil
     default:
       throw error(from: status)
     }
+  }
+
+  private func migrateToThisDeviceOnly(value: String, for userAccount: String) throws {
+    try removeValue(for: userAccount)
+    try setValue(value, for: userAccount)
   }
 
   func removeValue(for userAccount: String) throws {
