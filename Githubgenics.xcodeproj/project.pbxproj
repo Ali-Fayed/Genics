@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		070ADF0B1EB8CD58B38FA614 /* NetworkKit in Frameworks */ = {isa = PBXBuildFile; productRef = C410AFB468CCCBAC570D760D /* NetworkKit */; };
+		B7D5DF832502CE0ACE5E2C67 /* StorageKit in Frameworks */ = {isa = PBXBuildFile; productRef = 472F0B35AEEF4439E7A005F5 /* StorageKit */; };
+		7A05FFF44C43A0D92C901DFB /* AppFoundation in Frameworks */ = {isa = PBXBuildFile; productRef = C7171067508225A424025E7E /* AppFoundation */; };
 		4FA1528A2F84089E9DB09898 /* Presentation in Frameworks */ = {isa = PBXBuildFile; productRef = ED9AC3AF995F152A6FA101DF /* Presentation */; };
 		8003D34D2E270B69B11F54DD /* DataLayer in Frameworks */ = {isa = PBXBuildFile; productRef = 22B39E53D9648380EA0087E4 /* DataLayer */; };
 		78E9AA534FB5B81F079DFE3A /* Domain in Frameworks */ = {isa = PBXBuildFile; productRef = DED0FAB7836621A46070A67A /* Domain */; };
@@ -59,6 +62,9 @@
 			files = (
 				C63AE77EA79BA4F63C06202B /* SkeletonView in Frameworks */,
 				65080ECF28C419FFB11726A5 /* Alamofire in Frameworks */,
+				070ADF0B1EB8CD58B38FA614 /* NetworkKit in Frameworks */,
+				B7D5DF832502CE0ACE5E2C67 /* StorageKit in Frameworks */,
+				7A05FFF44C43A0D92C901DFB /* AppFoundation in Frameworks */,
 				4FA1528A2F84089E9DB09898 /* Presentation in Frameworks */,
 				8003D34D2E270B69B11F54DD /* DataLayer in Frameworks */,
 				78E9AA534FB5B81F079DFE3A /* Domain in Frameworks */,
@@ -194,6 +200,9 @@
 			packageProductDependencies = (
 				A17081A41B17B1083365A619 /* SkeletonView */,
 				2CE36136B44275AA40AA9CFE /* Alamofire */,
+				C410AFB468CCCBAC570D760D /* NetworkKit */,
+				472F0B35AEEF4439E7A005F5 /* StorageKit */,
+				C7171067508225A424025E7E /* AppFoundation */,
 				ED9AC3AF995F152A6FA101DF /* Presentation */,
 				22B39E53D9648380EA0087E4 /* DataLayer */,
 				DED0FAB7836621A46070A67A /* Domain */,
@@ -236,6 +245,9 @@
 			);
 			mainGroup = EA566FDC25927B9D00596E6A;
 			packageReferences = (
+				AE8B54BE117888FF62B11B56 /* XCLocalSwiftPackageReference "Packages/NetworkKit" */,
+				4FB07ABB2AABA74A09241F23 /* XCLocalSwiftPackageReference "Packages/StorageKit" */,
+				E7CFBFAC0C776FF8B1CCE7C9 /* XCLocalSwiftPackageReference "Packages/AppFoundation" */,
 				C19FC13CF44B78C041ED8279 /* XCLocalSwiftPackageReference "Packages/Presentation" */,
 				CA6FCD130CB6E927C2165D75 /* XCLocalSwiftPackageReference "Packages/DataLayer" */,
 				87CADE8BE1F8441E142753DB /* XCLocalSwiftPackageReference "Packages/Domain" */,
@@ -380,6 +392,18 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
+		AE8B54BE117888FF62B11B56 /* XCLocalSwiftPackageReference "Packages/NetworkKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/NetworkKit;
+		};
+		4FB07ABB2AABA74A09241F23 /* XCLocalSwiftPackageReference "Packages/StorageKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/StorageKit;
+		};
+		E7CFBFAC0C776FF8B1CCE7C9 /* XCLocalSwiftPackageReference "Packages/AppFoundation" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/AppFoundation;
+		};
 		C19FC13CF44B78C041ED8279 /* XCLocalSwiftPackageReference "Packages/Presentation" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Packages/Presentation;
@@ -474,6 +498,21 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		C410AFB468CCCBAC570D760D /* NetworkKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AE8B54BE117888FF62B11B56 /* XCLocalSwiftPackageReference "Packages/NetworkKit" */;
+			productName = NetworkKit;
+		};
+		472F0B35AEEF4439E7A005F5 /* StorageKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4FB07ABB2AABA74A09241F23 /* XCLocalSwiftPackageReference "Packages/StorageKit" */;
+			productName = StorageKit;
+		};
+		C7171067508225A424025E7E /* AppFoundation */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E7CFBFAC0C776FF8B1CCE7C9 /* XCLocalSwiftPackageReference "Packages/AppFoundation" */;
+			productName = AppFoundation;
+		};
 		ED9AC3AF995F152A6FA101DF /* Presentation */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = C19FC13CF44B78C041ED8279 /* XCLocalSwiftPackageReference "Packages/Presentation" */;
