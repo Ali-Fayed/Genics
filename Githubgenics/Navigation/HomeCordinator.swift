@@ -3,6 +3,7 @@
 //  Githubgenics
 //
 //  Created by Ali Fayed on 04/10/2021.
+//  Copyright © 2021 Githubgenics. All rights reserved.
 //
 
 import Foundation
@@ -19,7 +20,7 @@ class HomeCordinator {
         case searchIssues
         case githubWebSite
     }
-    func pushTo (destination: HomeRouter, navigationController: UINavigationController, searchText: String) {
+    func pushTo(destination: HomeRouter, navigationController: UINavigationController, searchText: String) {
         switch destination {
         case .users:
             let usersView = UsersViewController.instaintiate(on: .usersView)
@@ -52,5 +53,5 @@ class HomeCordinator {
             navigationController.pushViewController(gitHubWebVC, animated: true)
         }
     }
- 
+
 }

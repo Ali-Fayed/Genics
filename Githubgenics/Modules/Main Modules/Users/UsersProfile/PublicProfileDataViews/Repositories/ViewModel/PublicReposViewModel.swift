@@ -3,6 +3,7 @@
 //  Githubgenics
 //
 //  Created by Ali Fayed on 09/04/2021.
+//  Copyright © 2021 Githubgenics. All rights reserved.
 //
 
 import CoreData
@@ -13,21 +14,21 @@ class PublicReposViewModel {
 
     var repositoryModel = [Repository]()
     var savedRepos = [SavedRepositories]()
-    var passedUser : User?
+    var passedUser: User?
     var repository: Repository?
-    var pageNo : Int = 1
-    var totalPages : Int = 100
+    var pageNo: Int = 1
+    var totalPages: Int = 100
     var context: NSManagedObjectContext { DataBaseManger.shared.context }
-    
+
     var numberOfReposCells: Int {
         return  repositoryModel.count
     }
-    
+
     func getReposViewModel( at indexPath: IndexPath ) -> Repository {
         return repositoryModel[indexPath.row]
     }
-    
-    func renderClickedUserPublicRepositories (tableView: UITableView, view: UIView , loadingSpinner: JGProgressHUD, conditionLabel: UILabel ) {
+
+    func renderClickedUserPublicRepositories(tableView: UITableView, view: UIView, loadingSpinner: JGProgressHUD, conditionLabel: UILabel ) {
         guard let user = passedUser else {return}
         if repositoryModel.isEmpty == true {
             loadingSpinner.show(in: view)
@@ -54,8 +55,8 @@ class PublicReposViewModel {
 
         }
     }
-        
-    func fetchMoreRepositories (at indexPath: IndexPath, tableView: UITableView, tableFooterView: UIView , loadingSpinner: JGProgressHUD) {
+
+    func fetchMoreRepositories(at indexPath: IndexPath, tableView: UITableView, tableFooterView: UIView, loadingSpinner: JGProgressHUD) {
         if indexPath.row == numberOfReposCells - 1 {
             if pageNo < totalPages {
                 pageNo += 1
@@ -81,14 +82,14 @@ class PublicReposViewModel {
         }
 
     }
-    
+
     func pushToDestnationVC(indexPath: IndexPath, navigationController: UINavigationController, view: UIView, tableView: UITableView, loadingSpinner: JGProgressHUD ) {
         let commitsView = CommitsViewController.instaintiate(on: .commitsView)
         commitsView.viewModel.repository = repository
         commitsView.viewModel.fetchReposCommits(view: view, tableView: tableView, loadingSpinner: loadingSpinner)
         navigationController.pushViewController(commitsView, animated: true)
     }
-    
+
     func saveRepoToBookmarks(at indexPath: IndexPath) {
         guard let repository = repositoryModel[safe: indexPath.row] else { return }
         let saveRepoInfo = SavedRepositories(context: self.context)

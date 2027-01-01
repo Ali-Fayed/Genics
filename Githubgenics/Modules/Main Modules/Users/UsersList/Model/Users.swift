@@ -3,6 +3,7 @@
 //  Githubgenics
 //
 //  Created by Ali Fayed on 30/01/2021.
+//  Copyright © 2021 Githubgenics. All rights reserved.
 //
 
 struct Users: Decodable {
@@ -15,7 +16,7 @@ struct User {
     let userAvatar: String
     let userFollowing: String
     let userFollowers: String
-    
+
     enum UsersCodingKeys: String, CodingKey {
         case userName = "login"
         case userURL = "html_url"

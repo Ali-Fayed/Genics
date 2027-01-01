@@ -3,6 +3,7 @@
 //  Githubgenics
 //
 //  Created by Ali Fayed on 02/02/2021.
+//  Copyright © 2021 Githubgenics. All rights reserved.
 //
 
 struct Commit {

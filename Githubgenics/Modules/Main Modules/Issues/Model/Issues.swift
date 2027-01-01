@@ -3,6 +3,7 @@
 //  Githubgenics
 //
 //  Created by Ali Fayed on 16/03/2021.
+//  Copyright © 2021 Githubgenics. All rights reserved.
 //
 
 struct Issues: Decodable {

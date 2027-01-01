@@ -3,26 +3,27 @@
 //  Githubgenics
 //
 //  Created by Ali Fayed on 16/03/2021.
+//  Copyright © 2021 Githubgenics. All rights reserved.
 //
 
 import UIKit
 import JGProgressHUD
 
 class IssuesViewController: CommonViews {
-    
+
     var query: String = ""
     @IBOutlet weak var tableView: UITableView!
     lazy var searchController = UISearchController(searchResultsController: nil)
     lazy var viewModel: IssuesViewModel = {
        return IssuesViewModel()
    }()
-    
+
     override func viewDidLoad() {
         super.viewDidLoad()
         initView()
         initViewModel()
     }
-    
+
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         DispatchQueue.main.async {
@@ -31,11 +32,11 @@ class IssuesViewController: CommonViews {
             }
         }
     }
-    
+
     override func viewDidLayoutSubviews() {
         conditionLabel.frame = CGRect(x: view.width/4, y: (view.height-200)/2, width: view.width/2, height: 200)
     }
-    
+
     func initView() {
         if searchController.searchBar.text?.isEmpty == true {
             searchController.searchBar.delegate = self
@@ -51,7 +52,7 @@ class IssuesViewController: CommonViews {
         conditionLabel.text = Titles.searchIssues
         view.addSubview(conditionLabel)
     }
-    
+
     func initViewModel() {
         if searchController.searchBar.text?.isEmpty == true {
             viewModel.searchIssues(tableView: tableView, loadingSpinner: loadingSpinner, view: view)

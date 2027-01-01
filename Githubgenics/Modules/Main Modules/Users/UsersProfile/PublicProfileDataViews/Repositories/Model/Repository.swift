@@ -1,8 +1,9 @@
 //
-//  Repositories.swift
+//  Repository.swift
 //  Githubgenics
 //
 //  Created by Ali Fayed on 30/01/2021.
+//  Copyright © 2021 Githubgenics. All rights reserved.
 //
 
 struct Repositories: Decodable {
@@ -16,10 +17,10 @@ struct Repository {
     let repositoryStars: Int?
     let repoFullName: String
     let repositoryLanguage: String?
-    let repositoryURL:String
-    let repoOwnerName:String
-    let repoOwnerAvatarURL:String
-    
+    let repositoryURL: String
+    let repoOwnerName: String
+    let repoOwnerAvatarURL: String
+
 enum RepositoriesCodingKeys: String, CodingKey {
         case repositoryName = "name"
         case repositoryDescription = "description"

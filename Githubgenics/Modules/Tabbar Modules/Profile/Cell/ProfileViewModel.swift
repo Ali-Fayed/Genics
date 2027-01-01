@@ -3,6 +3,7 @@
 //  Githubgenics
 //
 //  Created by Ali Fayed on 08/04/2021.
+//  Copyright © 2021 Githubgenics. All rights reserved.
 //
 
 import CoreData
@@ -14,7 +15,7 @@ class ProfileViewModel {
     var profileTableData = [ProfileTableData]()
     var userRepository = [Repository]()
     var selectedRepository: Repository?
-    var passedUser : User?
+    var passedUser: User?
     var router = ProfileCordinator()
     var context: NSManagedObjectContext { DataBaseManger.shared.context }
     var isLoggedIn: Bool {
@@ -39,8 +40,8 @@ class ProfileViewModel {
             router.pushTo(destination: .privateOrgs, navigationController: navigationController, passedUser: nil)
         }
     }
-    
-    func pushToPublicDestnationVC (indexPath: IndexPath, navigationController: UINavigationController) {
+
+    func pushToPublicDestnationVC(indexPath: IndexPath, navigationController: UINavigationController) {
         if indexPath.row == 0 {
             router.pushTo(destination: .publicRepos, navigationController: navigationController, passedUser: passedUser)
         } else if indexPath.row == 1 {
@@ -49,11 +50,11 @@ class ProfileViewModel {
             router.pushTo(destination: .publicOrgs, navigationController: navigationController, passedUser: passedUser)
         }
     }
-    
-    func userProfileData(requestData: GitRequestRouter,userName : UILabel, userAvatar: UIImageView, userFollowData: UILabel, userBio: UILabel, userLoginName: UILabel, userLocation: UILabel, tableView: UITableView) {
+
+    func userProfileData(requestData: GitRequestRouter, userName: UILabel, userAvatar: UIImageView, userFollowData: UILabel, userBio: UILabel, userLoginName: UILabel, userLocation: UILabel, tableView: UITableView) {
         NetworkingManger.shared.afSession.request(requestData).responseJSON { (response) in
             switch response.result {
-            case .success(let responseJSON) :
+            case .success(let responseJSON):
                 let recievedJson = JSON(responseJSON)
                 let userAvatr = recievedJson["\(PrivateUser.userAvatar)"].stringValue
                 userName.text = recievedJson["\(PrivateUser.userName)"].stringValue
@@ -74,8 +75,8 @@ class ProfileViewModel {
         profileTableData.append(ProfileTableData(cellHeader: "\(Titles.starredViewTitle)", image: "Startted" ))
         profileTableData.append(ProfileTableData(cellHeader: "\(Titles.organizationsViewTitle)", image: "Organizations"))
     }
-    
-        func loggedInStatus (tableView: UITableView, conditionLabel: UILabel) {
+
+        func loggedInStatus(tableView: UITableView, conditionLabel: UILabel) {
         if isLoggedIn {
             conditionLabel.isHidden = true
         } else {
@@ -83,8 +84,8 @@ class ProfileViewModel {
             conditionLabel.isHidden = false
         }
     }
-    
-    func saveUserToBookmarks () {
+
+    func saveUserToBookmarks() {
         // save user to database bookmarks view
         let users = UsersDataBase(context: context)
         users.userName = self.passedUser?.userName

@@ -1,15 +1,16 @@
 //
-//  GitRouter.swift
+//  RequestRouter .swift
 //  Githubgenics
 //
 //  Created by Ali Fayed on 18/01/2021.
+//  Copyright © 2021 Githubgenics. All rights reserved.
 //
 
 import Alamofire
 import Foundation
 
 enum GitRequestRouter {
-    
+
     case gitAccessToken(String)
     case gitAuthenticatedUser
     case gitAuthenticatedUserRepositories
@@ -29,25 +30,25 @@ enum GitRequestRouter {
     case gitPublicUserFollowers(String)
     case gitPublicUserFollowing(String)
     case gitProjectRepo
-    
+
     var baseURL: String {
         switch self {
-        case .gitAuthenticatedUserRepositories, .gitPublicRepositories, .gitRepositoriesCommits , .gitPublicUsersRepositories, .gitSearchUsers , .gitAuthenticatedUser, .gitAuthenticatedUserStarred, .gitAuthenticatedUserOrgs , .gitPublicUsersStarred , .gitPublicUsersOrgs, .gitPublicUserFollowers ,.gitPublicUserFollowing, .gitPublicUserInfo, .gitUsersList , .gitSearchIssues, .gitListOrgs, .gitSearchCommits, .gitProjectRepo:
+        case .gitAuthenticatedUserRepositories, .gitPublicRepositories, .gitRepositoriesCommits, .gitPublicUsersRepositories, .gitSearchUsers, .gitAuthenticatedUser, .gitAuthenticatedUserStarred, .gitAuthenticatedUserOrgs, .gitPublicUsersStarred, .gitPublicUsersOrgs, .gitPublicUserFollowers, .gitPublicUserFollowing, .gitPublicUserInfo, .gitUsersList, .gitSearchIssues, .gitListOrgs, .gitSearchCommits, .gitProjectRepo:
             return "https://api.github.com"
         case .gitAccessToken:
             return "https://github.com"
         }
     }
-    
+
     var method: HTTPMethod {
         switch self {
         case .gitAccessToken:
             return .post
-        case .gitAuthenticatedUserRepositories, .gitPublicRepositories, .gitRepositoriesCommits , .gitPublicUsersRepositories, .gitSearchUsers , .gitAuthenticatedUser, .gitAuthenticatedUserStarred, .gitAuthenticatedUserOrgs , .gitPublicUsersStarred , .gitPublicUsersOrgs, .gitPublicUserFollowers ,.gitPublicUserFollowing, .gitPublicUserInfo, .gitUsersList , .gitSearchIssues, .gitListOrgs, .gitSearchCommits, .gitProjectRepo:
+        case .gitAuthenticatedUserRepositories, .gitPublicRepositories, .gitRepositoriesCommits, .gitPublicUsersRepositories, .gitSearchUsers, .gitAuthenticatedUser, .gitAuthenticatedUserStarred, .gitAuthenticatedUserOrgs, .gitPublicUsersStarred, .gitPublicUsersOrgs, .gitPublicUserFollowers, .gitPublicUserFollowing, .gitPublicUserInfo, .gitUsersList, .gitSearchIssues, .gitListOrgs, .gitSearchCommits, .gitProjectRepo:
             return .get
         }
     }
-    
+
     var path: String {
         switch self {
         case .gitAccessToken:
@@ -80,17 +81,17 @@ enum GitRequestRouter {
             return "/users/\(user)/followers"
         case .gitPublicUserFollowing(let user):
             return "/users/\(user)/following"
-        case .gitPublicUsersStarred(_,let user):
+        case .gitPublicUsersStarred(_, let user):
             return "/users/\(user)/starred"
         case .gitPublicUsersOrgs(let user):
             return "/users/\(user)/orgs"
-        case .gitRepositoriesCommits(_,let repository):
+        case .gitRepositoriesCommits(_, let repository):
             return "/repos/\(repository)/commits"
         case .gitProjectRepo:
             return "/repos/Ali-Fayed/Githubgenics"
         }
     }
-    
+
     var parameters: [String: String]? {
         switch self {
         case .gitAccessToken(let accessToken):
@@ -100,23 +101,23 @@ enum GitRequestRouter {
                 "code": accessToken
             ]
         case .gitSearchUsers(let page, let query):
-            return ["per_page": "30" ,"sort": "repositories", "order": "desc", "page": "\(page)" , "q": query]
+            return ["per_page": "30", "sort": "repositories", "order": "desc", "page": "\(page)", "q": query]
         case .gitSearchIssues(let page, let query):
-            return ["per_page": "30" ,"sort": "reactions", "order": "desc", "page": "\(page)" , "q": query]
+            return ["per_page": "30", "sort": "reactions", "order": "desc", "page": "\(page)", "q": query]
         case .gitSearchCommits(let page, let query):
-            return ["per_page": "30" ,"sort": "author-date", "order": "desc", "page": "\(page)" , "q": query]
+            return ["per_page": "30", "sort": "author-date", "order": "desc", "page": "\(page)", "q": query]
         case .gitUsersList(let page):
             return ["page": "\(page)"]
         case .gitPublicRepositories(let page, let query):
-            return ["per_page": "30", "sort": "stars", "order": "desc", "page": "\(page)" , "q": query]
+            return ["per_page": "30", "sort": "stars", "order": "desc", "page": "\(page)", "q": query]
         case .gitListOrgs(let perPage, let since):
             return ["per_page": "\(perPage)", "since": "\(since)"]
         case .gitAuthenticatedUser, .gitPublicUserInfo, .gitProjectRepo, .gitPublicUsersOrgs:
             return nil
         case .gitAuthenticatedUserStarred, .gitAuthenticatedUserOrgs, .gitAuthenticatedUserRepositories, .gitPublicUserFollowers, .gitPublicUserFollowing:
             return ["per_page": "30"]
-        case.gitPublicUsersRepositories(let page, _), .gitPublicUsersStarred(let page,_), .gitRepositoriesCommits(let page,_):
-            return ["per_page": "30" , "page": "\(page)"]
+        case.gitPublicUsersRepositories(let page, _), .gitPublicUsersStarred(let page, _), .gitRepositoriesCommits(let page, _):
+            return ["per_page": "30", "page": "\(page)"]
         }
     }
 }

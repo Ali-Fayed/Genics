@@ -1,8 +1,9 @@
 //
-//  HomeCellViewModel.swift
+//  HomeTableViewCell.swift
 //  Githubgenics
 //
 //  Created by Ali Fayed on 07/04/2021.
+//  Copyright © 2021 Githubgenics. All rights reserved.
 //
 
 import UIKit
@@ -21,7 +22,7 @@ class HomeTableViewCell: UITableViewCell {
         imageView?.layer.cornerRadius = 10
         accessoryType = .disclosureIndicator
     }
-    func getSeconSectionData () {
+    func getSeconSectionData() {
         textLabel?.text = "Genics"
         detailTextLabel?.text = "Ali-Fayed"
         imageView?.image = UIImage(named: "ali")
@@ -29,7 +30,7 @@ class HomeTableViewCell: UITableViewCell {
         imageView?.layer.cornerRadius = 10
         accessoryType = .disclosureIndicator
     }
-    func getThirdSectionData () {
+    func getThirdSectionData() {
         textLabel?.text = isLoggedIn ? Titles.authenticatedModeTitle : Titles.guestModeTitle
         accessoryType = .none
     }

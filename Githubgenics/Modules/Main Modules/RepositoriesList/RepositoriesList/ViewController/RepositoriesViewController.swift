@@ -3,6 +3,7 @@
 //  Githubgenics
 //
 //  Created by Ali Fayed on 24/01/2021.
+//  Copyright © 2021 Githubgenics. All rights reserved.
 //
 
 import UIKit
@@ -10,34 +11,26 @@ import JGProgressHUD
 
 class RepositoriesViewController: CommonViews {
 
-    var query : String = ""
+    var query: String = ""
     lazy var searchController = UISearchController(searchResultsController: nil)
     @IBOutlet weak var tableView: UITableView!
     lazy var viewModel: ReposViewModel = {
        return ReposViewModel()
    }()
-    
-    //MARK:- LifeCycle Methods
-    
+
+    // MARK: - LifeCycle Methods
+
     override func viewDidLoad() {
         super.viewDidLoad()
         initView()
         initViewModel()
     }
-    
-    override func viewDidAppear(_ animated: Bool) {
-        super.viewDidAppear(animated)
-    }
-    
-    override func viewWillDisappear(_ animated: Bool) {
-        super.viewWillDisappear(animated)
-    }
-        
+
     override func viewDidLayoutSubviews() {
         conditionLabel.frame = CGRect(x: view.width/4, y: (view.height-200)/2, width: view.width/2, height: 200)
     }
-    
-    func initView () {
+
+    func initView() {
         conditionLabel.text = Titles.searchForRepos
         conditionLabel.isHidden = true
         conditionLabel.alpha = 0.0
@@ -57,8 +50,8 @@ class RepositoriesViewController: CommonViews {
             title = Titles.resultsViewTitle
         }
     }
-    
-    func initViewModel () {
+
+    func initViewModel() {
         if searchController.searchBar.text?.isEmpty == true {
             viewModel.renderAndDisplayBestSwiftRepositories(view: view, tableView: tableView, loadingSpinner: loadingSpinner)
         } else {

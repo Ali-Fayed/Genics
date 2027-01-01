@@ -3,13 +3,14 @@
 //  Githubgenics
 //
 //  Created by Ali Fayed on 30/01/2021.
+//  Copyright © 2021 Githubgenics. All rights reserved.
 //
 
 import UIKit
 import SafariServices
 import CoreData
 
-extension BookmarksViewController: UITableViewDelegate , UITableViewDataSource {
+extension BookmarksViewController: UITableViewDelegate, UITableViewDataSource {
     func numberOfSections(in tableView: UITableView) -> Int {
         return 2
     }
@@ -22,7 +23,7 @@ extension BookmarksViewController: UITableViewDelegate , UITableViewDataSource {
         }
     }
      func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        switch (indexPath.section) {
+        switch indexPath.section {
         case 0:
             let cell = tableView.dequeue() as UsersTableViewCell
             cell.cellData(with: viewModel.getUsersViewModel(at: indexPath))
@@ -134,7 +135,7 @@ extension BookmarksViewController: UITableViewDelegate , UITableViewDataSource {
         }
     }
     // MARK: - Actions
-    func openUserInSafari (indexPath: IndexPath) {
+    func openUserInSafari(indexPath: IndexPath) {
         guard
             let user = self.viewModel.bookmarkedUsers[safe: indexPath.row],
             let url = URL.safeHTTPURL(from: user.userURL)
@@ -142,7 +143,7 @@ extension BookmarksViewController: UITableViewDelegate , UITableViewDataSource {
         let safariVC = SFSafariViewController(url: url)
         self.present(safariVC, animated: true)
     }
-    func shareUser (indexPath: IndexPath) {
+    func shareUser(indexPath: IndexPath) {
         guard let userURL = self.viewModel.bookmarkedUsers[safe: indexPath.row]?.userURL else { return }
         var items: [Any] = [userURL]
         if let image = UIImage(systemName: "bell") {
@@ -152,8 +153,8 @@ extension BookmarksViewController: UITableViewDelegate , UITableViewDataSource {
         HapticsManger.shared.selectionVibrate(for: .medium)
         self.present(sheetVC, animated: true)
     }
-    
-    func openRepoInSafari (indexPath: IndexPath) {
+
+    func openRepoInSafari(indexPath: IndexPath) {
         guard
             let repo = self.viewModel.savedRepositories[safe: indexPath.row],
             let url = URL.safeHTTPURL(from: repo.repoURL)
@@ -161,7 +162,7 @@ extension BookmarksViewController: UITableViewDelegate , UITableViewDataSource {
         let safariVC = SFSafariViewController(url: url)
         self.present(safariVC, animated: true)
     }
-    func shareRepo (indexPath: IndexPath) {
+    func shareRepo(indexPath: IndexPath) {
         guard let repoURL = self.viewModel.savedRepositories[safe: indexPath.row]?.repoURL else { return }
         var items: [Any] = [repoURL]
         if let image = UIImage(systemName: "bell") {

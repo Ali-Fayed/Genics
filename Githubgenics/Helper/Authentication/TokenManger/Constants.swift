@@ -3,7 +3,7 @@
 //  Githubgenics
 //
 //  Created by Ali Fayed on 30/12/2020.
-//  Copyright © 2027 Githubgenics. All rights reserved.
+//  Copyright © 2020 Githubgenics. All rights reserved.
 //
 
 import Foundation

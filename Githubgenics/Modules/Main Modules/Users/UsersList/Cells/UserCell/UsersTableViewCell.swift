@@ -1,23 +1,20 @@
 //
-//  UsersSearchCell.swift
+//  UsersTableViewCell.swift
 //  Githubgenics
 //
 //  Created by Ali Fayed on 14/01/2021.
+//  Copyright © 2021 Githubgenics. All rights reserved.
 //
 
 import UIKit
 import Kingfisher
 
 class UsersTableViewCell: UITableViewCell {
-    
+
     static let profileImageSize: CGSize = CGSize(width: 50, height: 50)
     @IBOutlet var userName: UILabel!
     @IBOutlet var userAvatar: UIImageView!
-    
-    override func awakeFromNib() {
-        super.awakeFromNib()
-    }
-    
+
     override func prepareForReuse() {
         super.prepareForReuse()
         userAvatar?.kf.cancelDownloadTask()
@@ -39,7 +36,7 @@ class UsersTableViewCell: UITableViewCell {
         userAvatar.layer.cornerRadius = userAvatar.frame.height / 2
         userAvatar.clipsToBounds = true
     }
-    
+
     func cellData(with model: User) {
         self.userName.text = model.userName.capitalized
         let avatarURL = model.userAvatar

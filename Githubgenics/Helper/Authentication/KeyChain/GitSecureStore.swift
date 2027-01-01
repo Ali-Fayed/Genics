@@ -3,6 +3,7 @@
 //  Githubgenics
 //
 //  Created by Ali Fayed on 30/12/2020.
+//  Copyright © 2020 Githubgenics. All rights reserved.
 //
 
 import Foundation
@@ -10,10 +11,6 @@ import Security
 
 struct GitSecureStore {
   let secureStoreQueryable: SecureStoreQueryable
-
-  init(secureStoreQueryable: SecureStoreQueryable) {
-    self.secureStoreQueryable = secureStoreQueryable
-  }
 
   func setValue(_ value: String, for userAccount: String) throws {
     guard let encodedPassword = value.data(using: .utf8) else {

@@ -3,11 +3,13 @@
 //  Githubgenics
 //
 //  Created by Ali Fayed on 16/03/2021.
+//  Copyright © 2021 Githubgenics. All rights reserved.
 //
+
 import UIKit
 import WebKit
 
-class GithubViewController : CommonViews, WKNavigationDelegate {
+class GithubViewController: CommonViews, WKNavigationDelegate {
 
     private let webView: WKWebView = {
         let prefs = WKWebpagePreferences()
@@ -17,34 +19,34 @@ class GithubViewController : CommonViews, WKNavigationDelegate {
         let webView = WKWebView(frame: .zero, configuration: config)
         return webView
     }()
-    
+
     public var completetionHandler: ((Bool) -> Void)?
-        
-    //MARK:- ViewLifeCycle
-    
+
+    // MARK: - ViewLifeCycle
+
     override func viewDidLoad() {
         super.viewDidLoad()
         initView()
         initWebView()
     }
-    
+
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
         navigationItem.largeTitleDisplayMode = .always
         navigationController?.navigationBar.prefersLargeTitles = true
     }
-    
+
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
         webView.frame = view.bounds
     }
-    
+
     func initView() {
         view.backgroundColor = .systemBackground
         view.addSubview(webView)
         self.navigationController?.interactivePopGestureRecognizer?.isEnabled = false
     }
-    
+
     func initWebView() {
         let githubURL = "https://github.com/"
         if let fileUrl = URL.safeHTTPURL(from: githubURL) {
@@ -62,7 +64,7 @@ class GithubViewController : CommonViews, WKNavigationDelegate {
         webView.addGestureRecognizer(swipeRightRecognizer)
         webView.navigationDelegate = self
     }
-    // MARK:- WebView Navigation
+    // MARK: - WebView Navigation
     @objc func goForwardTapped() {
         if webView.canGoForward {
             webView.goForward()
@@ -77,21 +79,21 @@ class GithubViewController : CommonViews, WKNavigationDelegate {
         HapticsManger.shared.selectionVibrate(for: .light)
     }
 
-    @objc func goForward (recognizer: UISwipeGestureRecognizer) {
+    @objc func goForward(recognizer: UISwipeGestureRecognizer) {
         if recognizer.direction == .left, webView.canGoForward {
             webView.goForward()
         }
         HapticsManger.shared.selectionVibrate(for: .light)
     }
-    
-    @objc func goBack (recognizer: UISwipeGestureRecognizer) {
+
+    @objc func goBack(recognizer: UISwipeGestureRecognizer) {
         if recognizer.direction == .right, webView.canGoBack {
             webView.goBack()
         }
         HapticsManger.shared.selectionVibrate(for: .light)
     }
-    
-    @objc func refresh () {
+
+    @objc func refresh() {
         webView.reload()
     }
 
@@ -110,7 +112,7 @@ class GithubViewController : CommonViews, WKNavigationDelegate {
         guard isAllowedHost else { return false }
 
         let path = url.path.lowercased()
-        if host == "github.com", (path == "/login" || path.hasPrefix("/login/") || path == "/session") {
+        if host == "github.com", path == "/login" || path.hasPrefix("/login/") || path == "/session" {
             return false
         }
         return true

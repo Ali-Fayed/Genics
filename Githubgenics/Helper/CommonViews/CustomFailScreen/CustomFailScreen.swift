@@ -1,8 +1,9 @@
 //
-//  FailView.swift
+//  CustomFailScreen.swift
 //  Githubgenics
 //
 //  Created by Ali Fayed on 16/10/2021.
+//  Copyright © 2021 Githubgenics. All rights reserved.
 //
 
 import UIKit
@@ -13,9 +14,6 @@ class CustomFailScreen: UIView {
     @IBOutlet weak var messageLAbel: UILabel!
     var message: String? = "please try again"
     var handler: (() -> Void)?
-    override func awakeFromNib() {
-        super.awakeFromNib()
-    }
     func setViewData(handler: @escaping () -> Void) {
         self.messageLAbel.text = message
         self.handler = handler
@@ -66,14 +64,14 @@ extension UIViewController {
         }
         if let errorDescription = error.code?.errorDescription {
             customFailureView?.messageLAbel.text = errorDescription
-        }else if let errorDescription = error.message {
+        } else if let errorDescription = error.message {
             customFailureView?.messageLAbel.text = errorDescription
         }
         if let failureView = customFailureView {
             superView.addSubview(failureView)
         }
     }
-    func hideFailView () {
+    func hideFailView() {
         self.customFailureView?.removeFromSuperview()
     }
 }

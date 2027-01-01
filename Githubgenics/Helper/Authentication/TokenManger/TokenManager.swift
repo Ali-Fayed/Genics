@@ -3,15 +3,16 @@
 //  Githubgenics
 //
 //  Created by Ali Fayed on 30/12/2020.
+//  Copyright © 2020 Githubgenics. All rights reserved.
 //
 
 import Foundation
 
 class TokenManager {
-    
+
     let userAccount = "accessToken"
     static let shared = TokenManager()
-    
+
     func fetchAccessToken(accessToken: String, completion: @escaping (Bool) -> Void) {
         guard Constants.isOAuthConfigured else {
             AppLogger.auth.error("OAuth credentials are not configured")
@@ -25,12 +26,12 @@ class TokenManager {
                 completion(true)
             }
     }
-    
+
     let secureStore: GitSecureStore = {
         let accessTokenQueryable = GenericPasswordQueryable(service: "GitHubService")
         return GitSecureStore(secureStoreQueryable: accessTokenQueryable)
     }()
-    
+
     func saveAccessToken(gitToken: AccessToken) {
         do {
             try secureStore.setValue(gitToken.accessToken, for: userAccount)
@@ -38,7 +39,7 @@ class TokenManager {
             AppLogger.auth.error("Failed to save access token to Keychain")
         }
     }
-    
+
     func fetchAccessToken() -> String? {
         do {
             return try secureStore.getValue(for: userAccount)
@@ -47,7 +48,7 @@ class TokenManager {
         }
         return nil
     }
-    
+
     func clearAccessToken() {
         let existingToken = fetchAccessToken()
         do {

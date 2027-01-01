@@ -3,14 +3,15 @@
 //  Githubgenics
 //
 //  Created by Ali Fayed on 26/01/2021.
+//  Copyright © 2021 Githubgenics. All rights reserved.
 //
 
 import Foundation
 
 struct Titles {
-    
-    //MARK:- LoginViewTitles
-    
+
+    // MARK: - LoginViewTitles
+
     static let signInWithGithubTitle  = "Sign in with GitHub".localized()
     static let guestModeWithoutGithubTitle = "Try without Github!".localized()
     static let byContinue            = "by continue any way you will face API usage limit issues!".localized()
@@ -21,9 +22,9 @@ struct Titles {
     static let termsOfUseTitle        = "Terms of use".localized()
     static let privacyPolicyTitle     = "Privacy policy".localized()
     static let annd                   = "and".localized()
-    
-    //MARK:- Settings View Title Labels
-    
+
+    // MARK: - Settings View Title Labels
+
     static let darkMode              = "Dark Mode".localized()
     static let logOut                = "Log Out".localized()
     static let langauge              = "Change to English".localized()
@@ -33,9 +34,9 @@ struct Titles {
     static let accountHeaderTitle =   "Account".localized()
     static let removeAllBookmarks    = "Remove All Bookmarks".localized()
     static let removeAllRecords      = "Remove All Records".localized()
-    
-    //MARK:- Views Title Labels
-    
+
+    // MARK: - Views Title Labels
+
     static let homeViewTitle          = "Home".localized()
     static let usersViewTitle        = "Users".localized()
     static let profileViewTitle       = "Profile".localized()
@@ -47,9 +48,9 @@ struct Titles {
     static let starredViewTitle               = "Starred".localized()
     static let organizationsViewTitle = "Organizations".localized()
     static let resultsViewTitle =        "Results".localized()
-    
-    //MARK:- No Content Title Labels
-    
+
+    // MARK: - No Content Title Labels
+
     static let noUsers                   = "There aren't any users".localized()
     static let noOrgs                   = "There aren't any orgs".localized()
     static let noRepos                 = "There aren't any repos".localized()
@@ -57,16 +58,16 @@ struct Titles {
     static let noBookmarks              = "There aren't any Bookmarks".localized()
     static let noIssues                 = "There aren't any Issues".localized()
     static let noToken             = "Not Signed In"
-    
-    //MARK:- Before Search Title Labels
+
+    // MARK: - Before Search Title Labels
     static let searchForUsers           = "Search For Users".localized()
     static let searchForRepos           = "Search For Repos".localized()
     static let searchForBookmarks        = "Search in Bookmarks".localized()
     static let searchGithub              = "Search in Github".localized()
     static let searchIssues              = "Search for Issues".localized()
-    
-    //MARK:- Sheets Title Label
-  
+
+    // MARK: - Sheets Title Label
+
     static let share                    = "Share".localized()
     static let saveImage                = "Save Image".localized()
     static let openInSafari             = "Open with Safari".localized()
@@ -74,8 +75,8 @@ struct Titles {
     static let bookmark              = "Bookmark".localized()
     static let urlTitle                   = "URL".localized()
 
-    //MARK:- Home View Titles Labels
-    
+    // MARK: - Home View Titles Labels
+
     static let gitHubURL              = "Github Web".localized()
     static let featuresTitle           = "Features".localized()
     static let state                  = "State"
@@ -83,13 +84,12 @@ struct Titles {
     static let authenticatedModeTitle = "Authenticated User Mode".localized()
     static let guestModeTitle         = "Guest Mode".localized()
     static let recentSearch           = "RECENT SEARCH".localized()
-    
-    //MARK:- Others Title Labels
-    
+
+    // MARK: - Others Title Labels
+
     static let searchPlacholder      = " Search...".localized()
     static let more                  = "More".localized()
 }
-
 
 struct Messages {
     static let internetError = "Please check your connection".localized()
@@ -97,7 +97,7 @@ struct Messages {
 }
 
 extension String {
-    func localized () -> String {
+    func localized() -> String {
         return NSLocalizedString(self, tableName: "Localizable", bundle: .main, value: self, comment: self
         )
     }

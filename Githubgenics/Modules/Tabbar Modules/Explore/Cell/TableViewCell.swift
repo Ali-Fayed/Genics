@@ -3,6 +3,7 @@
 //  Githubgenics
 //
 //  Created by Ali Fayed on 21/03/2021.
+//  Copyright © 2021 Githubgenics. All rights reserved.
 //
 
 import UIKit
@@ -15,7 +16,7 @@ class TableViewCell: UITableViewCell {
     var bestRepos = [Repository]()
     var bestPython = [Repository]()
     var bestJavaScript = [Repository]()
-    
+
     override func awakeFromNib() {
         super.awakeFromNib()
         NetworkingManger.shared.performRequest(dataModel: Repositories.self, requestData: GitRequestRouter.gitPublicRepositories(1, "language:Swift")) { [weak self] (result) in
@@ -28,21 +29,15 @@ class TableViewCell: UITableViewCell {
             }
         }
     }
-    
-    override func setSelected(_ selected: Bool, animated: Bool) {
-        super.setSelected(selected, animated: animated)
-
-        // Configure the view for the selected state
-    }
 
 }
 
-extension TableViewCell:  UICollectionViewDataSource , UICollectionViewDelegate, UICollectionViewDelegateFlowLayout {
-    
+extension TableViewCell: UICollectionViewDataSource, UICollectionViewDelegate, UICollectionViewDelegateFlowLayout {
+
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
         return bestRepos.count
     }
-    
+
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         guard
             let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "cell", for: indexPath) as? ExploreCollectionViewCell,
@@ -54,11 +49,11 @@ extension TableViewCell:  UICollectionViewDataSource , UICollectionViewDelegate,
         cell.cellData(with: repository)
         return cell
     }
-    
+
     func collectionView(_ collectionView: UICollectionView, didDeselectItemAt indexPath: IndexPath) {
         collectionView.deselectItem(at: indexPath, animated: true)
     }
-    
+
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
             return CGSize(width: 420, height: 450)
     }

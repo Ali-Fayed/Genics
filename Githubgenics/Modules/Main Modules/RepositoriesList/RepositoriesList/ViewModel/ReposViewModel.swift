@@ -3,6 +3,7 @@
 //  Githubgenics
 //
 //  Created by Ali Fayed on 08/04/2021.
+//  Copyright © 2021 Githubgenics. All rights reserved.
 //
 
 import CoreData
@@ -22,7 +23,7 @@ class ReposViewModel {
     func getReposViewModel( at indexPath: IndexPath ) -> Repository {
         return publicRepositories[indexPath.row]
     }
-    func searchRepositories (tableView: UITableView, loadingSpinner: JGProgressHUD, query: String, page: Int, view: UIView) {
+    func searchRepositories(tableView: UITableView, loadingSpinner: JGProgressHUD, query: String, page: Int, view: UIView) {
         if publicRepositories.isEmpty {
             loadingSpinner.show(in: view)
         }
@@ -54,8 +55,8 @@ class ReposViewModel {
             }
         }
     }
-    func query (searchText : String? ) -> String {
-        let query : String = {
+    func query(searchText: String? ) -> String {
+        let query: String = {
             var queryString = String()
             if let searchText = searchText {
                 queryString = searchText.isEmpty ? "language:Swift" : searchText
@@ -64,12 +65,12 @@ class ReposViewModel {
         }()
         return query
     }
-    func pushWithData (navigationController: UINavigationController) {
+    func pushWithData(navigationController: UINavigationController) {
         let commitsView = CommitsViewController.instaintiate(on: .commitsView)
         commitsView.viewModel.repository = selectedRepository
         navigationController.pushViewController(commitsView, animated: true)
     }
-    func fetchMoreCells (tableView: UITableView, loadingSpinner: JGProgressHUD, indexPath: IndexPath, searchController: UISearchController) {
+    func fetchMoreCells(tableView: UITableView, loadingSpinner: JGProgressHUD, indexPath: IndexPath, searchController: UISearchController) {
         if indexPath.row == numberOfReposCell - 1 {
             if pageNo < totalPages {
                 pageNo += 1
@@ -92,7 +93,7 @@ class ReposViewModel {
                         loadingSpinner.dismiss()
                     }
                 }
-                
+
             }
         }
     }

@@ -3,6 +3,7 @@
 //  Githubgenics
 //
 //  Created by Ali Fayed on 09/04/2021.
+//  Copyright © 2021 Githubgenics. All rights reserved.
 //
 
 import CoreData
@@ -12,12 +13,12 @@ import JGProgressHUD
 class PublicStarredViewModel {
 
     var starttedRepos = [Repository]()
-    var starttedRepositories : Repository?
+    var starttedRepositories: Repository?
     var passedUser: User?
-    var pageNo : Int = 1
-    var totalPages : Int = 100
+    var pageNo: Int = 1
+    var totalPages: Int = 100
     var context: NSManagedObjectContext { DataBaseManger.shared.context }
-    
+
     var numberOfStarredCells: Int {
         return  starttedRepos.count
     }
@@ -25,8 +26,8 @@ class PublicStarredViewModel {
     func getStarredViewModel( at indexPath: IndexPath ) -> Repository {
         return starttedRepos[indexPath.row]
     }
-    
-    func loadStarred (tableView: UITableView, view: UIView, loadingSpinner: JGProgressHUD, conditionLabel: UILabel ) {
+
+    func loadStarred(tableView: UITableView, view: UIView, loadingSpinner: JGProgressHUD, conditionLabel: UILabel ) {
         guard let repository = passedUser else {return}
         if self.starttedRepos.isEmpty == true {
             loadingSpinner.show(in: view)
@@ -53,9 +54,9 @@ class PublicStarredViewModel {
             }
         }
     }
-    
-    func fetchMoreStarredRepos (at indexPath: IndexPath, tableView: UITableView, tableFooterView: UIView, loadingSpinner: JGProgressHUD) {
-        
+
+    func fetchMoreStarredRepos(at indexPath: IndexPath, tableView: UITableView, tableFooterView: UIView, loadingSpinner: JGProgressHUD) {
+
         if indexPath.row == numberOfStarredCells - 1 {
             if pageNo < totalPages {
                 pageNo += 1
@@ -80,7 +81,7 @@ class PublicStarredViewModel {
             }
         }
     }
-    
+
     func saveRepoToBookmarks(at indexPath: IndexPath) {
         guard let repository = starttedRepos[safe: indexPath.row] else { return }
         let saveRepoInfo = SavedRepositories(context: self.context)
@@ -92,11 +93,11 @@ class PublicStarredViewModel {
         saveRepoInfo.repoURL = repository.repositoryURL
         DataBaseManger.shared.save(context: self.context)
     }
-    
+
     func pushToDestnationVC(indexPath: IndexPath, navigationController: UINavigationController ) {
         let commitsView = CommitsViewController.instaintiate(on: .commitsView)
         commitsView.viewModel.repository = starttedRepositories
         navigationController.pushViewController(commitsView, animated: true)
     }
-    
+
 }

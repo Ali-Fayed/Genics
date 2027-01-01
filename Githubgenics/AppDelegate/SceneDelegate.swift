@@ -3,6 +3,7 @@
 //  Githubgenics
 //
 //  Created by Ali Fayed on 22/12/2020.
+//  Copyright © 2020 Githubgenics. All rights reserved.
 //
 
 import UIKit
@@ -43,4 +44,3 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         (UIApplication.shared.delegate as? AppDelegate)?.saveContext()
     }
 }
-

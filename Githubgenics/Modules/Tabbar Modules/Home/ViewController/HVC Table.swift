@@ -3,6 +3,7 @@
 //  Githubgenics
 //
 //  Created by Ali Fayed on 17/03/2021.
+//  Copyright © 2021 Githubgenics. All rights reserved.
 //
 
 import UIKit
@@ -28,7 +29,7 @@ extension HomeViewController: UITableViewDataSource, UITableViewDelegate {
             }
         case searchHistoryTableView:
             return viewModel.numberOfSearchHistoryCells
-        case searchOptionsTableView :
+        case searchOptionsTableView:
             return viewModel.numberOfSearchOptionsCells
         default:
             return Int()
@@ -38,7 +39,7 @@ extension HomeViewController: UITableViewDataSource, UITableViewDelegate {
         switch tableView {
         case homeTableView:
             let cell = tableView.dequeue() as HomeTableViewCell
-            switch (indexPath.section) {
+            switch indexPath.section {
             case 0:
                 cell.getData(model: viewModel.getHomeCellViewModel(at: indexPath))
             case 1:
@@ -174,7 +175,7 @@ extension HomeViewController: UITableViewDataSource, UITableViewDelegate {
             break
         }
     }
-    func pushToRepoURLPage () {
+    func pushToRepoURLPage() {
         let repoURL = "https://github.com/Ali-Fayed/Githubgenics"
         guard let url = URL.safeHTTPURL(from: repoURL) else { return }
         let safariVC = SFSafariViewController(url: url)

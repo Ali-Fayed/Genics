@@ -3,13 +3,14 @@
 //  Githubgenics
 //
 //  Created by Ali Fayed on 21/03/2021.
+//  Copyright © 2021 Githubgenics. All rights reserved.
 //
 
 import Kingfisher
 import UIKit
 
 class ExploreCollectionViewCell: UICollectionViewCell {
-    
+
     @IBOutlet weak var repoHeader: UIImageView!
     @IBOutlet weak var repoOwnerImage: UIImageView!
     @IBOutlet weak var repoOwnerName: UILabel!

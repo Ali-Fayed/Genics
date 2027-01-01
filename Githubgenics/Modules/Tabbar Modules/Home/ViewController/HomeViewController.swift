@@ -3,6 +3,7 @@
 //  Githubgenics
 //
 //  Created by Ali Fayed on 16/03/2021.
+//  Copyright © 2021 Githubgenics. All rights reserved.
 //
 
 import UIKit
@@ -10,16 +11,16 @@ import SwiftyJSON
 import SafariServices
 
 class HomeViewController: CommonViews {
-    //MARK: - @IBOutlets
+    // MARK: - @IBOutlets
     @IBOutlet weak var homeTableView: UITableView!
     @IBOutlet weak var searchHistoryTableView: UITableView!
     @IBOutlet weak var searchOptionsTableView: UITableView!
-    //MARK: - Props
+    // MARK: - Props
     lazy var searchController = UISearchController(searchResultsController: nil)
     lazy var viewModel: HomeViewModel = {
         return HomeViewModel()
     }()
-    //MARK: - LifeCycle
+    // MARK: - LifeCycle
     override func viewDidLoad() {
         super.viewDidLoad()
         initView()
@@ -33,8 +34,8 @@ class HomeViewController: CommonViews {
     override func viewDidLayoutSubviews() {
         conditionLabel.frame = CGRect(x: view.width/4, y: (view.height-200)/2, width: view.width/2, height: 200)
     }
-    //MARK: - View Methods
-    func initView () {
+    // MARK: - View Methods
+    func initView() {
         title = Titles.homeViewTitle
         tabBarItem.title = Titles.homeViewTitle
         conditionLabel.text = Titles.searchGithub
@@ -46,13 +47,13 @@ class HomeViewController: CommonViews {
         searchOptionsTableView.isHidden = true
         conditionLabel.isHidden = true
     }
-    func initViewModel  () {
+    func initViewModel() {
         viewModel.initHomeTableCellData()
         viewModel.initSearchOptionsTableCellData()
         viewModel.initLocalDataBaseCellData()
     }
 }
-//MARK: - SearchBar
+// MARK: - SearchBar
 extension HomeViewController: UISearchBarDelegate {
     func searchBarTextDidBeginEditing(_ searchBar: UISearchBar) {
         DispatchQueue.main.async { [weak self] in
@@ -96,7 +97,7 @@ extension HomeViewController: UISearchBarDelegate {
         DispatchQueue.main.async { [weak self] in
             self?.searchOptionsTableView.reloadData()
             self?.conditionLabel.isHidden = true
-            
+
             switch searchText.isEmpty {
             case true:
                 self?.searchOptionsTableView.isHidden = true

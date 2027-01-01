@@ -3,6 +3,7 @@
 //  Githubgenics
 //
 //  Created by Ali Fayed on 10/04/2021.
+//  Copyright © 2021 Githubgenics. All rights reserved.
 //
 
 import UIKit
@@ -10,7 +11,7 @@ import CoreData
 import SafariServices
 
 extension SettingsViewController {
-    
+
     override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         switch section {
         case 0:
@@ -23,11 +24,11 @@ extension SettingsViewController {
             return 1
         }
     }
-    
+
     override func numberOfSections(in tableView: UITableView) -> Int {
         4
     }
-    
+
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         switch indexPath.section {
         case 0:
@@ -40,7 +41,7 @@ extension SettingsViewController {
                 cell.textLabel?.text = settings[indexPath.row]
                 return cell
             }
-            
+
         case 1:
             let cell = tableView.dequeueReusableCell(withIdentifier: "Cell", for: indexPath )
             cell.textLabel?.text = policy[indexPath.row]
@@ -54,7 +55,7 @@ extension SettingsViewController {
             return cell
         }
     }
-    
+
     override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: true)
         switch indexPath.section {
@@ -74,7 +75,7 @@ extension SettingsViewController {
                     DispatchQueue.main.async {
                         HapticsManger.shared.selectionVibrate(for: .heavy)
                     }
-                    
+
                 } catch {
                     AppLogger.storage.error("Failed to clear search history records: \(error.localizedDescription, privacy: .public)")
                 }
@@ -84,7 +85,7 @@ extension SettingsViewController {
                 let resetRepositoryEntity = NSFetchRequest<NSFetchRequestResult>(entityName: Entities.repositoryEntity)
                 let resetUsers = NSBatchDeleteRequest(fetchRequest: resetUsersEntity)
                 let resetRepos = NSBatchDeleteRequest(fetchRequest: resetRepositoryEntity)
-                
+
                 do {
                     try self.context.execute(resetUsers)
                     try self.context.execute(resetRepos)
@@ -96,7 +97,7 @@ extension SettingsViewController {
                     AppLogger.storage.error("Failed to clear bookmark records: \(error.localizedDescription, privacy: .public)")
                 }
             //
-            
+
             }
         case 1:
             switch indexPath.row {
@@ -132,7 +133,7 @@ extension SettingsViewController {
             }
         }
     }
-    
+
     override func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String? {
         let headerText = UILabel()
         switch section {

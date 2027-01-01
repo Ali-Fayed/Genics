@@ -1,15 +1,16 @@
 //
-//  LaunchAnimation.swift
+//  SplashViewController.swift
 //  Githubgenics
 //
 //  Created by Ali Fayed on 13/01/2021.
+//  Copyright © 2021 Githubgenics. All rights reserved.
 //
 
 import UIKit
 import Lottie
 
 class SplashViewController: CommonViews {
-    
+
     let animationView = LottieAnimationView()
     static let animation = "loadingspinner"
 
@@ -18,13 +19,13 @@ class SplashViewController: CommonViews {
         startAnimation()
         handleAnimation()
     }
-        
+
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         navigationController?.isNavigationBarHidden = true
     }
-        
-    private func startAnimation () {
+
+    private func startAnimation() {
         animationView.animation = LottieAnimation.named(SplashViewController.animation)
         animationView.frame = CGRect(x: 0, y: 0, width: 150, height: 150)
         animationView.center = view.center
@@ -33,7 +34,7 @@ class SplashViewController: CommonViews {
         animationView.play()
         view.addSubview(animationView)
     }
-    
+
     func handleAnimation() {
         DispatchQueue.main.asyncAfter(deadline: .now() + 2) { [weak self] in
             guard let self else { return }

@@ -3,20 +3,21 @@
 //  Githubgenics
 //
 //  Created by Ali Fayed on 22/01/2021.
+//  Copyright © 2021 Githubgenics. All rights reserved.
 //
 
 import UIKit
 import CoreData
 
 class BookmarksViewController: CommonViews {
-    //MARK: - @IBOutlets
+    // MARK: - @IBOutlets
     @IBOutlet weak var tableView: UITableView!
-    //MARK: - @Props
+    // MARK: - @Props
     lazy var searchController = UISearchController(searchResultsController: nil)
     lazy var viewModel: BookmarksViewModel = {
-        return BookmarksViewModel ()
+        return BookmarksViewModel()
     }()
-    //MARK: - UIcomponent
+    // MARK: - UIcomponent
     let searchLabel: UILabel = {
         let label = UILabel()
         label.isHidden = true
@@ -25,7 +26,7 @@ class BookmarksViewController: CommonViews {
         label.font = .systemFont(ofSize: 21, weight: .medium)
         return label
     }()
-    //MARK: - LifeCycle
+    // MARK: - LifeCycle
     override func viewDidLoad() {
         super.viewDidLoad()
         initView()
@@ -41,7 +42,7 @@ class BookmarksViewController: CommonViews {
         searchLabel.frame = CGRect(x: view.width/4, y: (view.height-200)/2, width: view.width/2, height: 200)
         conditionLabel.frame = CGRect(x: view.width/4, y: (view.height-200)/2, width: view.width/2, height: 200)
     }
-    //MARK: - ViewMethods
+    // MARK: - ViewMethods
     func initView() {
         title = Titles.bookmarksViewTitle
         tabBarItem.title = Titles.bookmarksViewTitle
@@ -62,8 +63,8 @@ class BookmarksViewController: CommonViews {
         viewModel.renderViewData(tableView: tableView)
     }
 }
-//MARK: - SearchBar
-extension BookmarksViewController : UISearchBarDelegate {
+// MARK: - SearchBar
+extension BookmarksViewController: UISearchBarDelegate {
     func searchBarTextDidBeginEditing(_ searchBar: UISearchBar) {
         DispatchQueue.main.async {
             self.searchController.searchBar.becomeFirstResponder()

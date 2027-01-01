@@ -3,12 +3,13 @@
 //  Githubgenics
 //
 //  Created by Ali Fayed on 22/02/2021.
+//  Copyright © 2021 Githubgenics. All rights reserved.
 //
 
 import UIKit
 
 class ProfileViewController: CommonViews {
-    //MARK: - @IBOutlets
+    // MARK: - @IBOutlets
     @IBOutlet weak var settingsButton: UIBarButtonItem!
     @IBOutlet weak var tableView: UITableView!
     @IBOutlet weak var userName: UILabel!
@@ -17,12 +18,12 @@ class ProfileViewController: CommonViews {
     @IBOutlet weak var userBio: UILabel!
     @IBOutlet weak var userAvatar: UIImageView!
     @IBOutlet weak var userFollowers: UILabel!
-    //MARK: - Props
+    // MARK: - Props
     lazy var viewModel: ProfileViewModel = {
        return ProfileViewModel()
    }()
     var router = ProfileCordinator()
-    //MARK: - LifeCycle
+    // MARK: - LifeCycle
     override func viewDidLoad() {
         super.viewDidLoad()
         initView()
@@ -36,8 +37,8 @@ class ProfileViewController: CommonViews {
     override func viewDidLayoutSubviews() {
         conditionLabel.frame = CGRect(x: view.width/4, y: (view.height-200)/2, width: view.width/2, height: 200)
     }
-    //MARK: - ViewMethods
-    func initView () {
+    // MARK: - ViewMethods
+    func initView() {
         title = Titles.profileViewTitle
         tabBarItem.title = Titles.profileViewTitle
         tableView.tableFooterView = tableFooterView
@@ -46,7 +47,7 @@ class ProfileViewController: CommonViews {
         view.addSubview(conditionLabel)
         conditionLabel.text = Titles.noToken
     }
-    func initViewModel () {
+    func initViewModel() {
         viewModel.userProfileData(requestData: GitRequestRouter.gitAuthenticatedUser,
                         userName: userName, userAvatar: userAvatar, userFollowData: userFollowers,
                         userBio: userBio, userLoginName: userLogin, userLocation: userLocation, tableView: tableView)
@@ -56,7 +57,7 @@ class ProfileViewController: CommonViews {
         router.pushTo(destination: .settings, navigationController: navigationController, passedUser: nil)
     }
 }
-//MARK: - TableView
+// MARK: - TableView
 extension ProfileViewController: UITableViewDataSource, UITableViewDelegate {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         return viewModel.numberOfProfileElementCells

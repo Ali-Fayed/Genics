@@ -3,16 +3,17 @@
 //  Githubgenics
 //
 //  Created by Ali Fayed on 09/04/2021.
+//  Copyright © 2021 Githubgenics. All rights reserved.
 //
 
 import UIKit
 import JGProgressHUD
 
 class PrivateStarredViewModel {
-    
+
     var starttedRepos = [Repository]()
-    var starttedRepositories : Repository?
-    
+    var starttedRepositories: Repository?
+
     var numberOfStarredCells: Int {
         return  starttedRepos.count
     }
@@ -20,8 +21,8 @@ class PrivateStarredViewModel {
     func getStarredViewModel( at indexPath: IndexPath ) -> Repository {
         return starttedRepos[indexPath.row]
     }
-    
-    func loadStarredRepos (tableView: UITableView, view: UIView, loadingSpinner: JGProgressHUD ) {
+
+    func loadStarredRepos(tableView: UITableView, view: UIView, loadingSpinner: JGProgressHUD ) {
         loadingSpinner.show(in: view)
         NetworkingManger.shared.performRequest(dataModel: [Repository].self, requestData: GitRequestRouter.gitAuthenticatedUserStarred, pagination: false) { [weak self] (result) in
             switch result {
@@ -35,8 +36,8 @@ class PrivateStarredViewModel {
             }
         }
     }
-    
-    func pushToDestinationVC(indexPath: IndexPath,navigationController: UINavigationController ) {
+
+    func pushToDestinationVC(indexPath: IndexPath, navigationController: UINavigationController ) {
         let commitsView = CommitsViewController.instaintiate(on: .commitsView)
         commitsView.viewModel.repository = starttedRepositories
         navigationController.pushViewController(commitsView, animated: true)

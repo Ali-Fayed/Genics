@@ -3,6 +3,7 @@
 //  Githubgenics
 //
 //  Created by Ali Fayed on 21/03/2021.
+//  Copyright © 2021 Githubgenics. All rights reserved.
 //
 
 import UIKit
@@ -17,7 +18,7 @@ class ExploreViewController: CommonViews {
         tableView.addSubview(refreshControl)
     }
 }
-//MARK: - TableView
+// MARK: - TableView
 extension ExploreViewController: UITableViewDelegate, UITableViewDataSource {
     func numberOfSections(in tableView: UITableView) -> Int {
         3

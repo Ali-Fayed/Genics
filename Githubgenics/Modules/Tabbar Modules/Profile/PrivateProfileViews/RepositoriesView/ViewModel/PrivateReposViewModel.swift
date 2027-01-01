@@ -3,27 +3,28 @@
 //  Githubgenics
 //
 //  Created by Ali Fayed on 09/04/2021.
+//  Copyright © 2021 Githubgenics. All rights reserved.
 //
 
 import UIKit
 import JGProgressHUD
 
 class PrivateReposViewModel {
-        
+
     var repositoryModel = [Repository]()
     var savedRepos = [SavedRepositories]()
-    var passedUser : User?
+    var passedUser: User?
     var repository: Repository?
-    
+
     var numberOfReposCells: Int {
         return  repositoryModel.count
     }
-    
+
     func getReposViewModel( at indexPath: IndexPath ) -> Repository {
         return repositoryModel[indexPath.row]
     }
-    
-    func fetchRepos (tableView: UITableView, loadingSpinner: JGProgressHUD, view: UIView) {
+
+    func fetchRepos(tableView: UITableView, loadingSpinner: JGProgressHUD, view: UIView) {
         if self.repositoryModel.isEmpty == true {
             loadingSpinner.show(in: view)
         }
@@ -39,8 +40,8 @@ class PrivateReposViewModel {
             }
         }
     }
-    
-    func fetchMoreUserRepos (tableView: UITableView, loadingSpinner: JGProgressHUD, view: UIView, page: Int) {
+
+    func fetchMoreUserRepos(tableView: UITableView, loadingSpinner: JGProgressHUD, view: UIView, page: Int) {
         NetworkingManger.shared.performRequest(dataModel: [Repository].self, requestData: GitRequestRouter.gitAuthenticatedUserRepositories, pagination: true) { [weak self]  (result) in
             switch result {
             case .success(let result):
@@ -59,7 +60,7 @@ class PrivateReposViewModel {
             }
         }
     }
-    
+
     func pushToDestinationVC(indexPath: IndexPath, navigationController: UINavigationController) {
         let commitsView = CommitsViewController.instaintiate(on: .commitsView)
         commitsView.viewModel.repository = repository

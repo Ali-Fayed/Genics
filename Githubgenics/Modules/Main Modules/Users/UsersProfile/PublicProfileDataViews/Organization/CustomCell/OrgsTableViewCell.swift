@@ -3,24 +3,14 @@
 //  Githubgenics
 //
 //  Created by Ali Fayed on 09/04/2021.
+//  Copyright © 2021 Githubgenics. All rights reserved.
 //
 
 import UIKit
 
 class OrgsTableViewCell: UITableViewCell {
 
-    override func awakeFromNib() {
-        super.awakeFromNib()
-        // Initialization code
-    }
-
-    override func setSelected(_ selected: Bool, animated: Bool) {
-        super.setSelected(selected, animated: animated)
-
-        // Configure the view for the selected state
-    }
-    
-    func cellData (with model : Orgs) {
+    func cellData(with model: Orgs) {
         textLabel?.text = model.orgName
         detailTextLabel?.text = model.orgDescription
     }

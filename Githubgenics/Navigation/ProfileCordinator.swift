@@ -3,13 +3,14 @@
 //  Githubgenics
 //
 //  Created by Ali Fayed on 04/10/2021.
+//  Copyright © 2021 Githubgenics. All rights reserved.
 //
 
 import Foundation
 import UIKit
 
 class ProfileCordinator {
-    enum ProfileRouter  {
+    enum ProfileRouter {
         case privateRepos
         case privateStarred
         case privateOrgs
@@ -18,7 +19,7 @@ class ProfileCordinator {
         case publicOrgs
         case settings
     }
-    func pushTo (destination: ProfileRouter, navigationController: UINavigationController, passedUser: User?) {
+    func pushTo(destination: ProfileRouter, navigationController: UINavigationController, passedUser: User?) {
         switch destination {
         case .privateRepos:
             let privateReposViewVC = PrivateReposViewController.instaintiate(on: .reposSB)

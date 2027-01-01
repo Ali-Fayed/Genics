@@ -3,6 +3,7 @@
 //  Githubgenics
 //
 //  Created by Ali Fayed on 01/03/2021.
+//  Copyright © 2021 Githubgenics. All rights reserved.
 //
 
 import UIKit
@@ -13,17 +14,7 @@ class CommitsCell: UITableViewCell {
     @IBOutlet weak var authorAvatar: UIImageView!
     @IBOutlet weak var authorName: UILabel!
     @IBOutlet weak var message: UILabel!
-    override func awakeFromNib() {
-        super.awakeFromNib()
-        // Initialization code
-    }
 
-    override func setSelected(_ selected: Bool, animated: Bool) {
-        super.setSelected(selected, animated: animated)
-
-        // Configure the view for the selected state
-    }
-    
     override func prepareForReuse() {
         super.prepareForReuse()
         authorAvatar?.kf.cancelDownloadTask()
@@ -47,5 +38,5 @@ class CommitsCell: UITableViewCell {
         authorAvatar.layer.cornerRadius = authorAvatar.frame.height / 2
         authorAvatar.clipsToBounds = true
     }
-    
+
 }

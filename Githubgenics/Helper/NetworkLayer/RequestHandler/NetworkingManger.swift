@@ -1,8 +1,9 @@
 //
-//  GitAPIcaller.swift
+//  NetworkingManger.swift
 //  Githubgenics
 //
 //  Created by Ali Fayed on 18/01/2021.
+//  Copyright © 2021 Githubgenics. All rights reserved.
 //
 
 import Alamofire
@@ -18,7 +19,7 @@ class NetworkingManger {
             interceptor: interceptor,
             eventMonitors: [networkLogger])
     }()
-    
+
     func performRequest<T: Decodable>(
         dataModel: T.Type,
         requestData: URLRequestConvertible,

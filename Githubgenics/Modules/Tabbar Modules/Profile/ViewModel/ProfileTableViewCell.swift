@@ -3,22 +3,13 @@
 //  Githubgenics
 //
 //  Created by Ali Fayed on 10/04/2021.
+//  Copyright © 2021 Githubgenics. All rights reserved.
 //
 
 import UIKit
 
 class ProfileTableViewCell: UITableViewCell {
-
-    override func awakeFromNib() {
-        super.awakeFromNib()
-        // Initialization code
-    }
-
-    override func setSelected(_ selected: Bool, animated: Bool) {
-        super.setSelected(selected, animated: animated)
-        // Configure the view for the selected state
-    }
-    func cellData (with model: ProfileTableData) {
+    func cellData(with model: ProfileTableData) {
         textLabel?.text = model.cellHeader
         imageView?.image = UIImage(named: model.image)
         imageView?.layer.cornerRadius = 10

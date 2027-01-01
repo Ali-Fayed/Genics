@@ -3,13 +3,14 @@
 //  Githubgenics
 //
 //  Created by Ali Fayed on 31/01/2021.
+//  Copyright © 2021 Githubgenics. All rights reserved.
 //
 
 import SafariServices
 import UIKit
 import Kingfisher
 
-extension UsersViewController : UITableViewDataSource , UITableViewDelegate, UITableViewDataSourcePrefetching {
+extension UsersViewController: UITableViewDataSource, UITableViewDelegate, UITableViewDataSourcePrefetching {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         switch tableView {
         case self.tableView:
@@ -54,7 +55,7 @@ extension UsersViewController : UITableViewDataSource , UITableViewDelegate, UIT
         switch tableView {
         case self.tableView:
             for index in indexPaths {
-                let query : String = {
+                let query: String = {
                     var queryString = String()
                     if let searchText = searchController.searchBar.text {
                         queryString = searchText.isEmpty ? "a" : searchText
@@ -112,7 +113,7 @@ extension UsersViewController : UITableViewDataSource , UITableViewDelegate, UIT
         }
      return UIContextMenuConfiguration()
     }
-    
+
      func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String? {
         switch tableView {
         case self.tableView:
@@ -135,7 +136,7 @@ extension UsersViewController : UITableViewDataSource , UITableViewDelegate, UIT
         }
         return String()
       }
-    
+
     func tableView(_ tableView: UITableView, editingStyleForRowAt indexPath: IndexPath) -> UITableViewCell.EditingStyle {
         switch tableView {
         case recentSearchTable:
@@ -157,8 +158,8 @@ extension UsersViewController : UITableViewDataSource , UITableViewDelegate, UIT
             break
         }
     }
-    //MARK:- LongPress Actions
-    func openInSafari (indexPath: IndexPath) {
+    // MARK: - LongPress Actions
+    func openInSafari(indexPath: IndexPath) {
         guard
             let user = self.viewModel.usersModel[safe: indexPath.row],
             let url = URL.safeHTTPURL(from: user.userURL)
@@ -166,7 +167,7 @@ extension UsersViewController : UITableViewDataSource , UITableViewDelegate, UIT
         let safariVC = SFSafariViewController(url: url)
         self.present(safariVC, animated: true)
     }
-    func shareUser (indexPath: IndexPath) {
+    func shareUser(indexPath: IndexPath) {
         guard let user = self.viewModel.usersModel[safe: indexPath.row] else { return }
         let usersURL = user.userURL
         guard let fileUrl = URL.safeHTTPURL(from: user.userAvatar) else {
@@ -191,7 +192,7 @@ extension UsersViewController : UITableViewDataSource , UITableViewDelegate, UIT
             }
         }.resume()
     }
-    func saveeImage (indexPath: IndexPath) {
+    func saveeImage(indexPath: IndexPath) {
         guard
             let user = self.viewModel.usersModel[safe: indexPath.row],
             let fileUrl = URL.safeHTTPURL(from: user.userAvatar)

@@ -3,14 +3,15 @@
 //  Githubgenics
 //
 //  Created by Ali Fayed on 30/01/2021.
+//  Copyright © 2021 Githubgenics. All rights reserved.
 //
 
 import UIKit
 
 extension RepositoriesViewController: UISearchBarDelegate {
-    
+
     func searchBarTextDidBeginEditing(_ searchBar: UISearchBar) {
-        
+
         UIView.animate(withDuration: 0.0, animations: {
             if self.searchController.searchBar.text?.isEmpty == true {
                 self.tableView.alpha = 0.0
@@ -26,11 +27,11 @@ extension RepositoriesViewController: UISearchBarDelegate {
             self.pageNo = 1
             self.tableView.isHidden = false
         }
-        
+
     }
-    
+
     func searchBar(_ searchBar: UISearchBar, textDidChange searchText: String) {
-        
+
         guard let query = searchBar.text else {
             return
         }
@@ -48,14 +49,14 @@ extension RepositoriesViewController: UISearchBarDelegate {
             }
         })
     }
-    
+
     func searchBarCancelButtonClicked(_ searchBar: UISearchBar) {
-        
+
         UIView.animate(withDuration: 0.0, animations: {
             self.tableView.alpha = 1.0
             self.conditionLabel.alpha = 0.0
         })
-        
+
         DispatchQueue.main.async {
             self.searchController.searchBar.resignFirstResponder()
             self.searchController.searchBar.text = nil
@@ -65,16 +66,16 @@ extension RepositoriesViewController: UISearchBarDelegate {
         }
         viewModel.renderAndDisplayBestSwiftRepositories(view: view, tableView: tableView, loadingSpinner: loadingSpinner)
     }
-    
+
     func didPresentSearchController(searchController: UISearchController) {
         DispatchQueue.main.async {
             self.searchController.searchBar.becomeFirstResponder()
 
         }
     }
-    
+
     func scrollViewWillBeginDragging(_ scrollView: UIScrollView) {
                 navigationItem.hidesSearchBarWhenScrolling = true
     }
-    
+
 }

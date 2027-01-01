@@ -3,6 +3,7 @@
 //  Githubgenics
 //
 //  Created by Ali Fayed on 22/12/2020.
+//  Copyright © 2020 Githubgenics. All rights reserved.
 //
 
 import UIKit
@@ -15,23 +16,23 @@ class UsersViewController: CommonViews {
     lazy var viewModel: UsersViewModel = {
         return UsersViewModel()
     }()
-    var query : String = "" {
+    var query: String = "" {
         didSet {
             tableView.reloadData()
             tableView.isHidden = false
         }
     }
-    //MARK: - IBOutlet
+    // MARK: - IBOutlet
     @IBOutlet weak var tableView: UITableView!
     @IBOutlet weak var recentSearchTable: UITableView!
     @IBOutlet weak var collectionView: UICollectionView!
     @IBOutlet weak var header: UIView!
-    
+
     @IBAction func removeAll(_ sender: UIButton) {
         viewModel.excute(tableView: recentSearchTable, collectionView: collectionView, label: conditionLabel)
         HapticsManger.shared.selectionVibrate(for: .heavy)
     }
-    //MARK:- LifeCycle Methods
+    // MARK: - LifeCycle Methods
     override func viewDidLoad() {
         super.viewDidLoad()
         initView()
@@ -49,8 +50,8 @@ class UsersViewController: CommonViews {
     override func viewDidLayoutSubviews() {
         conditionLabel.frame = CGRect(x: view.width/4, y: (view.height-200)/2, width: view.width/2, height: 200)
     }
-    //MARK: - UI Functions
-    func initView () {
+    // MARK: - UI Functions
+    func initView() {
         tabBarItem.title = Titles.usersViewTitle
         conditionLabel.text = Titles.searchForUsers
         tableView.registerCellNib(cellClass: UsersTableViewCell.self)
@@ -61,11 +62,11 @@ class UsersViewController: CommonViews {
         view.addSubview(conditionLabel)
         conditionLabel.isHidden = true
         recentSearchTable.isHidden = true
-        handleViewStyle ()
+        handleViewStyle()
         renderRecentHistoryHiddenConditions()
         loadingSpinner.show(in: view)
     }
-    func initViewModel () {
+    func initViewModel() {
         viewModel.recentSearchData(collectionView: collectionView, tableView: recentSearchTable)
         if searchController.searchBar.text?.isEmpty == true {
             viewModel.fetchUsers(tableView: tableView, searchController: searchController, loadingIndicator: loadingSpinner, query: "a")
@@ -73,17 +74,17 @@ class UsersViewController: CommonViews {
             viewModel.fetchUsers(tableView: self.tableView, searchController: searchController, loadingIndicator: loadingSpinner, query: query)
         }
     }
-    func renderRecentHistoryHiddenConditions () {
-        if recentSearchTable.isHidden == true , searchController.searchBar.text?.isEmpty == false {
+    func renderRecentHistoryHiddenConditions() {
+        if recentSearchTable.isHidden == true, searchController.searchBar.text?.isEmpty == false {
             conditionLabel.isHidden = false
         } else {
             conditionLabel.isHidden = true
         }
-        if viewModel.lastSearch.isEmpty == true , viewModel.searchHistory.isEmpty == true {
+        if viewModel.lastSearch.isEmpty == true, viewModel.searchHistory.isEmpty == true {
             conditionLabel.isHidden = true
         }
     }
-    func handleViewStyle () {
+    func handleViewStyle() {
         if searchController.searchBar.text?.isEmpty == true {
             searchController.searchBar.delegate = self
             setupSearchController(search: searchController)
@@ -95,8 +96,8 @@ class UsersViewController: CommonViews {
         }
     }
 }
-//MARK: - SearchBar
-extension UsersViewController: UISearchBarDelegate  {
+// MARK: - SearchBar
+extension UsersViewController: UISearchBarDelegate {
     // animation when click on search bar and push searchBar to navbar headerView
     func searchBarTextDidBeginEditing(_ searchBar: UISearchBar) {
         DispatchQueue.main.async {
@@ -114,7 +115,7 @@ extension UsersViewController: UISearchBarDelegate  {
             } else {
                 self.recentSearchTable.isHidden = false
             }
-            if self.searchController.searchBar.text?.isEmpty == true , self.viewModel.lastSearch.isEmpty == true , self.viewModel.searchHistory.isEmpty == true{
+            if self.searchController.searchBar.text?.isEmpty == true, self.viewModel.lastSearch.isEmpty == true, self.viewModel.searchHistory.isEmpty == true {
                 self.conditionLabel.isHidden = false
             } else {
                 self.conditionLabel.isHidden = true
@@ -160,8 +161,8 @@ extension UsersViewController: UISearchBarDelegate  {
         navigationItem.hidesSearchBarWhenScrolling = true
     }
 }
-//MARK: - Collection
-extension UsersViewController:  UICollectionViewDataSource , UICollectionViewDelegate {
+// MARK: - Collection
+extension UsersViewController: UICollectionViewDataSource, UICollectionViewDelegate {
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
         return viewModel.numberOfLastSearchCells
     }
