@@ -19,7 +19,10 @@ class TableViewCell: UITableViewCell {
 
     override func awakeFromNib() {
         super.awakeFromNib()
-        NetworkingManger.shared.performRequest(dataModel: Repositories.self, requestData: GitRequestRouter.gitPublicRepositories(1, "language:Swift")) { [weak self] (result) in
+        NetworkingManger.shared.performRequest(
+            dataModel: Repositories.self,
+            requestData: GitRequestRouter.gitPublicRepositories(1, "language:Swift")
+        ) { [weak self] result in
             switch result {
             case .success(let result):
                 self?.bestRepos = result.items
@@ -43,7 +46,7 @@ extension TableViewCell: UICollectionViewDataSource, UICollectionViewDelegate, U
             let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "cell", for: indexPath) as? ExploreCollectionViewCell,
             let repository = bestRepos[safe: indexPath.row]
         else {
-            AppLogger.ui.error("Failed to dequeue ExploreCollectionViewCell at item \(indexPath.item, privacy: .public)")
+            AppLogger.interface.error("Failed to dequeue ExploreCollectionViewCell at item \(indexPath.item, privacy: .public)")
             return UICollectionViewCell()
         }
         cell.cellData(with: repository)
@@ -54,7 +57,11 @@ extension TableViewCell: UICollectionViewDataSource, UICollectionViewDelegate, U
         collectionView.deselectItem(at: indexPath, animated: true)
     }
 
-    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
+    func collectionView(
+        _ collectionView: UICollectionView,
+        layout collectionViewLayout: UICollectionViewLayout,
+        sizeForItemAt indexPath: IndexPath
+    ) -> CGSize {
             return CGSize(width: 420, height: 450)
     }
 }

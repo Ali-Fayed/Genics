@@ -52,10 +52,17 @@ class PublicUserProfileViewController: CommonViews {
     }
 
     func initViewModel() {
-        guard let user = viewModel.passedUser?.userName else {return}
-        viewModel.userProfileData(requestData: GitRequestRouter.gitPublicUserInfo(user),
-                        userName: userName, userAvatar: userAvatar, userFollowData: userFollowers,
-                        userBio: userBio, userLoginName: userLogin, userLocation: userLocation, tableView: tableView)
+        guard let user = viewModel.passedUser?.userName else { return }
+        let headerViews = ProfileHeaderViews(
+            userName: userName,
+            userAvatar: userAvatar,
+            userFollowData: userFollowers,
+            userBio: userBio,
+            userLoginName: userLogin,
+            userLocation: userLocation,
+            tableView: tableView
+        )
+        viewModel.userProfileData(requestData: GitRequestRouter.gitPublicUserInfo(user), views: headerViews)
     }
 
     func renderTheButtonWithSavedState() {

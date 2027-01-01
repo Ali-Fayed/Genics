@@ -16,7 +16,10 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
     lazy var window: UIWindow? = UIWindow(frame: UIScreen.main.bounds)
 
-    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+    func application(
+        _ application: UIApplication,
+        didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
+    ) -> Bool {
         AppLogger.app.debug("Application finished launching")
         GitNetworkMonitor.shared.startMonitoring()
         GitNetwrokReachability.shared.startNetworkMonitoring()
@@ -28,7 +31,11 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
     // MARK: UISceneSession Lifecycle
 
-    func application(_ application: UIApplication, configurationForConnecting connectingSceneSession: UISceneSession, options: UIScene.ConnectionOptions) -> UISceneConfiguration {
+    func application(
+        _ application: UIApplication,
+        configurationForConnecting connectingSceneSession: UISceneSession,
+        options: UIScene.ConnectionOptions
+    ) -> UISceneConfiguration {
         // Called when a new scene session is being created.
         // Use this method to select a configuration to create the new scene with.
         return UISceneConfiguration(name: "Default Configuration", sessionRole: connectingSceneSession.role)
@@ -45,13 +52,19 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         let container = NSPersistentContainer(name: "Githubgenics")
         container.loadPersistentStores(completionHandler: { (_, error) in
             if let error = error as NSError? {
-                AppLogger.storage.fault("Failed to load persistent store: \(error.domain, privacy: .public) code \(error.code, privacy: .public)")
+                AppLogger.storage.fault(
+                    "Failed to load persistent store: \(error.domain, privacy: .public) code \(error.code, privacy: .public)"
+                )
                 let fallback = NSPersistentStoreDescription()
                 fallback.type = NSInMemoryStoreType
                 container.persistentStoreDescriptions = [fallback]
                 container.loadPersistentStores { _, fallbackError in
                     if let fallbackError = fallbackError as NSError? {
-                        AppLogger.storage.fault("In-memory store fallback failed: \(fallbackError.domain, privacy: .public) code \(fallbackError.code, privacy: .public)")
+                        let domain = fallbackError.domain
+                        let code = fallbackError.code
+                        AppLogger.storage.fault(
+                            "In-memory store fallback failed: \(domain, privacy: .public) code \(code, privacy: .public)"
+                        )
                     }
                 }
             }
@@ -68,7 +81,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
                 try context.save()
             } catch {
                 let nserror = error as NSError
-                AppLogger.storage.error("Failed to save Core Data context: \(nserror.domain, privacy: .public) code \(nserror.code, privacy: .public)")
+                AppLogger.storage.error(
+                    "Failed to save Core Data context: \(nserror.domain, privacy: .public) code \(nserror.code, privacy: .public)"
+                )
                 context.rollback()
             }
         }

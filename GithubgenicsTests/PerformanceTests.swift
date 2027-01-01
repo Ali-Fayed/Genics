@@ -56,7 +56,9 @@ final class PerformanceBenchmarkTests: XCTestCase {
 
     func testLargeJSONDecodingPerformance() {
         let item = """
-        {"name":"Repo","full_name":"octocat/Repo","description":"Sample","stargazers_count":42,"language":"Swift","html_url":"https://github.com/octocat/Repo","owner":{"login":"octocat","avatar_url":"https://avatars.githubusercontent.com/u/1?v=4"}}
+        {"name":"Repo","full_name":"octocat/Repo","description":"Sample","stargazers_count":42,"language":"Swift",\
+        "html_url":"https://github.com/octocat/Repo",\
+        "owner":{"login":"octocat","avatar_url":"https://avatars.githubusercontent.com/u/1?v=4"}}
         """
         let payload = Data(("{\"items\":[" + Array(repeating: item, count: 200).joined(separator: ",") + "]}").utf8)
 

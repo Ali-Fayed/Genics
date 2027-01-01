@@ -32,7 +32,11 @@ class CommitsViewModel {
         if self.commits.isEmpty == true {
             loadingSpinner.show(in: view)
         }
-        NetworkingManger.shared.performRequest(dataModel: [Commit].self, requestData: GitRequestRouter.gitRepositoriesCommits(pageNo, repository.repoFullName), pagination: false) { [weak self] (result) in
+        NetworkingManger.shared.performRequest(
+            dataModel: [Commit].self,
+            requestData: GitRequestRouter.gitRepositoriesCommits(pageNo, repository.repoFullName),
+            pagination: false
+        ) { [weak self] result in
             switch result {
             case .success(let result):
                 self?.commits = result
@@ -52,7 +56,10 @@ class CommitsViewModel {
         guard let repository = savedRepos else {
             return
         }
-        NetworkingManger.shared.performRequest(dataModel: [Commit].self, requestData: GitRequestRouter.gitRepositoriesCommits(pageNo, repository.repoUserFullName ?? "")) { [weak self] (result) in
+        NetworkingManger.shared.performRequest(
+            dataModel: [Commit].self,
+            requestData: GitRequestRouter.gitRepositoriesCommits(pageNo, repository.repoUserFullName ?? "")
+        ) { [weak self] result in
             switch result {
             case .success(let result):
                 self?.commits = result
@@ -73,7 +80,11 @@ class CommitsViewModel {
                 guard let repository = repository else {
                     return
                 }
-                NetworkingManger.shared.performRequest(dataModel: [Commit].self, requestData: GitRequestRouter.gitRepositoriesCommits(pageNo, repository.repoFullName), pagination: true) { [weak self] (result) in
+                NetworkingManger.shared.performRequest(
+                    dataModel: [Commit].self,
+                    requestData: GitRequestRouter.gitRepositoriesCommits(pageNo, repository.repoFullName),
+                    pagination: true
+                ) { [weak self] result in
                     switch result {
                     case .success(let result):
                         DispatchQueue.main.async {

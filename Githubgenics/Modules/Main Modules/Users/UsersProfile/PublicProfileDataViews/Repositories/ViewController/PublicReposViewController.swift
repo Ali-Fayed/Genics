@@ -37,7 +37,12 @@ class PublicReposViewController: CommonViews {
     }
 
     func initViewModel() {
-        viewModel.renderClickedUserPublicRepositories(tableView: tableView, view: view, loadingSpinner: loadingSpinner, conditionLabel: conditionLabel)
+        viewModel.renderClickedUserPublicRepositories(
+            tableView: tableView,
+            view: view,
+            loadingSpinner: loadingSpinner,
+            conditionLabel: conditionLabel
+        )
     }
 
     // frame and layout

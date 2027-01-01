@@ -38,10 +38,19 @@ extension RepositoriesViewController: UITableViewDataSource, UITableViewDelegate
 
     func tableView(_ tableView: UITableView, willDisplay cell: UITableViewCell, forRowAt indexPath: IndexPath) {
         showTableViewSpinner(tableView: tableView)
-        viewModel.fetchMoreCells(tableView: tableView, loadingSpinner: loadingSpinner, indexPath: indexPath, searchController: searchController)
+        viewModel.fetchMoreCells(
+            tableView: tableView,
+            loadingSpinner: loadingSpinner,
+            indexPath: indexPath,
+            searchController: searchController
+        )
     }
 
-    func tableView( _ tableView: UITableView, contextMenuConfigurationForRowAt indexPath: IndexPath, point: CGPoint) -> UIContextMenuConfiguration? {
+    func tableView(
+        _ tableView: UITableView,
+        contextMenuConfigurationForRowAt indexPath: IndexPath,
+        point: CGPoint
+    ) -> UIContextMenuConfiguration? {
         let identifier = "\(String(describing: index))" as NSString
         return UIContextMenuConfiguration( identifier: identifier, previewProvider: nil) { [weak self] _ in
 

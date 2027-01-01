@@ -49,7 +49,13 @@ extension BookmarksViewController: UITableViewDelegate, UITableViewDataSource {
             present(safariVC, animated: true)
         default:
             guard let navigationController else { return }
-            viewModel.pushToDestnationVC(indexPath: indexPath, navigationController: navigationController, view: view, tableView: self.tableView, loadingSpinner: loadingSpinner)
+            viewModel.pushToDestnationVC(
+                indexPath: indexPath,
+                navigationController: navigationController,
+                view: view,
+                tableView: self.tableView,
+                loadingSpinner: loadingSpinner
+            )
         }
     }
      func tableView(_ tableView: UITableView, editingStyleForRowAt indexPath: IndexPath) -> UITableViewCell.EditingStyle {
@@ -95,7 +101,11 @@ extension BookmarksViewController: UITableViewDelegate, UITableViewDataSource {
             tableView.endUpdates()
         }
     }
-    func tableView( _ tableView: UITableView, contextMenuConfigurationForRowAt indexPath: IndexPath, point: CGPoint) -> UIContextMenuConfiguration? {
+    func tableView(
+        _ tableView: UITableView,
+        contextMenuConfigurationForRowAt indexPath: IndexPath,
+        point: CGPoint
+    ) -> UIContextMenuConfiguration? {
         let identifier = "\(String(describing: index))" as NSString
         return UIContextMenuConfiguration( identifier: identifier, previewProvider: nil) { [weak self] _ in
             switch indexPath.section {

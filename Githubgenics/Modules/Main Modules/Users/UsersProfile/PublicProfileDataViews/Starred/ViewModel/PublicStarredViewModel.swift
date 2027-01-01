@@ -32,7 +32,10 @@ class PublicStarredViewModel {
         if self.starttedRepos.isEmpty == true {
             loadingSpinner.show(in: view)
         }
-        NetworkingManger.shared.performRequest(dataModel: [Repository].self, requestData: GitRequestRouter.gitPublicUsersStarred(pageNo, repository.userName)) { [weak self] (result) in
+        NetworkingManger.shared.performRequest(
+            dataModel: [Repository].self,
+            requestData: GitRequestRouter.gitPublicUsersStarred(pageNo, repository.userName)
+        ) { [weak self] result in
             switch result {
             case .success(let result):
                 self?.starttedRepos = result
@@ -61,7 +64,11 @@ class PublicStarredViewModel {
             if pageNo < totalPages {
                 pageNo += 1
                 guard let user = passedUser else {return}
-                NetworkingManger.shared.performRequest(dataModel: [Repository].self, requestData: GitRequestRouter.gitPublicUsersStarred(pageNo, user.userName), pagination: true) { [weak self]  (result) in
+                NetworkingManger.shared.performRequest(
+                    dataModel: [Repository].self,
+                    requestData: GitRequestRouter.gitPublicUsersStarred(pageNo, user.userName),
+                    pagination: true
+                ) { [weak self] result in
                     switch result {
                     case .success(let result):
                         DispatchQueue.main.async {

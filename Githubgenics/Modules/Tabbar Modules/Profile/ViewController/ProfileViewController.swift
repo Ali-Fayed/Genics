@@ -48,9 +48,16 @@ class ProfileViewController: CommonViews {
         conditionLabel.text = Titles.noToken
     }
     func initViewModel() {
-        viewModel.userProfileData(requestData: GitRequestRouter.gitAuthenticatedUser,
-                        userName: userName, userAvatar: userAvatar, userFollowData: userFollowers,
-                        userBio: userBio, userLoginName: userLogin, userLocation: userLocation, tableView: tableView)
+        let headerViews = ProfileHeaderViews(
+            userName: userName,
+            userAvatar: userAvatar,
+            userFollowData: userFollowers,
+            userBio: userBio,
+            userLoginName: userLogin,
+            userLocation: userLocation,
+            tableView: tableView
+        )
+        viewModel.userProfileData(requestData: GitRequestRouter.gitAuthenticatedUser, views: headerViews)
     }
     @IBAction func didTapSettingsButton(_ sender: UIBarButtonItem) {
         guard let navigationController else { return }

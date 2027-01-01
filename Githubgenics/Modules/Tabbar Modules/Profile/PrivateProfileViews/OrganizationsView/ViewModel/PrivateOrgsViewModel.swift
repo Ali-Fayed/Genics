@@ -23,7 +23,10 @@ class PrivateOrgsViewModel {
 
     func fetchUserOrgs(tableView: UITableView, loadingSpinner: JGProgressHUD, view: UIView, conditionLabel: UILabel) {
         loadingSpinner.show(in: view)
-        NetworkingManger.shared.performRequest(dataModel: [Orgs].self, requestData: GitRequestRouter.gitAuthenticatedUserOrgs) { [weak self] (result) in
+        NetworkingManger.shared.performRequest(
+            dataModel: [Orgs].self,
+            requestData: GitRequestRouter.gitAuthenticatedUserOrgs
+        ) { [weak self] result in
             switch result {
             case .success(let result):
                 self?.orgsModel = result

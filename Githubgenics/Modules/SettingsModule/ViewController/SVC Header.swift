@@ -23,7 +23,12 @@ class HeaderView: UIViewController {
                 let recievedJson = JSON(responseJSON)
                 self.userID.text = "ID:  " + recievedJson["\(PrivateUser.userID)"].stringValue
                 let avatar = recievedJson["\(PrivateUser.userAvatar)"].stringValue
-                self.userAvatar.kf.setImage(with: URL(string: avatar), placeholder: nil, options: [.transition(.fade(0.7))], progressBlock: nil)
+                self.userAvatar.kf.setImage(
+                    with: URL(string: avatar),
+                    placeholder: nil,
+                    options: [.transition(.fade(0.7))],
+                    progressBlock: nil
+                )
                 self.userAvatar.layer.masksToBounds = false
                 self.userAvatar.layer.cornerRadius = self.userAvatar.frame.height/2
                 self.userAvatar.clipsToBounds = true

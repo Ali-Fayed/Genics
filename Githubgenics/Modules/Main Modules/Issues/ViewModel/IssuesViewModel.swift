@@ -23,7 +23,11 @@ class IssuesViewModel {
 
     func searchIssues(tableView: UITableView, loadingSpinner: JGProgressHUD, view: UIView) {
             loadingSpinner.show(in: view)
-        NetworkingManger.shared.performRequest(dataModel: Issues.self, requestData: GitRequestRouter.gitSearchIssues(1, "a"), pagination: false) { [weak self] (result) in
+        NetworkingManger.shared.performRequest(
+            dataModel: Issues.self,
+            requestData: GitRequestRouter.gitSearchIssues(1, "a"),
+            pagination: false
+        ) { [weak self] result in
             switch result {
             case .success(let result):
                 self?.issuesData = result.items
@@ -40,7 +44,11 @@ class IssuesViewModel {
 
     func passedSearchIssues(tableView: UITableView, loadingSpinner: JGProgressHUD, view: UIView, query: String) {
         loadingSpinner.show(in: view)
-        NetworkingManger.shared.performRequest(dataModel: Issues.self, requestData: GitRequestRouter.gitSearchIssues(1, query), pagination: false) { [weak self] (result) in
+        NetworkingManger.shared.performRequest(
+            dataModel: Issues.self,
+            requestData: GitRequestRouter.gitSearchIssues(1, query),
+            pagination: false
+        ) { [weak self] result in
             switch result {
             case .success(let result):
                 self?.issuesData = result.items
@@ -56,7 +64,11 @@ class IssuesViewModel {
     }
 
     func fetchMoreIssues(tableView: UITableView, tableFooterView: UIView, query: String, page: Int) {
-        NetworkingManger.shared.performRequest(dataModel: Issues.self, requestData: GitRequestRouter.gitSearchIssues(page, query), pagination: true) { [weak self] (result) in
+        NetworkingManger.shared.performRequest(
+            dataModel: Issues.self,
+            requestData: GitRequestRouter.gitSearchIssues(page, query),
+            pagination: true
+        ) { [weak self] result in
             switch result {
             case .success(let result):
                 DispatchQueue.main.async {
@@ -90,7 +102,10 @@ class IssuesViewModel {
         if issuesData.isEmpty {
             loadingSpinner.show(in: view)
         }
-        NetworkingManger.shared.performRequest(dataModel: Issues.self, requestData: GitRequestRouter.gitSearchIssues(page, query)) { [weak self] (result) in
+        NetworkingManger.shared.performRequest(
+            dataModel: Issues.self,
+            requestData: GitRequestRouter.gitSearchIssues(page, query)
+        ) { [weak self] result in
             switch result {
             case .success(let result):
                 self?.issuesData = result.items

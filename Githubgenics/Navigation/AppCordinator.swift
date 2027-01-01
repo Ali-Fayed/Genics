@@ -32,7 +32,9 @@ extension Storyboarded where Self: UIViewController {
         let vcID = String(describing: self)
         let storyBoard = UIStoryboard(name: storyboard.rawValue, bundle: nil)
         guard let controller = storyBoard.instantiateViewController(identifier: vcID) as? Self else {
-            AppLogger.ui.error("Failed to instantiate \(vcID, privacy: .public) from storyboard \(storyboard.rawValue, privacy: .public)")
+            AppLogger.interface.error(
+                "Failed to instantiate \(vcID, privacy: .public) from storyboard \(storyboard.rawValue, privacy: .public)"
+            )
             return Self()
         }
         return controller

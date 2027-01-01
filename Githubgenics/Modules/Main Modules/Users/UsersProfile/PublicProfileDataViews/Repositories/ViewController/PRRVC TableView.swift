@@ -38,15 +38,30 @@ extension PublicReposViewController: UITableViewDelegate, UITableViewDataSource 
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: true)
         guard let navigationController else { return }
-        viewModel.pushToDestnationVC(indexPath: indexPath, navigationController: navigationController, view: view, tableView: tableView, loadingSpinner: loadingSpinner)
+        viewModel.pushToDestnationVC(
+            indexPath: indexPath,
+            navigationController: navigationController,
+            view: view,
+            tableView: tableView,
+            loadingSpinner: loadingSpinner
+        )
     }
 
     func tableView(_ tableView: UITableView, willDisplay cell: UITableViewCell, forRowAt indexPath: IndexPath) {
         showTableViewSpinner(tableView: tableView)
-        viewModel.fetchMoreRepositories(at: indexPath, tableView: tableView, tableFooterView: tableFooterView, loadingSpinner: loadingSpinner)
+        viewModel.fetchMoreRepositories(
+            at: indexPath,
+            tableView: tableView,
+            tableFooterView: tableFooterView,
+            loadingSpinner: loadingSpinner
+        )
     }
 
-    func tableView( _ tableView: UITableView, contextMenuConfigurationForRowAt indexPath: IndexPath, point: CGPoint) -> UIContextMenuConfiguration? {
+    func tableView(
+        _ tableView: UITableView,
+        contextMenuConfigurationForRowAt indexPath: IndexPath,
+        point: CGPoint
+    ) -> UIContextMenuConfiguration? {
         let identifier = "\(String(describing: index))" as NSString
         return UIContextMenuConfiguration( identifier: identifier, previewProvider: nil) { [weak self] _ in
 

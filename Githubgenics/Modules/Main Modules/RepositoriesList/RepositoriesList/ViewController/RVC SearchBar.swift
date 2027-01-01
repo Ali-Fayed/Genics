@@ -37,7 +37,13 @@ extension RepositoriesViewController: UISearchBarDelegate {
         }
         DispatchQueue.main.async {
             self.tableView.reloadData()
-            self.viewModel.searchRepositories(tableView: self.tableView, loadingSpinner: self.loadingSpinner, query: query, page: self.pageNo, view: self.view)
+            self.viewModel.searchRepositories(
+                tableView: self.tableView,
+                loadingSpinner: self.loadingSpinner,
+                query: query,
+                page: self.pageNo,
+                view: self.view
+            )
             self.tableView.isHidden = false
         }
         UIView.animate(withDuration: 0.5, animations: {

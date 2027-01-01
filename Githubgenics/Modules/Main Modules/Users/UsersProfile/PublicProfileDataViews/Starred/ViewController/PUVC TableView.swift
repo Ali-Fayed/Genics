@@ -32,7 +32,12 @@ extension PublicStarredViewController: UITableViewDataSource, UITableViewDelegat
 
     func tableView(_ tableView: UITableView, willDisplay cell: UITableViewCell, forRowAt indexPath: IndexPath) {
         showTableViewSpinner(tableView: tableView)
-        viewModel.fetchMoreStarredRepos(at: indexPath, tableView: tableView, tableFooterView: tableFooterView, loadingSpinner: loadingSpinner)
+        viewModel.fetchMoreStarredRepos(
+            at: indexPath,
+            tableView: tableView,
+            tableFooterView: tableFooterView,
+            loadingSpinner: loadingSpinner
+        )
     }
 
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
@@ -50,7 +55,11 @@ extension PublicStarredViewController: UITableViewDataSource, UITableViewDelegat
         return indexPath
     }
 
-    func tableView( _ tableView: UITableView, contextMenuConfigurationForRowAt indexPath: IndexPath, point: CGPoint) -> UIContextMenuConfiguration? {
+    func tableView(
+        _ tableView: UITableView,
+        contextMenuConfigurationForRowAt indexPath: IndexPath,
+        point: CGPoint
+    ) -> UIContextMenuConfiguration? {
         let identifier = "\(String(describing: index))" as NSString
         return UIContextMenuConfiguration( identifier: identifier, previewProvider: nil) { [weak self] _ in
 

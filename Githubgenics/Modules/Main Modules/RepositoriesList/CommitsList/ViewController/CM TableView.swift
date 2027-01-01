@@ -27,7 +27,13 @@ extension CommitsViewController: UITableViewDelegate, UITableViewDataSource {
 
     func tableView(_ tableView: UITableView, willDisplay cell: UITableViewCell, forRowAt indexPath: IndexPath) {
        showTableViewSpinner(tableView: tableView)
-        viewModel.fetchMoreCommits(indexPath: indexPath, footerView: tableFooterView, tableView: tableView, loadingSpinner: loadingSpinner, page: pageNo)
+        viewModel.fetchMoreCommits(
+            indexPath: indexPath,
+            footerView: tableFooterView,
+            tableView: tableView,
+            loadingSpinner: loadingSpinner,
+            page: pageNo
+        )
     }
 
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {

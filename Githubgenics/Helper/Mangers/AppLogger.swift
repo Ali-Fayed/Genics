@@ -17,7 +17,7 @@ enum AppLogger {
     static let auth = Logger(subsystem: subsystem, category: "auth")
     static let network = Logger(subsystem: subsystem, category: "network")
     static let storage = Logger(subsystem: subsystem, category: "storage")
-    static let ui = Logger(subsystem: subsystem, category: "ui")
+    static let interface = Logger(subsystem: subsystem, category: "ui")
 }
 
 extension Collection {

@@ -65,11 +65,11 @@ class TokenManager {
         guard
             Constants.isOAuthConfigured,
             let url = URL(string: "https://api.github.com/applications/\(Constants.clientID)/token"),
-            let credentialsData = "\(Constants.clientID):\(Constants.clientSecret)".data(using: .utf8),
             let body = try? JSONSerialization.data(withJSONObject: ["access_token": token])
         else {
             return
         }
+        let credentialsData = Data("\(Constants.clientID):\(Constants.clientSecret)".utf8)
         var request = URLRequest(url: url)
         request.httpMethod = "DELETE"
         request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")

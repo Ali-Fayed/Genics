@@ -28,12 +28,20 @@ class PublicReposViewModel {
         return repositoryModel[indexPath.row]
     }
 
-    func renderClickedUserPublicRepositories(tableView: UITableView, view: UIView, loadingSpinner: JGProgressHUD, conditionLabel: UILabel ) {
+    func renderClickedUserPublicRepositories(
+        tableView: UITableView,
+        view: UIView,
+        loadingSpinner: JGProgressHUD,
+        conditionLabel: UILabel
+    ) {
         guard let user = passedUser else {return}
         if repositoryModel.isEmpty == true {
             loadingSpinner.show(in: view)
         }
-        NetworkingManger.shared.performRequest(dataModel: [Repository].self, requestData: GitRequestRouter.gitPublicUsersRepositories(pageNo, user.userName)) { [weak self] (result) in
+        NetworkingManger.shared.performRequest(
+            dataModel: [Repository].self,
+            requestData: GitRequestRouter.gitPublicUsersRepositories(pageNo, user.userName)
+        ) { [weak self] result in
             switch result {
             case .success(let result):
                 self?.repositoryModel = result
@@ -61,7 +69,11 @@ class PublicReposViewModel {
             if pageNo < totalPages {
                 pageNo += 1
                 guard let user = passedUser else {return}
-                NetworkingManger.shared.performRequest(dataModel: [Repository].self, requestData: GitRequestRouter.gitPublicUsersRepositories(pageNo, user.userName), pagination: true) { [weak self]  (result) in
+                NetworkingManger.shared.performRequest(
+                    dataModel: [Repository].self,
+                    requestData: GitRequestRouter.gitPublicUsersRepositories(pageNo, user.userName),
+                    pagination: true
+                ) { [weak self] result in
                     switch result {
                     case .success(let result):
                         DispatchQueue.main.async {
@@ -83,7 +95,13 @@ class PublicReposViewModel {
 
     }
 
-    func pushToDestnationVC(indexPath: IndexPath, navigationController: UINavigationController, view: UIView, tableView: UITableView, loadingSpinner: JGProgressHUD ) {
+    func pushToDestnationVC(
+        indexPath: IndexPath,
+        navigationController: UINavigationController,
+        view: UIView,
+        tableView: UITableView,
+        loadingSpinner: JGProgressHUD
+    ) {
         let commitsView = CommitsViewController.instaintiate(on: .commitsView)
         commitsView.viewModel.repository = repository
         commitsView.viewModel.fetchReposCommits(view: view, tableView: tableView, loadingSpinner: loadingSpinner)

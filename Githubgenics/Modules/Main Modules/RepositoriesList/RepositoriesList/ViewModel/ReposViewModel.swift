@@ -27,7 +27,10 @@ class ReposViewModel {
         if publicRepositories.isEmpty {
             loadingSpinner.show(in: view)
         }
-        NetworkingManger.shared.performRequest(dataModel: Repositories.self, requestData: GitRequestRouter.gitPublicRepositories(page, query)) { [weak self] (result) in
+        NetworkingManger.shared.performRequest(
+            dataModel: Repositories.self,
+            requestData: GitRequestRouter.gitPublicRepositories(page, query)
+        ) { [weak self] result in
             switch result {
             case .success(let result):
                 self?.publicRepositories = result.items
@@ -43,7 +46,10 @@ class ReposViewModel {
         if publicRepositories.isEmpty {
             loadingSpinner.show(in: view)
         }
-        NetworkingManger.shared.performRequest(dataModel: Repositories.self, requestData: GitRequestRouter.gitPublicRepositories(pageNo, "language:Swift")) { [weak self] (result) in
+        NetworkingManger.shared.performRequest(
+            dataModel: Repositories.self,
+            requestData: GitRequestRouter.gitPublicRepositories(pageNo, "language:Swift")
+        ) { [weak self] result in
             switch result {
             case .success(let result):
                 self?.publicRepositories = result.items
@@ -76,7 +82,11 @@ class ReposViewModel {
                 pageNo += 1
                 let searchText = searchController.searchBar.text
                let queryText = query(searchText: searchText)
-                NetworkingManger.shared.performRequest(dataModel: Repositories.self, requestData: GitRequestRouter.gitPublicRepositories(pageNo, queryText), pagination: true) { [weak self]  (result) in
+                NetworkingManger.shared.performRequest(
+                    dataModel: Repositories.self,
+                    requestData: GitRequestRouter.gitPublicRepositories(pageNo, queryText),
+                    pagination: true
+                ) { [weak self] result in
                     switch result {
                     case .success(let result):
                         DispatchQueue.main.async {

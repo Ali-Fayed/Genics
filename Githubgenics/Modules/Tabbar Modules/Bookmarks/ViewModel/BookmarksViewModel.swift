@@ -97,7 +97,13 @@ class BookmarksViewModel {
         noBookmarksState(tableView: tableView, conditionLabel: conditionLabel)
     }
 
-    func pushToDestnationVC(indexPath: IndexPath, navigationController: UINavigationController, view: UIView, tableView: UITableView, loadingSpinner: JGProgressHUD) {
+    func pushToDestnationVC(
+        indexPath: IndexPath,
+        navigationController: UINavigationController,
+        view: UIView,
+        tableView: UITableView,
+        loadingSpinner: JGProgressHUD
+    ) {
         let commitsView = CommitsViewController.instaintiate(on: .commitsView)
         commitsView.viewModel.savedRepos = passedRepo
         commitsView.viewModel.renderCachedReposCommits(view: view, tableView: tableView, loadingSpinner: loadingSpinner)

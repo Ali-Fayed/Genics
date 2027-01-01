@@ -33,10 +33,10 @@ enum GitRequestRouter {
 
     var baseURL: String {
         switch self {
-        case .gitAuthenticatedUserRepositories, .gitPublicRepositories, .gitRepositoriesCommits, .gitPublicUsersRepositories, .gitSearchUsers, .gitAuthenticatedUser, .gitAuthenticatedUserStarred, .gitAuthenticatedUserOrgs, .gitPublicUsersStarred, .gitPublicUsersOrgs, .gitPublicUserFollowers, .gitPublicUserFollowing, .gitPublicUserInfo, .gitUsersList, .gitSearchIssues, .gitListOrgs, .gitSearchCommits, .gitProjectRepo:
-            return "https://api.github.com"
         case .gitAccessToken:
             return "https://github.com"
+        default:
+            return "https://api.github.com"
         }
     }
 
@@ -44,7 +44,7 @@ enum GitRequestRouter {
         switch self {
         case .gitAccessToken:
             return .post
-        case .gitAuthenticatedUserRepositories, .gitPublicRepositories, .gitRepositoriesCommits, .gitPublicUsersRepositories, .gitSearchUsers, .gitAuthenticatedUser, .gitAuthenticatedUserStarred, .gitAuthenticatedUserOrgs, .gitPublicUsersStarred, .gitPublicUsersOrgs, .gitPublicUserFollowers, .gitPublicUserFollowing, .gitPublicUserInfo, .gitUsersList, .gitSearchIssues, .gitListOrgs, .gitSearchCommits, .gitProjectRepo:
+        default:
             return .get
         }
     }
@@ -114,7 +114,8 @@ enum GitRequestRouter {
             return ["per_page": "\(perPage)", "since": "\(since)"]
         case .gitAuthenticatedUser, .gitPublicUserInfo, .gitProjectRepo, .gitPublicUsersOrgs:
             return nil
-        case .gitAuthenticatedUserStarred, .gitAuthenticatedUserOrgs, .gitAuthenticatedUserRepositories, .gitPublicUserFollowers, .gitPublicUserFollowing:
+        case .gitAuthenticatedUserStarred, .gitAuthenticatedUserOrgs,
+             .gitAuthenticatedUserRepositories, .gitPublicUserFollowers, .gitPublicUserFollowing:
             return ["per_page": "30"]
         case.gitPublicUsersRepositories(let page, _), .gitPublicUsersStarred(let page, _), .gitRepositoriesCommits(let page, _):
             return ["per_page": "30", "page": "\(page)"]

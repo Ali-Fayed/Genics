@@ -63,7 +63,12 @@ extension UsersViewController: UITableViewDataSource, UITableViewDelegate, UITab
                     return queryString
                 }()
                 if index.row >= viewModel.numberOfUsersCells - 1 {
-                    viewModel.fetchUsers(tableView: self.tableView, searchController: searchController, loadingIndicator: loadingSpinner, query: query)
+                    viewModel.fetchUsers(
+                        tableView: self.tableView,
+                        searchController: searchController,
+                        loadingIndicator: loadingSpinner,
+                        query: query
+                    )
                 }
             }
         default:
@@ -83,7 +88,11 @@ extension UsersViewController: UITableViewDataSource, UITableViewDelegate, UITab
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
         return 60
     }
-    func tableView( _ tableView: UITableView, contextMenuConfigurationForRowAt indexPath: IndexPath, point: CGPoint) -> UIContextMenuConfiguration? {
+    func tableView(
+        _ tableView: UITableView,
+        contextMenuConfigurationForRowAt indexPath: IndexPath,
+        point: CGPoint
+    ) -> UIContextMenuConfiguration? {
         switch tableView {
         case self.tableView:
             let identifier = "\(String(describing: index))" as NSString
@@ -203,7 +212,7 @@ extension UsersViewController: UITableViewDataSource, UITableViewDelegate, UITab
                 return
             }
             guard let data, let image = UIImage(data: data) else {
-                AppLogger.ui.error("Downloaded user avatar data could not be decoded as UIImage")
+                AppLogger.interface.error("Downloaded user avatar data could not be decoded as UIImage")
                 return
             }
             DispatchQueue.main.async {

@@ -24,7 +24,11 @@ class PrivateStarredViewModel {
 
     func loadStarredRepos(tableView: UITableView, view: UIView, loadingSpinner: JGProgressHUD ) {
         loadingSpinner.show(in: view)
-        NetworkingManger.shared.performRequest(dataModel: [Repository].self, requestData: GitRequestRouter.gitAuthenticatedUserStarred, pagination: false) { [weak self] (result) in
+        NetworkingManger.shared.performRequest(
+            dataModel: [Repository].self,
+            requestData: GitRequestRouter.gitAuthenticatedUserStarred,
+            pagination: false
+        ) { [weak self] result in
             switch result {
             case .success(let result):
                 self?.starttedRepos = result

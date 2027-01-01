@@ -51,28 +51,35 @@ class ProfileViewModel {
         }
     }
 
-    func userProfileData(requestData: GitRequestRouter, userName: UILabel, userAvatar: UIImageView, userFollowData: UILabel, userBio: UILabel, userLoginName: UILabel, userLocation: UILabel, tableView: UITableView) {
-        NetworkingManger.shared.afSession.request(requestData).responseJSON { (response) in
+    func userProfileData(requestData: GitRequestRouter, views: ProfileHeaderViews) {
+        NetworkingManger.shared.afSession.request(requestData).responseJSON { response in
             switch response.result {
             case .success(let responseJSON):
                 let recievedJson = JSON(responseJSON)
                 let userAvatr = recievedJson["\(PrivateUser.userAvatar)"].stringValue
-                userName.text = recievedJson["\(PrivateUser.userName)"].stringValue
-                userAvatar.kf.setImage(with: URL(string: userAvatr), placeholder: nil, options: [.transition(.fade(0.7))], progressBlock: nil)
-                userAvatar.layer.masksToBounds = false
-                userAvatar.layer.cornerRadius = userAvatar.frame.height/2
-                userAvatar.clipsToBounds = true
-                userFollowData.text = "followers:  " + recievedJson["\(PrivateUser.userFollowers)"].stringValue + "  .  " + "following:  " + recievedJson["\(PrivateUser.userFollowing)"].stringValue
-                userBio.text = recievedJson["\(PrivateUser.userBio)"].stringValue
-                userLoginName.text = recievedJson["\(PrivateUser.userLoginName)"].stringValue
-                userLocation.text  = recievedJson["\(PrivateUser.userLocation)"].stringValue
-                tableView.isHidden = false
+                views.userName.text = recievedJson["\(PrivateUser.userName)"].stringValue
+                views.userAvatar.kf.setImage(
+                    with: URL(string: userAvatr),
+                    placeholder: nil,
+                    options: [.transition(.fade(0.7))],
+                    progressBlock: nil
+                )
+                views.userAvatar.layer.masksToBounds = false
+                views.userAvatar.layer.cornerRadius = views.userAvatar.frame.height / 2
+                views.userAvatar.clipsToBounds = true
+                let followers = recievedJson["\(PrivateUser.userFollowers)"].stringValue
+                let following = recievedJson["\(PrivateUser.userFollowing)"].stringValue
+                views.userFollowData.text = "followers:  \(followers)  .  following:  \(following)"
+                views.userBio.text = recievedJson["\(PrivateUser.userBio)"].stringValue
+                views.userLoginName.text = recievedJson["\(PrivateUser.userLoginName)"].stringValue
+                views.userLocation.text = recievedJson["\(PrivateUser.userLocation)"].stringValue
+                views.tableView.isHidden = false
             case .failure(let error):
                 CustomViews.shared.showAlert(message: error.localizedDescription, title: "AuthenticationError")
             }
         }
-        profileTableData.append(ProfileTableData(cellHeader: "\(Titles.repositoriesViewTitle)", image: "Repositories" ))
-        profileTableData.append(ProfileTableData(cellHeader: "\(Titles.starredViewTitle)", image: "Startted" ))
+        profileTableData.append(ProfileTableData(cellHeader: "\(Titles.repositoriesViewTitle)", image: "Repositories"))
+        profileTableData.append(ProfileTableData(cellHeader: "\(Titles.starredViewTitle)", image: "Startted"))
         profileTableData.append(ProfileTableData(cellHeader: "\(Titles.organizationsViewTitle)", image: "Organizations"))
     }
 
@@ -99,4 +106,14 @@ class ProfileViewModel {
 struct ProfileTableData {
     let cellHeader: String
     let image: String
+}
+
+struct ProfileHeaderViews {
+    let userName: UILabel
+    let userAvatar: UIImageView
+    let userFollowData: UILabel
+    let userBio: UILabel
+    let userLoginName: UILabel
+    let userLocation: UILabel
+    let tableView: UITableView
 }

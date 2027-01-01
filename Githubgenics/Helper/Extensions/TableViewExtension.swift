@@ -18,7 +18,7 @@ extension UITableView {
     func dequeue<Cell: UITableViewCell>() -> Cell {
         let identifier = String(describing: Cell.self)
         guard let cell = self.dequeueReusableCell(withIdentifier: identifier) as? Cell else {
-            AppLogger.ui.error("Failed to dequeue reusable cell with identifier \(identifier, privacy: .public)")
+            AppLogger.interface.error("Failed to dequeue reusable cell with identifier \(identifier, privacy: .public)")
             return Cell(style: .default, reuseIdentifier: identifier)
         }
         return cell

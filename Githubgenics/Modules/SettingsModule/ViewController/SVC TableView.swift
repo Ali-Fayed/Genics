@@ -60,77 +60,69 @@ extension SettingsViewController {
         tableView.deselectRow(at: indexPath, animated: true)
         switch indexPath.section {
         case 0:
-            switch indexPath.row {
-            case 0:
-                break
-            case 1:
-                let resetSearchHistory = NSFetchRequest<NSFetchRequestResult>(entityName: Entities.searchHistoryEntity)
-                let resetLastSearch = NSFetchRequest<NSFetchRequestResult>(entityName: Entities.lastSearchEntity)
-                let resetHistory = NSBatchDeleteRequest(fetchRequest: resetSearchHistory)
-                let resetLast = NSBatchDeleteRequest(fetchRequest: resetLastSearch)
-                do {
-                    try context.execute(resetHistory)
-                    try context.execute(resetLast)
-                    try context.save()
-                    DispatchQueue.main.async {
-                        HapticsManger.shared.selectionVibrate(for: .heavy)
-                    }
-
-                } catch {
-                    AppLogger.storage.error("Failed to clear search history records: \(error.localizedDescription, privacy: .public)")
-                }
-            default:
-                //
-                let resetUsersEntity = NSFetchRequest<NSFetchRequestResult>(entityName: Entities.usersEntity)
-                let resetRepositoryEntity = NSFetchRequest<NSFetchRequestResult>(entityName: Entities.repositoryEntity)
-                let resetUsers = NSBatchDeleteRequest(fetchRequest: resetUsersEntity)
-                let resetRepos = NSBatchDeleteRequest(fetchRequest: resetRepositoryEntity)
-
-                do {
-                    try self.context.execute(resetUsers)
-                    try self.context.execute(resetRepos)
-                    try self.context.save()
-                    DispatchQueue.main.async {
-                        HapticsManger.shared.selectionVibrate(for: .heavy)
-                    }
-                } catch {
-                    AppLogger.storage.error("Failed to clear bookmark records: \(error.localizedDescription, privacy: .public)")
-                }
-            //
-
-            }
+            handleGeneralSelection(row: indexPath.row)
         case 1:
-            switch indexPath.row {
-            case 0:
-                let policyURL = "https://docs.github.com/en/github/site-policy/github-privacy-statement"
-                guard let url = URL.safeHTTPURL(from: policyURL) else { return }
-                let policyVC = SFSafariViewController(url: url)
-                self.present(policyVC, animated: true)
-            default:
-                let termsURL = "https://docs.github.com/en/github/site-policy/github-terms-of-service"
-                guard let url = URL.safeHTTPURL(from: termsURL) else { return }
-                let termsVC = SFSafariViewController(url: url)
-                self.present(termsVC, animated: true)
-            }
+            handlePolicySelection(row: indexPath.row)
         case 2:
-            guard let settingsUrl = URL(string: UIApplication.openSettingsURLString) else {
-                return
-            }
-            if UIApplication.shared.canOpenURL(settingsUrl) {
-                UIApplication.shared.open(settingsUrl, completionHandler: { (success) in
-                    AppLogger.ui.debug("Opened system settings: \(success, privacy: .public)")
-                })
-            }
+            openSystemSettings()
         default:
-            if isLoggedIn {
-                navigationController?.popViewController(animated: true)
-                TokenManager.shared.clearAccessToken()
-            } else {
-                let loginView = LoginViewController.instaintiate(on: .loginView)
-                loginView.hidesBottomBarWhenPushed = true
-                loginView.getGitHubAccessToken()
-                navigationController?.pushViewController(loginView, animated: true)
+            handleAccountSelection()
+        }
+    }
+
+    private func handleGeneralSelection(row: Int) {
+        switch row {
+        case 0:
+            break
+        case 1:
+            batchDelete(entityNames: [Entities.searchHistoryEntity, Entities.lastSearchEntity], label: "search history records")
+        default:
+            batchDelete(entityNames: [Entities.usersEntity, Entities.repositoryEntity], label: "bookmark records")
+        }
+    }
+
+    private func batchDelete(entityNames: [String], label: String) {
+        do {
+            for entityName in entityNames {
+                let request = NSFetchRequest<NSFetchRequestResult>(entityName: entityName)
+                try context.execute(NSBatchDeleteRequest(fetchRequest: request))
             }
+            try context.save()
+            DispatchQueue.main.async {
+                HapticsManger.shared.selectionVibrate(for: .heavy)
+            }
+        } catch {
+            AppLogger.storage.error("Failed to clear \(label, privacy: .public): \(error.localizedDescription, privacy: .public)")
+        }
+    }
+
+    private func handlePolicySelection(row: Int) {
+        let urlString = row == 0
+            ? "https://docs.github.com/en/github/site-policy/github-privacy-statement"
+            : "https://docs.github.com/en/github/site-policy/github-terms-of-service"
+        guard let url = URL.safeHTTPURL(from: urlString) else { return }
+        let safariVC = SFSafariViewController(url: url)
+        self.present(safariVC, animated: true)
+    }
+
+    private func openSystemSettings() {
+        guard let settingsUrl = URL(string: UIApplication.openSettingsURLString) else { return }
+        if UIApplication.shared.canOpenURL(settingsUrl) {
+            UIApplication.shared.open(settingsUrl, completionHandler: { success in
+                AppLogger.interface.debug("Opened system settings: \(success, privacy: .public)")
+            })
+        }
+    }
+
+    private func handleAccountSelection() {
+        if isLoggedIn {
+            navigationController?.popViewController(animated: true)
+            TokenManager.shared.clearAccessToken()
+        } else {
+            let loginView = LoginViewController.instaintiate(on: .loginView)
+            loginView.hidesBottomBarWhenPushed = true
+            loginView.getGitHubAccessToken()
+            navigationController?.pushViewController(loginView, animated: true)
         }
     }
 

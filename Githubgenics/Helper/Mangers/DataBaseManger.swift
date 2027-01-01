@@ -56,7 +56,10 @@ class DataBaseManger {
             }
             completion(result)
         } catch {
-            AppLogger.storage.error("Core Data fetch failed for \(String(describing: T.self), privacy: .public): \(error.localizedDescription, privacy: .public)")
+            let typeName = String(describing: T.self)
+            AppLogger.storage.error(
+                "Core Data fetch failed for \(typeName, privacy: .public): \(error.localizedDescription, privacy: .public)"
+            )
             completion([])
         }
     }

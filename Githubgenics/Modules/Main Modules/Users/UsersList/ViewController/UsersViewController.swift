@@ -71,7 +71,12 @@ class UsersViewController: CommonViews {
         if searchController.searchBar.text?.isEmpty == true {
             viewModel.fetchUsers(tableView: tableView, searchController: searchController, loadingIndicator: loadingSpinner, query: "a")
         } else {
-            viewModel.fetchUsers(tableView: self.tableView, searchController: searchController, loadingIndicator: loadingSpinner, query: query)
+            viewModel.fetchUsers(
+                tableView: self.tableView,
+                searchController: searchController,
+                loadingIndicator: loadingSpinner,
+                query: query
+            )
         }
     }
     func renderRecentHistoryHiddenConditions() {
@@ -115,7 +120,9 @@ extension UsersViewController: UISearchBarDelegate {
             } else {
                 self.recentSearchTable.isHidden = false
             }
-            if self.searchController.searchBar.text?.isEmpty == true, self.viewModel.lastSearch.isEmpty == true, self.viewModel.searchHistory.isEmpty == true {
+            if self.searchController.searchBar.text?.isEmpty == true,
+               self.viewModel.lastSearch.isEmpty,
+               self.viewModel.searchHistory.isEmpty {
                 self.conditionLabel.isHidden = false
             } else {
                 self.conditionLabel.isHidden = true
@@ -168,10 +175,13 @@ extension UsersViewController: UICollectionViewDataSource, UICollectionViewDeleg
     }
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         guard
-            let cell = collectionView.dequeueReusableCell(withReuseIdentifier: LastSearchCollectionCell.lastSearchCell, for: indexPath) as? LastSearchCollectionCell,
+            let cell = collectionView.dequeueReusableCell(
+                withReuseIdentifier: LastSearchCollectionCell.lastSearchCell,
+                for: indexPath
+            ) as? LastSearchCollectionCell,
             let model = viewModel.lastSearch[safe: indexPath.row]
         else {
-            AppLogger.ui.error("Failed to dequeue LastSearchCollectionCell at item \(indexPath.item, privacy: .public)")
+            AppLogger.interface.error("Failed to dequeue LastSearchCollectionCell at item \(indexPath.item, privacy: .public)")
             return UICollectionViewCell()
         }
         cell.cellData(with: model)

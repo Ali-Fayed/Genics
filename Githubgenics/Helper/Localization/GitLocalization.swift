@@ -16,7 +16,10 @@ struct Titles {
     static let guestModeWithoutGithubTitle = "Try without Github!".localized()
     static let byContinue            = "by continue any way you will face API usage limit issues!".localized()
     static let loginOptions               = "Login Options".localized()
-    static let makeSure              = "make sure you read the README file and fetch your client ID & client secret to Login with Github and avoid 404 web error or Try without!!".localized()
+    static let makeSure = (
+        "make sure you read the README file and fetch your client ID & client secret to Login with Github " +
+        "and avoid 404 web error or Try without!!"
+    ).localized()
     static let bySign                = "By sigining in you accept Github".localized()
     static let continueLabel             = "Continue!".localized()
     static let termsOfUseTitle        = "Terms of use".localized()

@@ -28,7 +28,10 @@ class PrivateReposViewModel {
         if self.repositoryModel.isEmpty == true {
             loadingSpinner.show(in: view)
         }
-        NetworkingManger.shared.performRequest(dataModel: [Repository].self, requestData: GitRequestRouter.gitAuthenticatedUserRepositories) { [weak self] (result) in
+        NetworkingManger.shared.performRequest(
+            dataModel: [Repository].self,
+            requestData: GitRequestRouter.gitAuthenticatedUserRepositories
+        ) { [weak self] result in
             switch result {
             case .success(let result):
                 self?.repositoryModel = result
@@ -42,7 +45,11 @@ class PrivateReposViewModel {
     }
 
     func fetchMoreUserRepos(tableView: UITableView, loadingSpinner: JGProgressHUD, view: UIView, page: Int) {
-        NetworkingManger.shared.performRequest(dataModel: [Repository].self, requestData: GitRequestRouter.gitAuthenticatedUserRepositories, pagination: true) { [weak self]  (result) in
+        NetworkingManger.shared.performRequest(
+            dataModel: [Repository].self,
+            requestData: GitRequestRouter.gitAuthenticatedUserRepositories,
+            pagination: true
+        ) { [weak self] result in
             switch result {
             case .success(let result):
                 DispatchQueue.main.async {
