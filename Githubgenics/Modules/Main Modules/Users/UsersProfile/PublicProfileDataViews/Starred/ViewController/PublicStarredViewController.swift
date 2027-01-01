@@ -46,20 +46,29 @@ class PublicStarredViewController: CommonViews {
         
     // load button state UD
     func renderStarState () {
-        if let checks = UserDefaults.standard.value(forKey: viewModel.passedUser!.userURL) as? NSData {
-            do {
-                try starButton = NSKeyedUnarchiver.unarchiveTopLevelObjectWithData(checks as Data) as! [Int : Bool]
-            } catch {
-                //
+        guard
+            let userURL = viewModel.passedUser?.userURL,
+            let checks = UserDefaults.standard.data(forKey: userURL)
+        else { return }
+        do {
+            let decoded = try NSKeyedUnarchiver.unarchivedObject(
+                ofClasses: [NSDictionary.self, NSNumber.self],
+                from: checks
+            ) as? [Int: Bool]
+            if let decoded {
+                starButton = decoded
             }
+        } catch {
+            //
         }
     }
     
     // save button state in UD
     func saveStarState () {
+        guard let userURL = viewModel.passedUser?.userURL else { return }
         do {
-            try UserDefaults.standard.set(NSKeyedArchiver.archivedData(withRootObject: starButton, requiringSecureCoding: true), forKey: viewModel.passedUser!.userURL)
-            UserDefaults.standard.synchronize()
+            let archived = try NSKeyedArchiver.archivedData(withRootObject: starButton, requiringSecureCoding: true)
+            UserDefaults.standard.set(archived, forKey: userURL)
         } catch {
             //
         }

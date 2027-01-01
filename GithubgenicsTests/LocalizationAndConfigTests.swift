@@ -45,4 +45,15 @@ struct LocalizationAndConfigTests {
         #expect(viewModel.getHomeCellViewModel(at: IndexPath(row: 0, section: 0)).cellHeader == Titles.usersViewTitle)
         #expect(viewModel.getSearchOptionsCellViewModel(at: IndexPath(row: 1, section: 0)).cellHeader == Titles.repositoriesViewTitle)
     }
+
+    @Test("Secure coding round-trips star state dictionary without deprecated unarchiver APIs")
+    func starStateSecureCodingRoundTrip() throws {
+        let original: [Int: Bool] = [0: true, 3: false, 7: true]
+        let archived = try NSKeyedArchiver.archivedData(withRootObject: original, requiringSecureCoding: true)
+        let decoded = try NSKeyedUnarchiver.unarchivedObject(
+            ofClasses: [NSDictionary.self, NSNumber.self],
+            from: archived
+        ) as? [Int: Bool]
+        #expect(decoded == original)
+    }
 }

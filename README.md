@@ -35,7 +35,7 @@
  ## App Technologies:
  
 * App Current Version: V1.3
-* Supported IOS : IOS 13 or above
+* Supported iOS : iOS 17.0 or above
 * Swift Frameworks : UIKit - SafariServices - AuthenticationWS 
 * DataStorage : Sqlite
 * Third party Libraries : [Alamofire][Alamofire] - [Kingfisher][Kingfisher] - [Lottie][Lottie] - [IQKeyboard][IQKeyboard] - [SkeletonView][SkeletonView] - [SwiftyJSON][SwiftyJSON] - [JGProgressHUD][JGProgressHUD]

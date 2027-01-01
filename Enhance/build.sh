@@ -37,5 +37,4 @@ xcodebuild test \
   -workspace Githubgenics.xcworkspace \
   -scheme Githubgenics \
   -destination "platform=iOS Simulator,id=$SIM_ID" \
-  IPHONEOS_DEPLOYMENT_TARGET=15.0 \
   -quiet

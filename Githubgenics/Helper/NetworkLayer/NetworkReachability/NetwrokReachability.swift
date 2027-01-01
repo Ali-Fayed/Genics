@@ -63,17 +63,17 @@ class GitNetwrokReachability {
     }
     
     func showOfflineAlert() {
-        let rootViewController = UIApplication.shared.windows.first?.rootViewController
+        let rootViewController = UIApplication.shared.activeRootViewController
         rootViewController?.present(offlineAlertController, animated: true, completion: nil)
     }
     
     func show() {
-        let rootViewController = UIApplication.shared.windows.first?.rootViewController
+        let rootViewController = UIApplication.shared.activeRootViewController
         rootViewController?.present(connectionFailed, animated: true, completion: nil)
     }
     
     func dismissOfflineAlert() {
-        let rootViewController = UIApplication.shared.windows.first?.rootViewController
+        let rootViewController = UIApplication.shared.activeRootViewController
         rootViewController?.dismiss(animated: true, completion: nil)
     }
 }
