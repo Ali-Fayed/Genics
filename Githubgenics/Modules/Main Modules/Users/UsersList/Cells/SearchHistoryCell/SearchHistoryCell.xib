@@ -18,12 +18,12 @@
                 <autoresizingMask key="autoresizingMask"/>
             </tableViewCellContentView>
             <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
-            <color key="backgroundColor" name="ViewsColorBallet"/>
+            <color key="backgroundColor" name="background"/>
             <point key="canvasLocation" x="-197" y="96"/>
         </tableViewCell>
     </objects>
     <resources>
-        <namedColor name="ViewsColorBallet">
+        <namedColor name="background">
             <color red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
     </resources>

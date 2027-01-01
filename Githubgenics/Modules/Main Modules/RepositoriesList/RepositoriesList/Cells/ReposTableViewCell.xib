@@ -29,7 +29,7 @@
                         <nil key="textColor"/>
                         <nil key="highlightedColor"/>
                     </label>
-                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="fav_star" translatesAutoresizingMaskIntoConstraints="NO" id="XTm-mQ-2Ga">
+                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="favoriteStar" translatesAutoresizingMaskIntoConstraints="NO" id="XTm-mQ-2Ga">
                         <rect key="frame" x="12" y="63" width="20" height="20"/>
                         <constraints>
                             <constraint firstAttribute="height" constant="20" id="WFB-kJ-2rY"/>
@@ -42,7 +42,7 @@
                         <nil key="textColor"/>
                         <nil key="highlightedColor"/>
                     </label>
-                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="red" translatesAutoresizingMaskIntoConstraints="NO" id="u2O-JB-Pia">
+                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="favoriteStarSelected" translatesAutoresizingMaskIntoConstraints="NO" id="u2O-JB-Pia">
                         <rect key="frame" x="134.66666666666666" y="64" width="20" height="20"/>
                         <constraints>
                             <constraint firstAttribute="width" constant="20" id="PXb-Ee-AJk"/>
@@ -77,7 +77,7 @@
                 </userDefinedRuntimeAttributes>
             </tableViewCellContentView>
             <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
-            <color key="backgroundColor" name="ViewsColorBallet"/>
+            <color key="backgroundColor" name="background"/>
             <userDefinedRuntimeAttributes>
                 <userDefinedRuntimeAttribute type="boolean" keyPath="isSkeletonable" value="YES"/>
             </userDefinedRuntimeAttributes>
@@ -92,9 +92,9 @@
         </tableViewCell>
     </objects>
     <resources>
-        <image name="fav_star" width="25" height="23.5"/>
-        <image name="red" width="600" height="600"/>
-        <namedColor name="ViewsColorBallet">
+        <image name="favoriteStar" width="25" height="23.5"/>
+        <image name="favoriteStarSelected" width="600" height="600"/>
+        <namedColor name="background">
             <color red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
     </resources>

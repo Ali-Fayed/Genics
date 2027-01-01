@@ -14,6 +14,8 @@
 		8003D34D2E270B69B11F54DD /* DataLayer in Frameworks */ = {isa = PBXBuildFile; productRef = 22B39E53D9648380EA0087E4 /* DataLayer */; };
 		78E9AA534FB5B81F079DFE3A /* Domain in Frameworks */ = {isa = PBXBuildFile; productRef = DED0FAB7836621A46070A67A /* Domain */; };
 		3F14035CBF18692571925056 /* CoordinatorKit in Frameworks */ = {isa = PBXBuildFile; productRef = CFA965BC4CF7086EA1F8C945 /* CoordinatorKit */; };
+		5A1B2C3D4E5F60718293A4B7 /* DesignSystem in Frameworks */ = {isa = PBXBuildFile; productRef = 5A1B2C3D4E5F60718293A4B6 /* DesignSystem */; };
+		5A1B2C3D4E5F60718293A4B8 /* DesignSystem in Frameworks */ = {isa = PBXBuildFile; productRef = 5A1B2C3D4E5F60718293A4B6 /* DesignSystem */; };
 		4C922974E97E891B828B592A /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0C00FFDBDEAB69966CB85437 /* Foundation.framework */; };
 		211AA3D922246EF4589D7C29 /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = F4CEE32E7D8C0D8C48E4EA07 /* Lottie */; };
 		C0CED4A703F8EF11DF192B50 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = DA15FAF49415337C6A483C89 /* Kingfisher */; };
@@ -48,6 +50,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				4C922974E97E891B828B592A /* Foundation.framework in Frameworks */,
+				5A1B2C3D4E5F60718293A4B8 /* DesignSystem in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -63,6 +66,7 @@
 				8003D34D2E270B69B11F54DD /* DataLayer in Frameworks */,
 				78E9AA534FB5B81F079DFE3A /* Domain in Frameworks */,
 				3F14035CBF18692571925056 /* CoordinatorKit in Frameworks */,
+				5A1B2C3D4E5F60718293A4B7 /* DesignSystem in Frameworks */,
 				C0CED4A703F8EF11DF192B50 /* Kingfisher in Frameworks */,
 				211AA3D922246EF4589D7C29 /* Lottie in Frameworks */,
 				F7A73595B39A1F70924319CC /* JGProgressHUD in Frameworks */,
@@ -167,6 +171,9 @@
 				F6F96DA110924552C8967FA4 /* GithubgenicsTests */,
 			);
 			name = GithubgenicsTests;
+			packageProductDependencies = (
+				5A1B2C3D4E5F60718293A4B6 /* DesignSystem */,
+			);
 			productName = GithubgenicsTests;
 			productReference = 3B8B310E849158F2A7205052 /* GithubgenicsTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
@@ -196,6 +203,7 @@
 				22B39E53D9648380EA0087E4 /* DataLayer */,
 				DED0FAB7836621A46070A67A /* Domain */,
 				CFA965BC4CF7086EA1F8C945 /* CoordinatorKit */,
+				5A1B2C3D4E5F60718293A4B6 /* DesignSystem */,
 				DA15FAF49415337C6A483C89 /* Kingfisher */,
 				F4CEE32E7D8C0D8C48E4EA07 /* Lottie */,
 				81AE0C1C528ACC27C5C1FBA2 /* JGProgressHUD */,
@@ -237,6 +245,7 @@
 				CA6FCD130CB6E927C2165D75 /* XCLocalSwiftPackageReference "Packages/DataLayer" */,
 				87CADE8BE1F8441E142753DB /* XCLocalSwiftPackageReference "Packages/Domain" */,
 				87D07B43025390B8384EA4D4 /* XCLocalSwiftPackageReference "Packages/CoordinatorKit" */,
+				5A1B2C3D4E5F60718293A4B5 /* XCLocalSwiftPackageReference "Packages/DesignSystem" */,
 				B59B6D29621FDEC6C9D78BEA /* XCRemoteSwiftPackageReference "SkeletonView" */,
 				F708DDBBE3B0C26B11A8D5D0 /* XCRemoteSwiftPackageReference "Kingfisher" */,
 				F7514424AFC93FCF0A9C92C0 /* XCRemoteSwiftPackageReference "lottie-spm" */,
@@ -401,6 +410,10 @@
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Packages/CoordinatorKit;
 		};
+		5A1B2C3D4E5F60718293A4B5 /* XCLocalSwiftPackageReference "Packages/DesignSystem" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/DesignSystem;
+		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCRemoteSwiftPackageReference section */
@@ -481,6 +494,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 87D07B43025390B8384EA4D4 /* XCLocalSwiftPackageReference "Packages/CoordinatorKit" */;
 			productName = CoordinatorKit;
+		};
+		5A1B2C3D4E5F60718293A4B6 /* DesignSystem */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5A1B2C3D4E5F60718293A4B5 /* XCLocalSwiftPackageReference "Packages/DesignSystem" */;
+			productName = DesignSystem;
 		};
 		81AE0C1C528ACC27C5C1FBA2 /* JGProgressHUD */ = {
 			isa = XCSwiftPackageProductDependency;

@@ -44,7 +44,7 @@
                                                 </label>
                                             </subviews>
                                         </tableViewCellContentView>
-                                        <color key="backgroundColor" name="ViewsColorBallet"/>
+                                        <color key="backgroundColor" name="background"/>
                                     </tableViewCell>
                                 </prototypes>
                                 <connections>
@@ -73,7 +73,7 @@
         </scene>
     </scenes>
     <resources>
-        <namedColor name="ViewsColorBallet">
+        <namedColor name="background">
             <color red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
         <systemColor name="systemBackgroundColor">

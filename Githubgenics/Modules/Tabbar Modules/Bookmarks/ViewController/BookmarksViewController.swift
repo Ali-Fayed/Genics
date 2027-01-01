@@ -6,6 +6,7 @@
 //  Copyright © 2021 Githubgenics. All rights reserved.
 //
 
+import DesignSystem
 import UIKit
 import CoreData
 
@@ -18,14 +19,7 @@ class BookmarksViewController: CommonViews {
         return BookmarksViewModel()
     }()
     // MARK: - UIcomponent
-    let searchLabel: UILabel = {
-        let label = UILabel()
-        label.isHidden = true
-        label.text = Titles.searchForBookmarks
-        label.textAlignment = .center
-        label.font = .systemFont(ofSize: 21, weight: .medium)
-        return label
-    }()
+    let searchLabel = AppConditionLabel()
     // MARK: - LifeCycle
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -39,8 +33,8 @@ class BookmarksViewController: CommonViews {
         viewModel.noBookmarksState(tableView: tableView, conditionLabel: conditionLabel)
     }
     override func viewDidLayoutSubviews() {
-        searchLabel.frame = CGRect(x: view.width/4, y: (view.height-200)/2, width: view.width/2, height: 200)
-        conditionLabel.frame = CGRect(x: view.width/4, y: (view.height-200)/2, width: view.width/2, height: 200)
+        searchLabel.placeCentered(in: view)
+        conditionLabel.placeCentered(in: view)
     }
     // MARK: - ViewMethods
     func initView() {
@@ -51,6 +45,7 @@ class BookmarksViewController: CommonViews {
         tableView.tableFooterView = UIView()
         searchController.searchBar.delegate = self
         setupSearchController(search: searchController)
+        searchLabel.text = Titles.searchForBookmarks
         view.addSubview(searchLabel)
         view.addSubview(conditionLabel)
         searchLabel.isHidden = true

@@ -6,6 +6,7 @@
 //  Copyright © 2020 Githubgenics. All rights reserved.
 //
 
+import DesignSystem
 import Security
 import UIKit
 import SafariServices
@@ -75,13 +76,13 @@ class LoginViewController: CommonViews {
         sheet.addAction(UIAlertAction(title: Titles.guestModeTitle, style: .default, handler: { [weak self] _ in
             guard let self else { return }
             let alert = UIAlertController(title: "", message: Titles.byContinue, preferredStyle: .alert)
-            alert.view.tintColor = UIColor.black
+            alert.view.tintColor = AppColors.uiColor(.alertTint)
             let action = UIAlertAction(title: Titles.continueLabel, style: .default) { [weak self] _ in
                 let tabBarView = TabBarViewController.instaintiate(on: .tabBarView)
                 tabBarView.modalPresentationStyle = .fullScreen
                 self?.navigationController?.pushViewController(tabBarView, animated: true)
             }
-            action.setValue(UIColor(named: "Color"), forKey: "titleTextColor")
+            action.setValue(AppColors.uiColor(.textPrimary), forKey: "titleTextColor")
             alert.addAction(action)
             self.present(alert, animated: true)
         }))

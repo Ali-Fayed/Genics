@@ -7,6 +7,7 @@
 //
 
 import CoreData
+import DesignSystem
 import UIKit
 import SafariServices
 
@@ -35,15 +36,15 @@ class HomeViewModel {
         return searchTableData[indexPath.row]
     }
     func initHomeTableCellData() {
-        profileTableData.append(ProfileTableData(cellHeader: "\(Titles.usersViewTitle)", image: "Profile"))
-        profileTableData.append(ProfileTableData(cellHeader: "\(Titles.repositoriesViewTitle)", image: "Repositories" ))
-        profileTableData.append(ProfileTableData(cellHeader: "\(Titles.issuesViewTitle)", image: "Issues"))
-        profileTableData.append(ProfileTableData(cellHeader: "\(Titles.gitHubURL)", image: "GithubWeb"))
+        profileTableData.append(ProfileTableData(cellHeader: "\(Titles.usersViewTitle)", image: "users"))
+        profileTableData.append(ProfileTableData(cellHeader: "\(Titles.repositoriesViewTitle)", image: "repositories" ))
+        profileTableData.append(ProfileTableData(cellHeader: "\(Titles.issuesViewTitle)", image: "issues"))
+        profileTableData.append(ProfileTableData(cellHeader: "\(Titles.gitHubURL)", image: "githubWebsite"))
     }
     func initSearchOptionsTableCellData() {
-        searchTableData.append(ProfileTableData(cellHeader: "\(Titles.usersViewTitle)", image: "peoples"))
-        searchTableData.append(ProfileTableData(cellHeader: "\(Titles.repositoriesViewTitle)", image: "repoSearch" ))
-        searchTableData.append(ProfileTableData(cellHeader: "\(Titles.issuesViewTitle)", image: "issue"))
+        searchTableData.append(ProfileTableData(cellHeader: "\(Titles.usersViewTitle)", image: "searchUsers"))
+        searchTableData.append(ProfileTableData(cellHeader: "\(Titles.repositoriesViewTitle)", image: "searchRepositories" ))
+        searchTableData.append(ProfileTableData(cellHeader: "\(Titles.issuesViewTitle)", image: "searchIssues"))
     }
     func initLocalDataBaseCellData() {
         DataBaseManger().fetch(returnType: SearchHistory.self) { [weak self] (result) in
@@ -84,13 +85,7 @@ class HomeViewModel {
         }
     }
     func initTableViewHeaderInSection(with labelText: String, view: UIView) -> UIView {
-        let sectionView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.size.width, height: 40))
-        let label = UILabel(frame: CGRect(x: 15, y: 5, width: sectionView.frame.size.width - 15, height: sectionView.frame.height-10))
-        label.font = .systemFont(ofSize: 20, weight: .semibold)
-        sectionView.addSubview(label)
-        label.text = Titles.featuresTitle
-        label.text = labelText
-        return sectionView
+        AppSectionHeader(width: view.frame.size.width, title: labelText)
     }
 
     func pushToRepoURLPage(viewController: UIViewController) {

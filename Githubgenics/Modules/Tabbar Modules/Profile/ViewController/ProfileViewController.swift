@@ -35,7 +35,7 @@ class ProfileViewController: CommonViews {
         viewModel.loggedInStatus(tableView: tableView, conditionLabel: conditionLabel)
     }
     override func viewDidLayoutSubviews() {
-        conditionLabel.frame = CGRect(x: view.width/4, y: (view.height-200)/2, width: view.width/2, height: 200)
+        conditionLabel.placeCentered(in: view)
     }
     // MARK: - ViewMethods
     func initView() {

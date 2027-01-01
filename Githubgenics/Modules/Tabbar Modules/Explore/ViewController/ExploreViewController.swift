@@ -6,6 +6,7 @@
 //  Copyright © 2021 Githubgenics. All rights reserved.
 //
 
+import DesignSystem
 import UIKit
 
 class ExploreViewController: CommonViews {
@@ -67,20 +68,14 @@ extension ExploreViewController: UITableViewDelegate, UITableViewDataSource {
         }
     }
     func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
-        let sectionView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.size.width, height: 40))
-        let label = UILabel(frame: CGRect(x: 15, y: 5, width: sectionView.frame.size.width - 15, height: sectionView.frame.height-10))
-        label.font = .systemFont(ofSize: 20, weight: .semibold)
-        sectionView.addSubview(label)
-            switch section {
-            case 0:
-              return nil
-            case 1:
-                label.text = "Trending Today"
-                return sectionView
-            default:
-                label.text = "For You"
-                return sectionView
-            }
+        switch section {
+        case 0:
+            return nil
+        case 1:
+            return AppSectionHeader(width: view.frame.size.width, title: "Trending Today")
+        default:
+            return AppSectionHeader(width: view.frame.size.width, title: "For You")
+        }
     }
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
         switch indexPath.section {

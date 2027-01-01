@@ -52,7 +52,7 @@
                                         <constraint firstItem="gTv-7I-peX" firstAttribute="top" secondItem="Ydj-yp-d13" secondAttribute="topMargin" constant="1" id="yHC-hg-V8I"/>
                                     </constraints>
                                 </tableViewCellContentView>
-                                <color key="backgroundColor" name="ViewsColorBallet"/>
+                                <color key="backgroundColor" name="background"/>
                                 <connections>
                                     <outlet property="darkModeLabel" destination="dKx-5Z-EeJ" id="FWs-qk-YHE"/>
                                     <outlet property="darkModeSwitch" destination="gTv-7I-peX" id="EI0-Yd-BhO"/>
@@ -79,7 +79,7 @@
                                         <constraint firstItem="WSr-6s-QDW" firstAttribute="trailing" secondItem="W1a-IZ-JAe" secondAttribute="trailingMargin" constant="5" id="ZBT-TQ-PKo"/>
                                     </constraints>
                                 </tableViewCellContentView>
-                                <color key="backgroundColor" name="ViewsColorBallet"/>
+                                <color key="backgroundColor" name="background"/>
                                 <connections>
                                     <outlet property="language" destination="WSr-6s-QDW" id="8GU-A7-qFB"/>
                                 </connections>
@@ -105,7 +105,7 @@
                                         <constraint firstAttribute="trailingMargin" secondItem="UET-YG-8Dy" secondAttribute="trailing" constant="-7" id="nCZ-D0-v6P"/>
                                     </constraints>
                                 </tableViewCellContentView>
-                                <color key="backgroundColor" name="ViewsColorBallet"/>
+                                <color key="backgroundColor" name="background"/>
                                 <connections>
                                     <outlet property="logOut" destination="UET-YG-8Dy" id="AZx-Sd-JJ5"/>
                                 </connections>
@@ -117,7 +117,7 @@
                                     <rect key="frame" x="0.0" y="0.0" width="560" height="54"/>
                                     <autoresizingMask key="autoresizingMask"/>
                                 </tableViewCellContentView>
-                                <color key="backgroundColor" name="ViewsColorBallet"/>
+                                <color key="backgroundColor" name="background"/>
                             </tableViewCell>
                             <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="Cell" rowHeight="54" id="UJq-au-9NS">
                                 <rect key="frame" x="20" y="352.5" width="560" height="54"/>
@@ -126,7 +126,7 @@
                                     <rect key="frame" x="0.0" y="0.0" width="560" height="54"/>
                                     <autoresizingMask key="autoresizingMask"/>
                                 </tableViewCellContentView>
-                                <color key="backgroundColor" name="ViewsColorBallet"/>
+                                <color key="backgroundColor" name="background"/>
                             </tableViewCell>
                         </prototypes>
                         <connections>
@@ -169,7 +169,7 @@
                             </label>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="N7K-fO-hK5"/>
-                        <color key="backgroundColor" name="ViewsColorBallet"/>
+                        <color key="backgroundColor" name="background"/>
                         <constraints>
                             <constraint firstAttribute="trailing" secondItem="8j7-Qr-Krd" secondAttribute="trailing" constant="31" id="Nju-9b-SoF"/>
                             <constraint firstItem="hK1-To-C0f" firstAttribute="top" secondItem="zp9-UC-Yhp" secondAttribute="top" constant="15" id="Qng-74-s3B"/>
@@ -192,7 +192,7 @@
     </scenes>
     <resources>
         <image name="gear" catalog="system" width="128" height="119"/>
-        <namedColor name="ViewsColorBallet">
+        <namedColor name="background">
             <color red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
         <systemColor name="systemRedColor">

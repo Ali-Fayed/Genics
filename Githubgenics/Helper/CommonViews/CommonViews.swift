@@ -7,6 +7,7 @@
 //
 
 import CoreData
+import DesignSystem
 import UIKit
 import JGProgressHUD
 
@@ -21,7 +22,7 @@ class CommonViews: UIViewController {
     lazy var refreshControl: UIRefreshControl = {
         let refreshControl = UIRefreshControl()
         refreshControl.addTarget(self, action: #selector(refreshTable(_:)), for: UIControl.Event.valueChanged)
-        refreshControl.tintColor = UIColor.white
+        refreshControl.tintColor = AppColors.uiColor(.refreshTint)
         return refreshControl
     }()
     // Handle Refresh
@@ -30,13 +31,7 @@ class CommonViews: UIViewController {
         HapticsManger.shared.selectionVibrate(for: .soft)
     }
     // searchLabel appear before searching
-    let conditionLabel: UILabel = {
-        let label = UILabel()
-        label.isHidden = true
-        label.textAlignment = .center
-        label.font = .systemFont(ofSize: 21, weight: .medium)
-        return label
-    }()
+    let conditionLabel = AppConditionLabel()
     var isLoggedIn: Bool {
         if TokenManager.shared.fetchAccessToken() != nil {
             return true

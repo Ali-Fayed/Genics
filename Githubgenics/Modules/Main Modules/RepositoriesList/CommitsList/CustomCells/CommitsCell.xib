@@ -50,7 +50,7 @@
                 </constraints>
             </tableViewCellContentView>
             <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
-            <color key="backgroundColor" name="ViewsColorBallet"/>
+            <color key="backgroundColor" name="background"/>
             <connections>
                 <outlet property="authorAvatar" destination="IRR-HK-ZE9" id="X3A-gV-VfF"/>
                 <outlet property="authorName" destination="yt7-k0-JeW" id="Xyk-5t-I4M"/>
@@ -60,7 +60,7 @@
         </tableViewCell>
     </objects>
     <resources>
-        <namedColor name="ViewsColorBallet">
+        <namedColor name="background">
             <color red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
     </resources>

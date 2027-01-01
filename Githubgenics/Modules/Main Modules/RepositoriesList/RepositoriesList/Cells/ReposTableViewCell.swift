@@ -7,6 +7,7 @@
 //
 
 import CoreData
+import DesignSystem
 import UIKit
 import Kingfisher
 
@@ -24,9 +25,9 @@ class ReposTableViewCell: UITableViewCell {
 
     func buttonAccessory() {
         let starButton = UIButton(type: .system)
-        starButton.setImage(#imageLiteral(resourceName: "fav_star"), for: .normal)
+        starButton.setImage(#imageLiteral(resourceName: "favoriteStar"), for: .normal)
         starButton.frame = CGRect(x: 0, y: 0, width: 30, height: 30)
-        starButton.tintColor = .red
+        starButton.tintColor = AppColors.uiColor(.favorite)
         starButton.addTarget(self, action: #selector(didTapButton), for: .touchUpInside)
         accessoryView = starButton
     }

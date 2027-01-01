@@ -20,10 +20,10 @@
                             </view>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="bMo-Sn-EPE">
                                 <rect key="frame" x="0.0" y="0.0" width="600" height="600"/>
-                                <color key="backgroundColor" name="Dark"/>
-                                <color key="tintColor" name="Dark"/>
-                                <color key="sectionIndexBackgroundColor" name="Dark"/>
-                                <color key="sectionIndexTrackingBackgroundColor" name="Dark"/>
+                                <color key="backgroundColor" name="textInverse"/>
+                                <color key="tintColor" name="textInverse"/>
+                                <color key="sectionIndexBackgroundColor" name="textInverse"/>
+                                <color key="sectionIndexTrackingBackgroundColor" name="textInverse"/>
                                 <view key="tableHeaderView" contentMode="scaleToFill" id="x5i-sq-o4N" userLabel="DetailView">
                                     <rect key="frame" x="0.0" y="0.0" width="600" height="207"/>
                                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
@@ -82,7 +82,7 @@
                                                 <constraint firstAttribute="height" constant="30" id="6WM-P4-ren"/>
                                                 <constraint firstAttribute="width" constant="25" id="pEC-OV-cKZ"/>
                                             </constraints>
-                                            <color key="tintColor" name="Color"/>
+                                            <color key="tintColor" name="textPrimary"/>
                                             <state key="normal" backgroundImage="bookmark" catalog="system"/>
                                             <connections>
                                                 <action selector="bookmarkButton:" destination="zAq-iu-811" eventType="touchUpInside" id="CCR-NY-m8n"/>
@@ -106,8 +106,8 @@
                                             </constraints>
                                         </imageView>
                                     </subviews>
-                                    <color key="backgroundColor" name="ViewsColorBallet"/>
-                                    <color key="tintColor" name="ViewsColorBallet"/>
+                                    <color key="backgroundColor" name="background"/>
+                                    <color key="tintColor" name="background"/>
                                     <constraints>
                                         <constraint firstItem="fvc-4g-OBk" firstAttribute="leading" secondItem="tyi-Ix-y9V" secondAttribute="trailing" constant="5" id="1Xy-T6-i5N"/>
                                         <constraint firstItem="qqB-LY-qP3" firstAttribute="centerY" secondItem="wYb-HU-HLX" secondAttribute="centerY" id="1js-LQ-qaY"/>
@@ -168,7 +168,7 @@
                                                 <constraint firstItem="HIp-zt-kFo" firstAttribute="leading" secondItem="1TX-y0-PYO" secondAttribute="leadingMargin" constant="4" id="gmM-b3-wwT"/>
                                             </constraints>
                                         </tableViewCellContentView>
-                                        <color key="backgroundColor" name="ViewsColorBallet"/>
+                                        <color key="backgroundColor" name="background"/>
                                     </tableViewCell>
                                 </prototypes>
                                 <userDefinedRuntimeAttributes>
@@ -181,7 +181,7 @@
                             </tableView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="B0r-5f-lq2"/>
-                        <color key="backgroundColor" name="Dark"/>
+                        <color key="backgroundColor" name="textInverse"/>
                         <constraints>
                             <constraint firstItem="bMo-Sn-EPE" firstAttribute="top" secondItem="B0r-5f-lq2" secondAttribute="top" id="71R-KN-XWg"/>
                             <constraint firstAttribute="bottom" secondItem="bMo-Sn-EPE" secondAttribute="bottom" id="9SM-JJ-M9T"/>
@@ -235,13 +235,13 @@
         <image name="location" catalog="system" width="128" height="121"/>
         <image name="person" catalog="system" width="128" height="117"/>
         <image name="square.and.arrow.up" catalog="system" width="115" height="128"/>
-        <namedColor name="Color">
+        <namedColor name="textPrimary">
             <color red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
-        <namedColor name="Dark">
+        <namedColor name="textInverse">
             <color red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
-        <namedColor name="ViewsColorBallet">
+        <namedColor name="background">
             <color red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
     </resources>

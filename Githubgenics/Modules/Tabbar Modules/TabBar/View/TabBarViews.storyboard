@@ -96,10 +96,10 @@
                         <subviews>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="EQD-lc-hob">
                                 <rect key="frame" x="0.0" y="88" width="414" height="759"/>
-                                <color key="backgroundColor" name="Dark"/>
-                                <color key="tintColor" name="Dark"/>
-                                <color key="sectionIndexBackgroundColor" name="Dark"/>
-                                <color key="sectionIndexTrackingBackgroundColor" name="Dark"/>
+                                <color key="backgroundColor" name="textInverse"/>
+                                <color key="tintColor" name="textInverse"/>
+                                <color key="sectionIndexBackgroundColor" name="textInverse"/>
+                                <color key="sectionIndexTrackingBackgroundColor" name="textInverse"/>
                                 <view key="tableHeaderView" contentMode="scaleToFill" id="JBQ-bI-tqs" userLabel="DetailView">
                                     <rect key="frame" x="0.0" y="0.0" width="414" height="207"/>
                                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
@@ -157,7 +157,7 @@
                                             <constraints>
                                                 <constraint firstAttribute="width" constant="35" id="J7X-WN-QWz"/>
                                             </constraints>
-                                            <color key="tintColor" name="Color"/>
+                                            <color key="tintColor" name="textPrimary"/>
                                         </button>
                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="No Login Name" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="kuH-lF-Ff5">
                                             <rect key="frame" x="103" y="57.5" width="296" height="20.5"/>
@@ -177,8 +177,8 @@
                                             </constraints>
                                         </imageView>
                                     </subviews>
-                                    <color key="backgroundColor" name="ViewsColorBallet"/>
-                                    <color key="tintColor" name="ViewsColorBallet"/>
+                                    <color key="backgroundColor" name="background"/>
+                                    <color key="tintColor" name="background"/>
                                     <constraints>
                                         <constraint firstAttribute="trailing" secondItem="LpX-23-I2r" secondAttribute="trailing" constant="35" id="0PT-er-1ju"/>
                                         <constraint firstItem="DRQ-r7-NU4" firstAttribute="top" secondItem="wUr-l8-fjt" secondAttribute="bottom" constant="3.6700000762939453" id="3Qr-Q7-F2Q"/>
@@ -239,7 +239,7 @@
                                                 <constraint firstItem="08J-YR-rA1" firstAttribute="top" secondItem="5qD-oe-gx4" secondAttribute="topMargin" constant="-6" id="vJJ-K1-heD"/>
                                             </constraints>
                                         </tableViewCellContentView>
-                                        <color key="backgroundColor" name="ViewsColorBallet"/>
+                                        <color key="backgroundColor" name="background"/>
                                     </tableViewCell>
                                 </prototypes>
                                 <userDefinedRuntimeAttributes>
@@ -252,7 +252,7 @@
                             </tableView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="VZd-ki-Xvm"/>
-                        <color key="backgroundColor" name="Dark"/>
+                        <color key="backgroundColor" name="textInverse"/>
                         <constraints>
                             <constraint firstItem="EQD-lc-hob" firstAttribute="top" secondItem="VZd-ki-Xvm" secondAttribute="top" id="Epp-Wt-aCz"/>
                             <constraint firstItem="EQD-lc-hob" firstAttribute="leading" secondItem="VZd-ki-Xvm" secondAttribute="leading" id="OM1-CD-eg2"/>
@@ -323,7 +323,7 @@
                                             <rect key="frame" x="0.0" y="0.0" width="344.5" height="60"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                         </tableViewCellContentView>
-                                        <color key="backgroundColor" name="ViewsColorBallet"/>
+                                        <color key="backgroundColor" name="background"/>
                                     </tableViewCell>
                                 </prototypes>
                                 <connections>
@@ -351,7 +351,7 @@
                                                 </label>
                                             </subviews>
                                         </tableViewCellContentView>
-                                        <color key="backgroundColor" name="ViewsColorBallet"/>
+                                        <color key="backgroundColor" name="background"/>
                                     </tableViewCell>
                                 </prototypes>
                                 <connections>
@@ -370,7 +370,7 @@
                                             <rect key="frame" x="0.0" y="0.0" width="414" height="43.5"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                         </tableViewCellContentView>
-                                        <color key="backgroundColor" name="ViewsColorBallet"/>
+                                        <color key="backgroundColor" name="background"/>
                                     </tableViewCell>
                                 </prototypes>
                                 <connections>
@@ -482,14 +482,14 @@
                                                                         <nil key="textColor"/>
                                                                         <nil key="highlightedColor"/>
                                                                     </label>
-                                                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="fav_star" translatesAutoresizingMaskIntoConstraints="NO" id="FLt-Dv-z2W">
+                                                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="favoriteStar" translatesAutoresizingMaskIntoConstraints="NO" id="FLt-Dv-z2W">
                                                                         <rect key="frame" x="20" y="275.5" width="20" height="20"/>
                                                                         <constraints>
                                                                             <constraint firstAttribute="height" constant="20" id="2pB-93-dfw"/>
                                                                             <constraint firstAttribute="width" constant="20" id="7Zn-fx-o0j"/>
                                                                         </constraints>
                                                                     </imageView>
-                                                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="red" translatesAutoresizingMaskIntoConstraints="NO" id="0Oz-Ye-OQz">
+                                                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="favoriteStarSelected" translatesAutoresizingMaskIntoConstraints="NO" id="0Oz-Ye-OQz">
                                                                         <rect key="frame" x="152" y="275.5" width="20" height="20"/>
                                                                         <constraints>
                                                                             <constraint firstAttribute="height" constant="20" id="RwT-oq-S17"/>
@@ -504,7 +504,7 @@
                                                                     </label>
                                                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="akW-2T-oRx">
                                                                         <rect key="frame" x="75" y="311" width="250" height="50"/>
-                                                                        <color key="backgroundColor" name="DetailViewColor"/>
+                                                                        <color key="backgroundColor" name="surface"/>
                                                                         <constraints>
                                                                             <constraint firstAttribute="height" constant="50" id="bL9-zR-kdB"/>
                                                                         </constraints>
@@ -543,7 +543,7 @@
                                                                     <constraint firstItem="akW-2T-oRx" firstAttribute="leading" secondItem="faW-yp-O0l" secondAttribute="leading" id="ypf-8S-Jmy"/>
                                                                 </constraints>
                                                             </collectionViewCellContentView>
-                                                            <color key="backgroundColor" name="ViewsColorBallet"/>
+                                                            <color key="backgroundColor" name="background"/>
                                                             <size key="customSize" width="392" height="389"/>
                                                             <connections>
                                                                 <outlet property="bookmarkBTN" destination="akW-2T-oRx" id="gFt-EN-tPV"/>
@@ -634,25 +634,25 @@
     </scenes>
     <resources>
         <image name="bookmark.fill" catalog="system" width="112" height="128"/>
-        <image name="fav_star" width="25" height="23.5"/>
+        <image name="favoriteStar" width="25" height="23.5"/>
         <image name="gearshape" catalog="system" width="128" height="121"/>
         <image name="homekit" catalog="system" width="128" height="106"/>
         <image name="lightbulb.fill" catalog="system" width="113" height="128"/>
         <image name="location" catalog="system" width="128" height="121"/>
         <image name="person" catalog="system" width="128" height="117"/>
         <image name="person.fill" catalog="system" width="128" height="120"/>
-        <image name="red" width="600" height="600"/>
-        <image name="star" catalog="system" width="128" height="116"/>
-        <namedColor name="Color">
+        <image name="favoriteStarSelected" width="600" height="600"/>
+        <image name="favoriteStar" catalog="system" width="128" height="116"/>
+        <namedColor name="textPrimary">
             <color red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
-        <namedColor name="Dark">
+        <namedColor name="textInverse">
             <color red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
-        <namedColor name="DetailViewColor">
+        <namedColor name="surface">
             <color red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
-        <namedColor name="ViewsColorBallet">
+        <namedColor name="background">
             <color red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
         <systemColor name="systemBackgroundColor">

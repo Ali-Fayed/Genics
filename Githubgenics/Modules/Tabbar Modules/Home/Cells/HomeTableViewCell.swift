@@ -25,7 +25,7 @@ class HomeTableViewCell: UITableViewCell {
     func getSeconSectionData() {
         textLabel?.text = "Genics"
         detailTextLabel?.text = "Ali-Fayed"
-        imageView?.image = UIImage(named: "ali")
+        imageView?.image = UIImage(named: "ownerAvatar")
         imageView?.clipsToBounds = true
         imageView?.layer.cornerRadius = 10
         accessoryType = .disclosureIndicator

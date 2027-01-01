@@ -6,6 +6,7 @@
 //  Copyright © 2021 Githubgenics. All rights reserved.
 //
 
+import DesignSystem
 import UIKit
 import SafariServices
 
@@ -23,10 +24,10 @@ extension PublicReposViewController: UITableViewDelegate, UITableViewDataSource 
         cell.buttonAccessory()
         // handle starbutton
         if let isStarred = starButton[indexPath.row] {
-            cell.accessoryView?.tintColor = isStarred ? .red : .lightGray
+            cell.accessoryView?.tintColor = isStarred ? AppColors.uiColor(.favorite) : AppColors.uiColor(.disabledTint)
         } else {
             starButton[indexPath.row] = false
-            cell.accessoryView?.tintColor = .lightGray
+            cell.accessoryView?.tintColor = AppColors.uiColor(.disabledTint)
         }
         return cell
     }
@@ -117,13 +118,13 @@ extension PublicReposViewController: DetailViewCellDelegate {
             return
         }
         if let cell = tableView.cellForRow(at: indexPath as IndexPath) {
-            if cell.accessoryView?.tintColor == .red {
-                cell.accessoryView?.tintColor = .lightGray
+            if AppColors.isFavoriteTint(cell.accessoryView?.tintColor) {
+                cell.accessoryView?.tintColor = AppColors.uiColor(.disabledTint)
                 starButton[indexPath.row] = false
             } else {
                 // handle starbutton and save repos to database
                 HapticsManger.shared.selectionVibrate(for: .medium)
-                cell.accessoryView?.tintColor = .red
+                cell.accessoryView?.tintColor = AppColors.uiColor(.favorite)
                 starButton[indexPath.row] = true
                 viewModel.saveRepoToBookmarks(at: indexPath)
             }

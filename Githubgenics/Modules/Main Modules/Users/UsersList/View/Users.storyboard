@@ -40,7 +40,7 @@
                                         <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="prototypes" id="872-LP-CA5">
                                             <rect key="frame" x="0.0" y="51" width="433" height="126"/>
                                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                            <color key="backgroundColor" name="ViewsColorBallet"/>
+                                            <color key="backgroundColor" name="background"/>
                                             <collectionViewFlowLayout key="collectionViewLayout" scrollDirection="horizontal" automaticEstimatedItemSize="YES" minimumLineSpacing="10" minimumInteritemSpacing="10" id="iCs-mB-QIA">
                                                 <size key="itemSize" width="88" height="88"/>
                                                 <size key="headerReferenceSize" width="0.0" height="0.0"/>
@@ -115,7 +115,7 @@
                                             <constraints>
                                                 <constraint firstAttribute="width" constant="35" id="w24-dt-XzW"/>
                                             </constraints>
-                                            <color key="tintColor" name="Labels"/>
+                                            <color key="tintColor" name="textPrimary"/>
                                             <state key="normal" image="delete.left" catalog="system"/>
                                             <connections>
                                                 <action selector="removeAll:" destination="w1U-Wr-4wQ" eventType="touchUpInside" id="2hY-8P-617"/>
@@ -139,7 +139,7 @@
                                             <rect key="frame" x="0.0" y="0.0" width="414" height="43.5"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                         </tableViewCellContentView>
-                                        <color key="backgroundColor" name="ViewsColorBallet"/>
+                                        <color key="backgroundColor" name="background"/>
                                     </tableViewCell>
                                 </prototypes>
                                 <connections>
@@ -149,7 +149,7 @@
                             </tableView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="Gg8-ip-FxT"/>
-                        <color key="backgroundColor" name="Dark"/>
+                        <color key="backgroundColor" name="textInverse"/>
                         <constraints>
                             <constraint firstItem="8LK-Aq-dEI" firstAttribute="top" secondItem="Gg8-ip-FxT" secondAttribute="top" id="KVb-dx-XW1"/>
                             <constraint firstItem="8LK-Aq-dEI" firstAttribute="leading" secondItem="Gg8-ip-FxT" secondAttribute="leading" id="L5W-sT-pRN"/>
@@ -179,13 +179,13 @@
     </scenes>
     <resources>
         <image name="delete.left" catalog="system" width="128" height="104"/>
-        <namedColor name="Dark">
+        <namedColor name="textInverse">
             <color red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
-        <namedColor name="Labels">
+        <namedColor name="textPrimary">
             <color red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
-        <namedColor name="ViewsColorBallet">
+        <namedColor name="background">
             <color red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
         <systemColor name="systemBackgroundColor">

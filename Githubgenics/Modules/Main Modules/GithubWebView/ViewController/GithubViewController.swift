@@ -6,6 +6,7 @@
 //  Copyright © 2021 Githubgenics. All rights reserved.
 //
 
+import DesignSystem
 import UIKit
 import WebKit
 
@@ -42,7 +43,7 @@ class GithubViewController: CommonViews, WKNavigationDelegate {
     }
 
     func initView() {
-        view.backgroundColor = .systemBackground
+        view.backgroundColor = AppColors.uiColor(.systemBackground)
         view.addSubview(webView)
         self.navigationController?.interactivePopGestureRecognizer?.isEnabled = false
     }

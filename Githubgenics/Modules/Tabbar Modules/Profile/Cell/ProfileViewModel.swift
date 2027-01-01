@@ -74,9 +74,9 @@ class ProfileViewModel {
                 CustomViews.shared.showAlert(message: error.localizedDescription, title: "AuthenticationError")
             }
         }
-        profileTableData.append(ProfileTableData(cellHeader: "\(Titles.repositoriesViewTitle)", image: "Repositories"))
-        profileTableData.append(ProfileTableData(cellHeader: "\(Titles.starredViewTitle)", image: "Startted"))
-        profileTableData.append(ProfileTableData(cellHeader: "\(Titles.organizationsViewTitle)", image: "Organizations"))
+        profileTableData.append(ProfileTableData(cellHeader: "\(Titles.repositoriesViewTitle)", image: "repositories"))
+        profileTableData.append(ProfileTableData(cellHeader: "\(Titles.starredViewTitle)", image: "starred"))
+        profileTableData.append(ProfileTableData(cellHeader: "\(Titles.organizationsViewTitle)", image: "organizations"))
     }
 
         func loggedInStatus(tableView: UITableView, conditionLabel: UILabel) {

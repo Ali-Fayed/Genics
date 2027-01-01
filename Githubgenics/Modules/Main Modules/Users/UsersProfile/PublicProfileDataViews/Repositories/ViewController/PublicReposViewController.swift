@@ -47,7 +47,7 @@ class PublicReposViewController: CommonViews {
 
     // frame and layout
     override func viewDidLayoutSubviews() {
-        conditionLabel.frame = CGRect(x: view.width/4, y: (view.height-200)/2, width: view.width/2, height: 200)
+        conditionLabel.placeCentered(in: view)
     }
 
     // load button state UD
