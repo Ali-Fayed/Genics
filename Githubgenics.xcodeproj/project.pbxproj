@@ -18,23 +18,6 @@
 		211AA3D922246EF4589D7C29 /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = F4CEE32E7D8C0D8C48E4EA07 /* Lottie */; };
 		32B0240E2AAEF77313D2389F /* RxSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 978BF64E7D3FDCFC925639CA /* RxSwift */; };
 		4C922974E97E891B828B592A /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0C00FFDBDEAB69966CB85437 /* Foundation.framework */; };
-		65080ECF28C419FFB11726A5 /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = 2CE36136B44275AA40AA9CFE /* Alamofire */; };
-		71821F401C5DDBCE36E8E393 /* SnapKit in Frameworks */ = {isa = PBXBuildFile; productRef = CDFD7CC7382F9EF0CA380556 /* SnapKit */; };
-		787F13B292A77B5D1A0A3AA5 /* RxCocoa in Frameworks */ = {isa = PBXBuildFile; productRef = 3F108EF6266B82437F818DAB /* RxCocoa */; };
-		A2FB656C60D976822CCE8F0C /* SwiftyJSON in Frameworks */ = {isa = PBXBuildFile; productRef = C1610C2472092ED5204B33B6 /* SwiftyJSON */; };
-		C0CED4A703F8EF11DF192B50 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = DA15FAF49415337C6A483C89 /* Kingfisher */; };
-		C63AE77EA79BA4F63C06202B /* SkeletonView in Frameworks */ = {isa = PBXBuildFile; productRef = A17081A41B17B1083365A619 /* SkeletonView */; };
-		F7A73595B39A1F70924319CC /* JGProgressHUD in Frameworks */ = {isa = PBXBuildFile; productRef = 81AE0C1C528ACC27C5C1FBA2 /* JGProgressHUD */; };
-/* End PBXBuildFile section */
-
-/* Begin PBXContainerItemProxy section */
-		98B2B5C553CC491EB6F0086D /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = EA566FDD25927B9D00596E6A /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = EA566FE425927B9D00596E6A;
-			remoteInfo = Githubgenics;
-		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
@@ -61,7 +44,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				C63AE77EA79BA4F63C06202B /* SkeletonView in Frameworks */,
-				65080ECF28C419FFB11726A5 /* Alamofire in Frameworks */,
 				070ADF0B1EB8CD58B38FA614 /* NetworkKit in Frameworks */,
 				B7D5DF832502CE0ACE5E2C67 /* StorageKit in Frameworks */,
 				7A05FFF44C43A0D92C901DFB /* AppFoundation in Frameworks */,
@@ -199,7 +181,6 @@
 			name = Githubgenics;
 			packageProductDependencies = (
 				A17081A41B17B1083365A619 /* SkeletonView */,
-				2CE36136B44275AA40AA9CFE /* Alamofire */,
 				C410AFB468CCCBAC570D760D /* NetworkKit */,
 				472F0B35AEEF4439E7A005F5 /* StorageKit */,
 				C7171067508225A424025E7E /* AppFoundation */,
@@ -253,7 +234,6 @@
 				87CADE8BE1F8441E142753DB /* XCLocalSwiftPackageReference "Packages/Domain" */,
 				87D07B43025390B8384EA4D4 /* XCLocalSwiftPackageReference "Packages/CoordinatorKit" */,
 				B59B6D29621FDEC6C9D78BEA /* XCRemoteSwiftPackageReference "SkeletonView" */,
-				CA55CA9E8475D3BD3EA0C5E2 /* XCRemoteSwiftPackageReference "Alamofire" */,
 				F708DDBBE3B0C26B11A8D5D0 /* XCRemoteSwiftPackageReference "Kingfisher" */,
 				39E5069B94F785F2EEF5EFD7 /* XCRemoteSwiftPackageReference "IQKeyboardManager" */,
 				F7514424AFC93FCF0A9C92C0 /* XCRemoteSwiftPackageReference "lottie-spm" */,
@@ -455,14 +435,6 @@
 				version = 1.30.4;
 			};
 		};
-		CA55CA9E8475D3BD3EA0C5E2 /* XCRemoteSwiftPackageReference "Alamofire" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/Alamofire/Alamofire";
-			requirement = {
-				kind = exactVersion;
-				version = 5.11.2;
-			};
-		};
 		DB117492E236D2943EE2A1BC /* XCRemoteSwiftPackageReference "SwiftyJSON" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/SwiftyJSON/SwiftyJSON";
@@ -532,11 +504,6 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 87D07B43025390B8384EA4D4 /* XCLocalSwiftPackageReference "Packages/CoordinatorKit" */;
 			productName = CoordinatorKit;
-		};
-		2CE36136B44275AA40AA9CFE /* Alamofire */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = CA55CA9E8475D3BD3EA0C5E2 /* XCRemoteSwiftPackageReference "Alamofire" */;
-			productName = Alamofire;
 		};
 		3F108EF6266B82437F818DAB /* RxCocoa */ = {
 			isa = XCSwiftPackageProductDependency;

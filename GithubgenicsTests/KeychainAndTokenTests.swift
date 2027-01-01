@@ -6,7 +6,6 @@
 //  Copyright © 2027 Githubgenics. All rights reserved.
 //
 
-import Alamofire
 import Foundation
 import Security
 import Testing
@@ -58,19 +57,11 @@ struct KeychainAndTokenTests {
 
         TokenManager.shared.saveAccessToken(gitToken: AccessToken(accessToken: "unit-test-token", tokenType: "bearer"))
         let baseRequest = try GitRequestRouter.gitAuthenticatedUser.asURLRequest()
-        let adaptedWithToken: URLRequest = try await withCheckedThrowingContinuation { continuation in
-            interceptor.adapt(baseRequest, for: Session.default) { result in
-                continuation.resume(with: result)
-            }
-        }
+        let adaptedWithToken = interceptor.adapt(baseRequest)
         #expect(adaptedWithToken.value(forHTTPHeaderField: "Authorization") == "token unit-test-token")
 
         TokenManager.shared.clearAccessToken()
-        let adaptedWithoutToken: URLRequest = try await withCheckedThrowingContinuation { continuation in
-            interceptor.adapt(baseRequest, for: Session.default) { result in
-                continuation.resume(with: result)
-            }
-        }
+        let adaptedWithoutToken = interceptor.adapt(baseRequest)
         #expect(adaptedWithoutToken.value(forHTTPHeaderField: "Authorization") == nil)
     }
 }

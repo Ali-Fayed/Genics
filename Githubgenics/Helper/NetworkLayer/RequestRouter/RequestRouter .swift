@@ -6,8 +6,20 @@
 //  Copyright © 2021 Githubgenics. All rights reserved.
 //
 
-import Alamofire
 import Foundation
+
+protocol URLRequestProviding {
+    func asURLRequest() throws -> URLRequest
+}
+
+enum RouterHTTPMethod: String {
+    case get = "GET"
+    case post = "POST"
+}
+
+enum RouterError: Error {
+    case invalidURL
+}
 
 enum GitRequestRouter {
 
@@ -40,7 +52,7 @@ enum GitRequestRouter {
         }
     }
 
-    var method: HTTPMethod {
+    var method: RouterHTTPMethod {
         switch self {
         case .gitAccessToken:
             return .post
@@ -123,18 +135,30 @@ enum GitRequestRouter {
     }
 }
 
-// MARK: - URLRequestConvertible
+// MARK: - URLRequestProviding
 
-extension GitRequestRouter: URLRequestConvertible {
+extension GitRequestRouter: URLRequestProviding {
     func asURLRequest() throws -> URLRequest {
-        let requestURL = try baseURL.asURL().appendingPathComponent(path)
+        guard var components = URLComponents(string: baseURL) else {
+            throw RouterError.invalidURL
+        }
+        components.path = path
+        if method == .get, let parameters {
+            components.queryItems = parameters.keys.sorted().map { key in
+                URLQueryItem(name: key, value: parameters[key])
+            }
+        }
+        guard let requestURL = components.url else {
+            throw RouterError.invalidURL
+        }
         var request = URLRequest(url: requestURL)
-        request.method = method
-        if method == .get {
-            request = try URLEncodedFormParameterEncoder().encode(parameters, into: request)
-        } else if method == .post {
-            request = try JSONParameterEncoder().encode(parameters, into: request)
+        request.httpMethod = method.rawValue
+        if method == .post {
+            request.setValue("application/json", forHTTPHeaderField: "Content-Type")
             request.setValue("application/json", forHTTPHeaderField: "Accept")
+            if let parameters {
+                request.httpBody = try JSONSerialization.data(withJSONObject: parameters, options: [.sortedKeys])
+            }
         }
         return request
     }

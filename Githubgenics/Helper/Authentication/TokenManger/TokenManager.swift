@@ -19,12 +19,18 @@ class TokenManager {
             completion(false)
             return
         }
-        NetworkingManger.shared.afSession.request(GitRequestRouter.gitAccessToken(accessToken))
-            .responseDecodable(of: AccessToken.self) { response in
-                guard let token = response.value else { return completion(false) }
+        NetworkingManger.shared.performRequest(
+            dataModel: AccessToken.self,
+            requestData: GitRequestRouter.gitAccessToken(accessToken)
+        ) { result in
+            switch result {
+            case .success(let token):
                 TokenManager.shared.saveAccessToken(gitToken: token)
                 completion(true)
+            case .failure:
+                completion(false)
             }
+        }
     }
 
     let secureStore: GitSecureStore = {

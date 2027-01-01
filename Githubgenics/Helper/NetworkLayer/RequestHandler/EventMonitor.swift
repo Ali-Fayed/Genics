@@ -6,22 +6,19 @@
 //  Copyright © 2021 Githubgenics. All rights reserved.
 //
 
-import Alamofire
-import UIKit
+import Foundation
 
-final class NetworkLogger: EventMonitor {
-  let queue = DispatchQueue(label: "com.product.IOS14.Githubgenics.networklogger")
+final class NetworkLogger: Sendable {
+    func logRequestFinished(_ request: URLRequest) {
+        let method = request.httpMethod ?? "UNKNOWN"
+        let host = request.url?.host ?? "unknown-host"
+        let path = request.url?.path ?? ""
+        AppLogger.network.debug("Request finished: \(method, privacy: .public) \(host, privacy: .public)\(path, privacy: .public)")
+    }
 
-  func requestDidFinish(_ request: Request) {
-    let method = request.request?.httpMethod ?? "UNKNOWN"
-    let host = request.request?.url?.host ?? "unknown-host"
-    let path = request.request?.url?.path ?? ""
-    AppLogger.network.debug("Request finished: \(method, privacy: .public) \(host, privacy: .public)\(path, privacy: .public)")
-  }
-
-  func request<Value>(_ request: DataRequest, didParseResponse response: DataResponse<Value, AFError>) {
-    let statusCode = response.response?.statusCode ?? -1
-    let path = request.request?.url?.path ?? ""
-    AppLogger.network.debug("Response parsed: status \(statusCode, privacy: .public) for \(path, privacy: .public)")
-  }
+    func logResponse(_ response: HTTPURLResponse?, for request: URLRequest) {
+        let statusCode = response?.statusCode ?? -1
+        let path = request.url?.path ?? ""
+        AppLogger.network.debug("Response parsed: status \(statusCode, privacy: .public) for \(path, privacy: .public)")
+    }
 }

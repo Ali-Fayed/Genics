@@ -8,7 +8,6 @@
 
 import UIKit
 import CoreData
-import Alamofire
 import IQKeyboardManagerSwift
 
 @main

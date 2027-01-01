@@ -1,15 +1,6 @@
 {
-  "originHash" : "684aab97fa29b6f99eb17b9a0a8167b7207c3d3560b9be1da8d1b48c0ddacc0f",
+  "originHash" : "79fc2095bad016b9b8c126fc8a1f0ca8a19309965b9942b8e85000a715ef53df",
   "pins" : [
-    {
-      "identity" : "alamofire",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/Alamofire/Alamofire",
-      "state" : {
-        "revision" : "e938f8c66708e7352fc7e3512647fa54255b267a",
-        "version" : "5.11.2"
-      }
-    },
     {
       "identity" : "iqkeyboardcore",
       "kind" : "remoteSourceControl",

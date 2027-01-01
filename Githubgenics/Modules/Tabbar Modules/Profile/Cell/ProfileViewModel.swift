@@ -7,9 +7,8 @@
 //
 
 import CoreData
+import DataLayer
 import UIKit
-import SwiftyJSON
-import Alamofire
 
 class ProfileViewModel {
     var profileTableData = [ProfileTableData]()
@@ -52,14 +51,13 @@ class ProfileViewModel {
     }
 
     func userProfileData(requestData: GitRequestRouter, views: ProfileHeaderViews) {
-        NetworkingManger.shared.afSession.request(requestData).responseJSON { response in
-            switch response.result {
-            case .success(let responseJSON):
-                let recievedJson = JSON(responseJSON)
-                let userAvatr = recievedJson["\(PrivateUser.userAvatar)"].stringValue
-                views.userName.text = recievedJson["\(PrivateUser.userName)"].stringValue
+        NetworkingManger.shared.performRequest(dataModel: UserProfileDTO.self, requestData: requestData) { result in
+            switch result {
+            case .success(let dto):
+                let profile = dto.toDomain()
+                views.userName.text = profile.name
                 views.userAvatar.kf.setImage(
-                    with: URL(string: userAvatr),
+                    with: URL(string: profile.avatarURL),
                     placeholder: nil,
                     options: [.transition(.fade(0.7))],
                     progressBlock: nil
@@ -67,12 +65,10 @@ class ProfileViewModel {
                 views.userAvatar.layer.masksToBounds = false
                 views.userAvatar.layer.cornerRadius = views.userAvatar.frame.height / 2
                 views.userAvatar.clipsToBounds = true
-                let followers = recievedJson["\(PrivateUser.userFollowers)"].stringValue
-                let following = recievedJson["\(PrivateUser.userFollowing)"].stringValue
-                views.userFollowData.text = "followers:  \(followers)  .  following:  \(following)"
-                views.userBio.text = recievedJson["\(PrivateUser.userBio)"].stringValue
-                views.userLoginName.text = recievedJson["\(PrivateUser.userLoginName)"].stringValue
-                views.userLocation.text = recievedJson["\(PrivateUser.userLocation)"].stringValue
+                views.userFollowData.text = "followers:  \(profile.followers)  .  following:  \(profile.following)"
+                views.userBio.text = profile.bio
+                views.userLoginName.text = profile.login
+                views.userLocation.text = profile.location
                 views.tableView.isHidden = false
             case .failure(let error):
                 CustomViews.shared.showAlert(message: error.localizedDescription, title: "AuthenticationError")

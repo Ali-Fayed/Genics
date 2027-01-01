@@ -6,8 +6,8 @@
 //  Copyright © 2021 Githubgenics. All rights reserved.
 //
 
+import DataLayer
 import UIKit
-import SwiftyJSON
 
 class HeaderView: UIViewController {
 
@@ -16,21 +16,23 @@ class HeaderView: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        NetworkingManger.shared.afSession.request(GitRequestRouter.gitAuthenticatedUser).responseJSON { [weak self] (response) in
+        NetworkingManger.shared.performRequest(
+            dataModel: UserProfileDTO.self,
+            requestData: GitRequestRouter.gitAuthenticatedUser
+        ) { [weak self] result in
             guard let self else { return }
-            switch response.result {
-            case .success(let responseJSON):
-                let recievedJson = JSON(responseJSON)
-                self.userID.text = "ID:  " + recievedJson["\(PrivateUser.userID)"].stringValue
-                let avatar = recievedJson["\(PrivateUser.userAvatar)"].stringValue
+            switch result {
+            case .success(let dto):
+                let profile = dto.toDomain()
+                self.userID.text = "ID:  \(profile.id)"
                 self.userAvatar.kf.setImage(
-                    with: URL(string: avatar),
+                    with: URL(string: profile.avatarURL),
                     placeholder: nil,
                     options: [.transition(.fade(0.7))],
                     progressBlock: nil
                 )
                 self.userAvatar.layer.masksToBounds = false
-                self.userAvatar.layer.cornerRadius = self.userAvatar.frame.height/2
+                self.userAvatar.layer.cornerRadius = self.userAvatar.frame.height / 2
                 self.userAvatar.clipsToBounds = true
             case .failure(let error):
                 AppLogger.network.error("Failed to load authenticated user header: \(error.localizedDescription, privacy: .public)")

@@ -6,16 +6,19 @@
 //  Copyright © 2020 Githubgenics. All rights reserved.
 //
 
+import Network
 import UIKit
-import Alamofire
 
-class GitNetwrokReachability {
+final class GitNetwrokReachability {
 
     static let shared = GitNetwrokReachability()
-    let reachabilityManager = NetworkReachabilityManager(host: "www.google.com")
+    private let monitor = NWPathMonitor()
+    private let queue = DispatchQueue(label: "comm.product.Genics.reachability")
+    private var isMonitoring = false
+
     let offlineAlertController: UIAlertController = {
         let alert = UIAlertController(title: "Internet Error", message: Messages.internetError, preferredStyle: .alert)
-        let action = UIAlertAction(title: "Try Again", style: .default) {_ in
+        let action = UIAlertAction(title: "Try Again", style: .default) { _ in
             DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
                 GitNetwrokReachability.shared.retryOnce()
             }
@@ -26,59 +29,60 @@ class GitNetwrokReachability {
 
     let connectionFailed: UIAlertController = {
         let alert = UIAlertController(title: "No Internet", message: "You are now in offline mode", preferredStyle: .alert)
-        let action = UIAlertAction(title: "OK", style: .default) {_ in
-
-        }
+        let action = UIAlertAction(title: "OK", style: .default) { _ in }
         alert.addAction(action)
         return alert
     }()
 
     func startNetworkMonitoring() {
-        reachabilityManager?.startListening { [weak self] status in
-            switch status {
-            case .notReachable:
-                self?.showOfflineAlert()
-            case .reachable(.cellular):
-                self?.dismissOfflineAlert()
-            case .reachable(.ethernetOrWiFi):
-                self?.dismissOfflineAlert()
-            case .unknown:
-                AppLogger.network.debug("Network reachability state unknown")
+        guard !isMonitoring else { return }
+        isMonitoring = true
+        monitor.pathUpdateHandler = { [weak self] path in
+            DispatchQueue.main.async {
+                guard let self else { return }
+                if path.status == .satisfied {
+                    self.dismissOfflineAlert()
+                } else {
+                    self.showOfflineAlert()
+                }
             }
         }
+        monitor.start(queue: queue)
     }
 
     func stopNetworkMonitoring() {
-        reachabilityManager?.stopListening()
+        monitor.cancel()
+        isMonitoring = false
     }
 
     func retryOnce() {
-        reachabilityManager?.startListening { [weak self] status in
-            switch status {
-            case .notReachable:
-                self?.show()
-            case .reachable(.cellular):
-                self?.dismissOfflineAlert()
-            case .reachable(.ethernetOrWiFi):
-                self?.dismissOfflineAlert()
-            case .unknown:
-                AppLogger.network.debug("Network reachability state unknown")
+        DispatchQueue.main.async { [weak self] in
+            guard let self else { return }
+            if self.monitor.currentPath.status == .satisfied {
+                self.dismissOfflineAlert()
+            } else {
+                self.show()
             }
         }
     }
 
     func showOfflineAlert() {
         let rootViewController = UIApplication.shared.activeRootViewController
+        guard rootViewController?.presentedViewController == nil else { return }
         rootViewController?.present(offlineAlertController, animated: true, completion: nil)
     }
 
     func show() {
         let rootViewController = UIApplication.shared.activeRootViewController
+        guard rootViewController?.presentedViewController == nil else { return }
         rootViewController?.present(connectionFailed, animated: true, completion: nil)
     }
 
     func dismissOfflineAlert() {
         let rootViewController = UIApplication.shared.activeRootViewController
-        rootViewController?.dismiss(animated: true, completion: nil)
+        if rootViewController?.presentedViewController === offlineAlertController
+            || rootViewController?.presentedViewController === connectionFailed {
+            rootViewController?.dismiss(animated: true, completion: nil)
+        }
     }
 }
