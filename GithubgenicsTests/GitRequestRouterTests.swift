@@ -117,6 +117,34 @@ struct GitRequestRouterTests {
         #expect(queryItems(from: commits)["page"] == "1")
     }
 
+    @Test("Users list, organizations, search commits, followers, following, and project repo build expected requests")
+    func remainingRouterEndpoints() throws {
+        let usersList = try GitRequestRouter.gitUsersList(2).asURLRequest()
+        #expect(usersList.url?.path == "/users")
+        #expect(queryItems(from: usersList)["page"] == "2")
+
+        let orgs = try GitRequestRouter.gitListOrgs(25, 100).asURLRequest()
+        #expect(orgs.url?.path == "/organizations")
+        #expect(queryItems(from: orgs)["per_page"] == "25")
+        #expect(queryItems(from: orgs)["since"] == "100")
+
+        let searchCommits = try GitRequestRouter.gitSearchCommits(1, "fix").asURLRequest()
+        #expect(searchCommits.url?.path == "/search/commits")
+        #expect(queryItems(from: searchCommits)["sort"] == "author-date")
+        #expect(queryItems(from: searchCommits)["q"] == "fix")
+
+        let followers = try GitRequestRouter.gitPublicUserFollowers("octocat").asURLRequest()
+        #expect(followers.url?.path == "/users/octocat/followers")
+        #expect(queryItems(from: followers)["per_page"] == "30")
+
+        let following = try GitRequestRouter.gitPublicUserFollowing("octocat").asURLRequest()
+        #expect(following.url?.path == "/users/octocat/following")
+        #expect(queryItems(from: following)["per_page"] == "30")
+
+        let projectRepo = try GitRequestRouter.gitProjectRepo.asURLRequest()
+        #expect(projectRepo.url?.absoluteString == "https://api.github.com/repos/Ali-Fayed/Githubgenics")
+    }
+
     private func queryItems(from request: URLRequest) -> [String: String] {
         guard
             let url = request.url,

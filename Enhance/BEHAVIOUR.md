@@ -30,7 +30,7 @@
 | B26 | Profile | View loads while authenticated | Displays authenticated user details and links to Private Repos, Starred, Orgs | `GET /user` | Simulator manual check | open |
 | B27 | GitHub WebView | Open URL in `GithubViewController` | Allows only HTTPS GitHub hosts; blocks non-HTTPS, external hosts, and web sign-in pages | WKWebView navigation policy | `SecurityTests.webViewHostAllowlist()` | ok |
 | B28 | GitHub WebView | Tap bar button actions (back, forward, refresh, Safari) | Executes safely without crashing even when webView has no URL | None | `SafetyTests.webViewBarButtonsSafe()` | ok |
-| B29 | Settings | Toggle Dark Mode or change Language (`en` / `ar`) | Persists preference in `UserDefaults` and updates appearance/locale | `UserDefaults` (`UserDefaultsSettingsRepository`) | Simulator manual check + Step 4 test | open |
+| B29 | Settings | Toggle Dark Mode or change Language (`en` / `ar`) | Persists preference in `UserDefaults` and updates appearance/locale | `UserDefaults` (`UserDefaultsSettingsRepository`, key `"mySwitch"`) | `LocalizationAndConfigTests.settingsRepositoryPersistsDarkMode()` | ok |
 | B30 | Navigation / Coordinator | Persist & restore navigation routes | `NavigationArchive` round-trips `Codable` routes and ignores corrupted data | `UserDefaults` | `AsyncNetworkingAndCoordinatorTests.navigationArchiveRoundTrip()` | ok |
 | B31 | UI Safety | Dequeue unregistered `UITableViewCell` | Returns fallback cell instead of crashing | None | `SafetyTests.tableViewDequeueFallback()` | ok |
 | B32 | Privacy | App bundle inspected | Includes `PrivacyInfo.xcprivacy` declaring no tracking and `UserDefaults` API reason | Bundle resource | `SecurityTests.privacyManifestPresent()` | ok |

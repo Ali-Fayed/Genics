@@ -6,6 +6,7 @@
 //  Copyright © 2027 Githubgenics. All rights reserved.
 //
 
+import DataLayer
 import Foundation
 import Testing
 @testable import Githubgenics
@@ -55,5 +56,22 @@ struct LocalizationAndConfigTests {
             from: archived
         ) as? [Int: Bool]
         #expect(decoded == original)
+    }
+
+    @Test("UserDefaultsSettingsRepository persists dark mode preference under legacy mySwitch key")
+    func settingsRepositoryPersistsDarkMode() throws {
+        let suiteName = "comm.product.Genics.tests.\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suiteName))
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+
+        let repository = UserDefaultsSettingsRepository(defaults: defaults)
+        #expect(repository.isDarkModeEnabled() == false)
+
+        repository.setDarkModeEnabled(true)
+        #expect(repository.isDarkModeEnabled() == true)
+        #expect(defaults.bool(forKey: "mySwitch") == true)
+
+        repository.setDarkModeEnabled(false)
+        #expect(repository.isDarkModeEnabled() == false)
     }
 }
