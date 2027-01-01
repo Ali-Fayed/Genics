@@ -6,7 +6,6 @@ target 'Githubgenics' do
 
   # Pods for Githubgenics
 
-  pod 'IQKeyboardManagerSwift'
   pod 'lottie-ios'
   pod 'SwiftyJSON', '~> 4.0'
   pod 'JGProgressHUD'

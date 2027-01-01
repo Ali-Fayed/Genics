@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		03F466DC38BA61D88EC02E91 /* IQKeyboardManagerSwift in Frameworks */ = {isa = PBXBuildFile; productRef = F22C3EDFE22394FE7088740B /* IQKeyboardManagerSwift */; };
 		0DBD8AD0B11390F4B46A1C79 /* CoreDataStorageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 425EDB81E0000939D0B9AB88 /* CoreDataStorageTests.swift */; };
 		1236590A0BED2B0471B7DB77 /* GitRequestRouterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2CEDC1FEB9BD04A54A4AB8C /* GitRequestRouterTests.swift */; };
 		1EE0BDE24250F4957F02A044 /* SecurityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF136A2E0F2620FCD446401F /* SecurityTests.swift */; };
@@ -348,6 +349,7 @@
 				C63AE77EA79BA4F63C06202B /* SkeletonView in Frameworks */,
 				65080ECF28C419FFB11726A5 /* Alamofire in Frameworks */,
 				C0CED4A703F8EF11DF192B50 /* Kingfisher in Frameworks */,
+				03F466DC38BA61D88EC02E91 /* IQKeyboardManagerSwift in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1542,6 +1544,7 @@
 				A17081A41B17B1083365A619 /* SkeletonView */,
 				2CE36136B44275AA40AA9CFE /* Alamofire */,
 				DA15FAF49415337C6A483C89 /* Kingfisher */,
+				F22C3EDFE22394FE7088740B /* IQKeyboardManagerSwift */,
 			);
 			productName = Githubgenics;
 			productReference = EA566FE525927B9D00596E6A /* Githubgenics.app */;
@@ -1575,6 +1578,7 @@
 				B59B6D29621FDEC6C9D78BEA /* XCRemoteSwiftPackageReference "SkeletonView" */,
 				CA55CA9E8475D3BD3EA0C5E2 /* XCRemoteSwiftPackageReference "Alamofire" */,
 				F708DDBBE3B0C26B11A8D5D0 /* XCRemoteSwiftPackageReference "Kingfisher" */,
+				39E5069B94F785F2EEF5EFD7 /* XCRemoteSwiftPackageReference "IQKeyboardManager" */,
 			);
 			productRefGroup = EA566FE625927B9D00596E6A /* Products */;
 			projectDirPath = "";
@@ -2101,6 +2105,14 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		39E5069B94F785F2EEF5EFD7 /* XCRemoteSwiftPackageReference "IQKeyboardManager" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/hackiftekhar/IQKeyboardManager";
+			requirement = {
+				kind = exactVersion;
+				version = 8.0.1;
+			};
+		};
 		B59B6D29621FDEC6C9D78BEA /* XCRemoteSwiftPackageReference "SkeletonView" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/Juanpe/SkeletonView";
@@ -2142,6 +2154,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = F708DDBBE3B0C26B11A8D5D0 /* XCRemoteSwiftPackageReference "Kingfisher" */;
 			productName = Kingfisher;
+		};
+		F22C3EDFE22394FE7088740B /* IQKeyboardManagerSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 39E5069B94F785F2EEF5EFD7 /* XCRemoteSwiftPackageReference "IQKeyboardManager" */;
+			productName = IQKeyboardManagerSwift;
 		};
 /* End XCSwiftPackageProductDependency section */
 
