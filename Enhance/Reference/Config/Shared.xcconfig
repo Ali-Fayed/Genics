@@ -1,0 +1,42 @@
+// Settings for both Debug and Release. Change the app here.
+
+// MARK: App
+APP_BUNDLE_IDENTIFIER = comm.product.Genics
+APP_NAME = Genics
+MARKETING_VERSION = 1.0
+CURRENT_PROJECT_VERSION = 1
+// Needed for real devices and the App Store. Simulators work without it.
+DEVELOPMENT_TEAM =
+IPHONEOS_DEPLOYMENT_TARGET = 17.0.0
+// 1 is iPhone, 2 is iPad.
+TARGETED_DEVICE_FAMILY = 1,2
+// Lets the iPhone or iPad app run on these devices without a separate target.
+SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO
+SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO
+SUPPORTS_MACCATALYST = NO
+
+// MARK: Build. You rarely need to change these.
+APP_DISPLAY_NAME = $(APP_NAME)
+PRODUCT_NAME = Genics
+PRODUCT_BUNDLE_IDENTIFIER = $(APP_BUNDLE_IDENTIFIER)
+INFOPLIST_FILE = Genics/Resources/Info.plist
+GENERATE_INFOPLIST_FILE = YES
+INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon
+ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES
+LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/Frameworks
+SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor
+CODE_SIGN_STYLE = Automatic
+SDKROOT = iphoneos
+SUPPORTED_PLATFORMS = iphoneos iphonesimulator
+SWIFT_VERSION = 6.0
+SWIFT_APPROACHABLE_CONCURRENCY = YES
+SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES
+CLANG_ENABLE_MODULES = YES
+CLANG_ENABLE_OBJC_ARC = YES
+ENABLE_STRICT_OBJC_MSGSEND = YES
+ALWAYS_SEARCH_USER_PATHS = NO
+ENABLE_USER_SCRIPT_SANDBOXING = YES
+DEAD_CODE_STRIPPING = YES
+LOCALIZATION_PREFERS_STRING_CATALOGS = YES

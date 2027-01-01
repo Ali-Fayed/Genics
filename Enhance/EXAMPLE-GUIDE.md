@@ -1,6 +1,6 @@
 This is the guide of the example app in `Reference`. Its rules show where things belong. Facts about the app come from the real code.
 
-# Githubgenics: guide for AI agents
+# Genics: guide for AI agents
 
 Read this file and [STANDARDS.md](STANDARDS.md) before changing anything. They apply to every AI agent. This file is about this app, and the other one says how the code is written, tested and checked.
 
@@ -17,20 +17,21 @@ Read this file and [STANDARDS.md](STANDARDS.md) before changing anything. They a
 | Folder | What it holds |
 |---|---|
 | `Config` | Build settings: `Shared`, `Debug` and `Release` |
-| `Githubgenics/App` | Entry point and both delegates, in `App/App Delegate` |
-| `Githubgenics/DI` | Wiring for the app, each window and each module |
-| `Githubgenics/Navigation` | One coordinator per window, which reopens it where it was |
+| `Genics/App` | Entry point and both delegates, in `App/App Delegate` |
+| `Genics/DI` | Wiring for the app, each window and each module |
+| `Genics/Navigation` | One coordinator per window, which reopens it where it was |
 | `Packages/Domain` | What the app is about: entities, use cases and protocols |
 | `Packages/DataLayer` | Loads and saves, as the protocols in Domain ask |
 | `Packages/Presentation` | Screens, view models, routes and coordinators, one folder for each part of the app |
-| `Githubgenics/Modules/Home` | Turns the routes of Home into screens |
+| `Genics/Modules/Home` | Turns the routes of Home into screens |
 | `Packages/Presentation/Sources/Presentation/Settings` | Language, appearance and version |
 | `Packages/DesignSystem` | Swift package with colours, fonts, text and shared components |
 | `Packages/CoordinatorKit` | Swift package with the coordinator pattern: open a screen, go back, go to the start |
 | `Packages/NetworkKit` | Swift package for everything that uses the network |
+| `Scripts/check.py` | Builds the app, runs its tests and scores the code against ten rules. `STANDARDS.md` lists them |
 | `Packages/AppResources` | String catalog, languages, asset catalog, symbols, accessibility IDs and app constants |
-| `Githubgenics/Modules/Onboarding` | The pages people see the first time |
-| `Githubgenics/Resources` | Icon, launch screen, privacy manifest |
+| `Genics/Modules/Onboarding` | The pages people see the first time |
+| `Genics/Resources` | Icon, launch screen, privacy manifest |
 
 Files added to the app's folders appear in Xcode by themselves. Don't edit `project.pbxproj` to add a file.
 
@@ -55,23 +56,26 @@ Files added to the app's folders appear in Xcode by themselves. Don't edit `proj
 
 ## Add a screen
 
-Add a route case, a `show…` function in the coordinator, and the view with its view model in `Packages/Presentation/Sources/Presentation/Home`. Then add a line to `HomeFlowView` in `Githubgenics/Modules/Home`. New data starts in `Domain`, with its repository in `DataLayer`.
+Add a route case, a `show…` function in the coordinator, and the view with its view model in `Packages/Presentation/Sources/Presentation/Home`. Then add a line to `HomeFlowView` in `Genics/Modules/Home`. New data starts in `Domain`, with its repository in `DataLayer`.
 
 ## Check your work
 
 ```bash
 # Build
-xcodebuild build -project Githubgenics.xcodeproj -scheme "Githubgenics Debug" -destination 'generic/platform=iOS Simulator'
+xcodebuild build -project Genics.xcodeproj -scheme "Genics Debug" -destination 'generic/platform=iOS Simulator'
 
 # Test. Pick an id from the first command.
 xcrun simctl list devices available
-xcodebuild test -project Githubgenics.xcodeproj -scheme "Githubgenics Debug" -destination 'platform=iOS Simulator,id=<id>'
+xcodebuild test -project Genics.xcodeproj -scheme "Genics Debug" -destination 'platform=iOS Simulator,id=<id>'
 
 # Test the network package without a simulator
 swift test --package-path Packages/NetworkKit
 
 # Code style
 swiftlint lint --strict
+
+# All of it at once: builds, tests, and the ten rules of STANDARDS.md. Add --quick to leave out the build
+python3 Scripts/check.py
 ```
 
 Add tests for new logic, including what happens when it fails. Say what you did not test.

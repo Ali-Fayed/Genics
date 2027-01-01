@@ -1,9 +1,10 @@
-# Githubgenics: engineering standards
+# Genics: engineering standards
 
 These rules apply to every change, by people and by AI agents. They took the place of the rules this app had before. When anything else disagrees, this file wins. Ask before you leave a rule out.
 
 ## When a task is finished
 
+- `sh Enhance/finish-step.sh` accepted it: the app builds, its tests pass, and no rule is broken in more places than before. Every step brings the app closer to 10 of 10.
 - The code and its tests are written in the same task. A type with logic and no test is not finished.
 - The build and every test ran, and SwiftLint has no warnings. Say what you ran. Never say that something works when you didn't check it.
 - Every new screen was looked at in light and dark, with large text, and in every language, Arabic from right to left.
@@ -16,7 +17,27 @@ These rules apply to every change, by people and by AI agents. They took the pla
 - Build one feature at a time: its code, its tests, its texts, then check it.
 - Ask before you add a dependency, change the architecture or the oldest supported system, or rewrite tests that exist.
 - List older problems that you find. Don't fix them in the middle of another task.
-- No class, view or other type is longer than 250 lines, and no file either. Give a view smaller views, and put the rest into extensions by topic, each in a file such as `HomeView+Toolbar.swift`. One main type in each file. Every type and function that others use has a `///` comment that says what it is for.
+- Every folder in the app target is a real file-system-synchronized Xcode folder (`PBXFileSystemSynchronizedRootGroup`), never a manual yellow `PBXGroup` — the folder structure on disk and in Xcode always stay identical.
+- Zero `.storyboard` or `.xib` files are allowed — all screens and launch UI use SwiftUI (and `UILaunchScreen` in `Info.plist`). Convert every refactorable UIKit/AppKit class to SwiftUI; as a special case, important UIKit code inside `.swift` that relies on system APIs without a SwiftUI equivalent may remain inside a focused `UIViewRepresentable` or `UIViewControllerRepresentable` wrapper with a short comment explaining why.
+- No class, view or other type is longer than 250 lines, and no file either. Strictly one top-level type (`struct`, `class`, `enum`, `actor`, or `protocol`) per Swift file — never put two views, DTOs, models, classes, structs, enums or protocols in the same file (for example `AccessTokenDTO.swift` and `UserDTO.swift`, never `GitHubDTOs.swift`; nested helpers such as `CodingKeys` stay inside their parent). Give a view smaller views in their own files, and put the rest into extensions by topic, each in a file such as `HomeView+Toolbar.swift`. Every type and function that others use has a `///` comment that says what it is for.
+
+## The ten rules
+
+The person decides how this app is built, and the AI works inside these rules. `Enhance/check.py` checks them, and a rule only counts when nothing breaks it.
+
+1. Build Integrity — The app builds successfully across supported platforms and configurations.
+2. Test Reliability — Automated tests verify functionality and prevent regressions.
+3. Architecture Compliance — Code follows the selected architecture, separation of concerns and dependency boundaries.
+4. Code Quality — Code remains modular, readable, reusable and maintainable.
+5. Performance Efficiency — CPU usage, rendering, launch time and expensive operations are optimized.
+6. Memory Management — Memory leaks, retain cycles and unnecessary allocations are addressed.
+7. Concurrency & Thread Safety — Background operations, shared state and main-thread execution are handled safely.
+8. Security & Privacy — Credentials, network communication and sensitive data are protected.
+9. Asset & Resource Management — Images, icons, colors, fonts and other resources are centralized and optimized.
+10. Production Readiness — Error handling, localization, accessibility and release configuration meet production standards.
+
+- Repair the cause. Never change the check, its list of folders or its limits to reach the score.
+- The check compares words, so it can be wrong about a line. Only then, end that line with `// rule-exception: <why it is right>`. Every exception is shown with the score, so tell the person about a new one.
 
 ## The top of a file
 
@@ -25,17 +46,17 @@ Every Swift file, also tests and packages, begins with this comment. The date is
 ```swift
 //
 //  FileName.swift
-//  Githubgenics
+//  Genics
 //
 //  Created by Ali Fayed on DD/MM/YYYY.
-//  Copyright © YYYY Githubgenics. All rights reserved.
+//  Copyright © YYYY Genics. All rights reserved.
 //
 ```
 
 ## Structure
 
 - Views show state and pass on what people do. The logic lives in view models, which call use cases.
-- `Domain` is plain Swift without Apple's interface frameworks. `DataLayer` turns answers from servers into the app's own types, and those server types never leave it.
+- `Domain` is plain Swift without Apple's interface frameworks. `DataLayer` turns answers from servers into the app's own types, and those server types never leave it. Organise each layer by feature/module folder, with every DTO, entity, repository, use case, view model and view in its own single-type file (for example `UserDTO.swift`, never `GitHubDTOs.swift`).
 - Pass what a type needs through its initializer. No dependency injection framework, and no `.shared` in business logic.
 - Put a protocol where one part of the app meets another, and keep it small. Share behaviour through protocols and composition. Classes are `final`.
 - Screens are made of `DesignSystem` components. Read a mockup as a list of components: use the ones there are, add the missing ones there, then put the screen together.
@@ -64,6 +85,7 @@ Every Swift file, also tests and packages, begins with this comment. The date is
 - Money is a `Decimal`, and travels as text. Never a `Double`.
 - The app supports iOS 17.0. Put newer features behind `#available`, in one place, with something in the `else` that does the same job on older systems.
 - Don't use anything Apple has deprecated when there is a replacement. Previews use `#Preview`.
+- Zero yellow compiler or Xcode warnings — fix every deprecation, Swift 6 concurrency/`Sendable` warning, unused value, asset warning, and recommended project setting cleanly rather than suppressing them.
 
 ## Memory, speed and threads
 
@@ -89,6 +111,7 @@ Every Swift file, also tests and packages, begins with this comment. The date is
 
 ## Languages and accessibility
 
+- Use iOS 17+ String Catalogs (`Localizable.xcstrings`, plus `InfoPlist.xcstrings` for permission reasons) with `LocalizedStringResource` and typed keys (`L10n`). Never add legacy `.strings` or `.stringsdict` files.
 - No text for people is written in code, also not in an alert, an error, `String(…)` or an accessibility label. It has a typed key, so a typo doesn't compile. Pictures and symbols have typed names too.
 - Use leading and trailing, and check that arrows and pictures point the right way in Arabic. A person reviews Arabic texts about money or health.
 - Format dates, numbers and prices for the person's region.
