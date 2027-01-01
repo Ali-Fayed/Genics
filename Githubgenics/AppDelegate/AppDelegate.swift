@@ -12,8 +12,6 @@ import CoreData
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
 
-    lazy var window: UIWindow? = UIWindow(frame: UIScreen.main.bounds)
-
     func application(
         _ application: UIApplication,
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
@@ -21,7 +19,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         AppLogger.app.debug("Application finished launching")
         GitNetworkMonitor.shared.startMonitoring()
         GitNetwrokReachability.shared.startNetworkMonitoring()
-        window?.overrideUserInterfaceStyle = .dark
         return true
     }
 
