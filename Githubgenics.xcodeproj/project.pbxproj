@@ -3,19 +3,14 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 51;
+	objectVersion = 77;
 	objects = {
 
 /* Begin PBXBuildFile section */
 		03F466DC38BA61D88EC02E91 /* IQKeyboardManagerSwift in Frameworks */ = {isa = PBXBuildFile; productRef = F22C3EDFE22394FE7088740B /* IQKeyboardManagerSwift */; };
-		0DBD8AD0B11390F4B46A1C79 /* CoreDataStorageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 425EDB81E0000939D0B9AB88 /* CoreDataStorageTests.swift */; };
-		1236590A0BED2B0471B7DB77 /* GitRequestRouterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2CEDC1FEB9BD04A54A4AB8C /* GitRequestRouterTests.swift */; };
-		1EE0BDE24250F4957F02A044 /* SecurityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF136A2E0F2620FCD446401F /* SecurityTests.swift */; };
 		211AA3D922246EF4589D7C29 /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = F4CEE32E7D8C0D8C48E4EA07 /* Lottie */; };
-		2C0BDD62B638BE8D97F42718 /* PerformanceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBC9E46CFAF3FEF12579F70D /* PerformanceTests.swift */; };
 		32B0240E2AAEF77313D2389F /* RxSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 978BF64E7D3FDCFC925639CA /* RxSwift */; };
 		4C922974E97E891B828B592A /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0C00FFDBDEAB69966CB85437 /* Foundation.framework */; };
-		5028D5D4BE9BD9AB367EF9A3 /* KeychainAndTokenTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E80F396354B2D4D252F3691C /* KeychainAndTokenTests.swift */; };
 		65080ECF28C419FFB11726A5 /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = 2CE36136B44275AA40AA9CFE /* Alamofire */; };
 		71821F401C5DDBCE36E8E393 /* SnapKit in Frameworks */ = {isa = PBXBuildFile; productRef = CDFD7CC7382F9EF0CA380556 /* SnapKit */; };
 		787F13B292A77B5D1A0A3AA5 /* RxCocoa in Frameworks */ = {isa = PBXBuildFile; productRef = 3F108EF6266B82437F818DAB /* RxCocoa */; };
@@ -23,9 +18,7 @@
 		A2FB656C60D976822CCE8F0C /* SwiftyJSON in Frameworks */ = {isa = PBXBuildFile; productRef = C1610C2472092ED5204B33B6 /* SwiftyJSON */; };
 		C0CED4A703F8EF11DF192B50 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = DA15FAF49415337C6A483C89 /* Kingfisher */; };
 		C63AE77EA79BA4F63C06202B /* SkeletonView in Frameworks */ = {isa = PBXBuildFile; productRef = A17081A41B17B1083365A619 /* SkeletonView */; };
-		CACF306B7423E119C5E983E5 /* SafetyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DE98A0D8D0B800F1078F232 /* SafetyTests.swift */; };
 		D3E572E14A4F2FCA8ACABA30 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = C971A6B58D8746B57AC1613F /* PrivacyInfo.xcprivacy */; };
-		E2B6FBB3EDE0A0F49DA6441B /* GitHubModelDecodingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 916A490A4247AB271F70C5FF /* GitHubModelDecodingTests.swift */; };
 		EA000B6625ED4E41005EF5D0 /* CommitsCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA000B6425ED4E41005EF5D0 /* CommitsCell.swift */; };
 		EA000B6725ED4E41005EF5D0 /* CommitsCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = EA000B6525ED4E41005EF5D0 /* CommitsCell.xib */; };
 		EA000B6D25ED4E76005EF5D0 /* SearchHistoryCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA000B6B25ED4E76005EF5D0 /* SearchHistoryCell.swift */; };
@@ -161,7 +154,6 @@
 		EAFD8FCF26006A6B008ABA1E /* Issues.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = EAFD8FCE26006A6B008ABA1E /* Issues.storyboard */; };
 		EAFD8FD226006B92008ABA1E /* Issues.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAFD8FD126006B92008ABA1E /* Issues.swift */; };
 		EAFD8FD626008AE2008ABA1E /* GithubViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAFD8FD526008AE2008ABA1E /* GithubViewController.swift */; };
-		F113CC1C8D100574C464C881 /* LocalizationAndConfigTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 452F107843AB4C24309FD110 /* LocalizationAndConfigTests.swift */; };
 		F7A73595B39A1F70924319CC /* JGProgressHUD in Frameworks */ = {isa = PBXBuildFile; productRef = 81AE0C1C528ACC27C5C1FBA2 /* JGProgressHUD */; };
 /* End PBXBuildFile section */
 
@@ -177,19 +169,13 @@
 
 /* Begin PBXFileReference section */
 		0C00FFDBDEAB69966CB85437 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
-		0DE98A0D8D0B800F1078F232 /* SafetyTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SafetyTests.swift; sourceTree = "<group>"; };
 		0E8613B7E9F3950CFB178406 /* Shared.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = Shared.xcconfig; sourceTree = "<group>"; };
 		15C9BCB853FCF8F80CE4B75B /* Release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = Release.xcconfig; sourceTree = "<group>"; };
 		3B8B310E849158F2A7205052 /* GithubgenicsTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GithubgenicsTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		425EDB81E0000939D0B9AB88 /* CoreDataStorageTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CoreDataStorageTests.swift; sourceTree = "<group>"; };
-		452F107843AB4C24309FD110 /* LocalizationAndConfigTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LocalizationAndConfigTests.swift; sourceTree = "<group>"; };
 		47F4BD3ED586E600650DEBCE /* Debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = Debug.xcconfig; sourceTree = "<group>"; };
 		4A86EB0BFD5E6B92B89366F6 /* Tests.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = Tests.xcconfig; sourceTree = "<group>"; };
-		916A490A4247AB271F70C5FF /* GitHubModelDecodingTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GitHubModelDecodingTests.swift; sourceTree = "<group>"; };
 		C3679C7BCA2C4EE867C4740C /* AppLogger.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppLogger.swift; sourceTree = "<group>"; };
 		C971A6B58D8746B57AC1613F /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
-		CF136A2E0F2620FCD446401F /* SecurityTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SecurityTests.swift; sourceTree = "<group>"; };
-		E80F396354B2D4D252F3691C /* KeychainAndTokenTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KeychainAndTokenTests.swift; sourceTree = "<group>"; };
 		EA000B6425ED4E41005EF5D0 /* CommitsCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommitsCell.swift; sourceTree = "<group>"; };
 		EA000B6525ED4E41005EF5D0 /* CommitsCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = CommitsCell.xib; sourceTree = "<group>"; };
 		EA000B6B25ED4E76005EF5D0 /* SearchHistoryCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchHistoryCell.swift; sourceTree = "<group>"; };
@@ -329,8 +315,6 @@
 		EAFD8FCE26006A6B008ABA1E /* Issues.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = Issues.storyboard; sourceTree = "<group>"; };
 		EAFD8FD126006B92008ABA1E /* Issues.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Issues.swift; sourceTree = "<group>"; };
 		EAFD8FD526008AE2008ABA1E /* GithubViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GithubViewController.swift; sourceTree = "<group>"; };
-		EBC9E46CFAF3FEF12579F70D /* PerformanceTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PerformanceTests.swift; sourceTree = "<group>"; };
-		F2CEDC1FEB9BD04A54A4AB8C /* GitRequestRouterTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GitRequestRouterTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -361,6 +345,14 @@
 		};
 /* End PBXFrameworksBuildPhase section */
 
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		F6F96DA110924552C8967FA4 /* GithubgenicsTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = GithubgenicsTests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
 /* Begin PBXGroup section */
 		6A97B98CD3D839F6DDAE131C /* iOS */ = {
 			isa = PBXGroup;
@@ -388,13 +380,6 @@
 				6A97B98CD3D839F6DDAE131C /* iOS */,
 			);
 			name = Frameworks;
-			sourceTree = "<group>";
-		};
-		CB322849B6A5E692B7FCA807 /* Pods */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = Pods;
 			sourceTree = "<group>";
 		};
 		EA000B6925ED4E46005EF5D0 /* CustomCells */ = {
@@ -789,7 +774,6 @@
 			children = (
 				EA566FE725927B9D00596E6A /* Githubgenics */,
 				EA566FE625927B9D00596E6A /* Products */,
-				CB322849B6A5E692B7FCA807 /* Pods */,
 				B9640142B75DF33193081D74 /* Frameworks */,
 				F6F96DA110924552C8967FA4 /* GithubgenicsTests */,
 				897AC4223C555D7443BA0C89 /* Config */,
@@ -1500,22 +1484,6 @@
 			path = AppDelegate;
 			sourceTree = "<group>";
 		};
-		F6F96DA110924552C8967FA4 /* GithubgenicsTests */ = {
-			isa = PBXGroup;
-			children = (
-				425EDB81E0000939D0B9AB88 /* CoreDataStorageTests.swift */,
-				916A490A4247AB271F70C5FF /* GitHubModelDecodingTests.swift */,
-				F2CEDC1FEB9BD04A54A4AB8C /* GitRequestRouterTests.swift */,
-				E80F396354B2D4D252F3691C /* KeychainAndTokenTests.swift */,
-				452F107843AB4C24309FD110 /* LocalizationAndConfigTests.swift */,
-				0DE98A0D8D0B800F1078F232 /* SafetyTests.swift */,
-				CF136A2E0F2620FCD446401F /* SecurityTests.swift */,
-				EBC9E46CFAF3FEF12579F70D /* PerformanceTests.swift */,
-			);
-			name = GithubgenicsTests;
-			path = GithubgenicsTests;
-			sourceTree = "<group>";
-		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -1531,6 +1499,9 @@
 			);
 			dependencies = (
 				4792475C16F08C71380C6F00 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				F6F96DA110924552C8967FA4 /* GithubgenicsTests */,
 			);
 			name = GithubgenicsTests;
 			productName = GithubgenicsTests;
@@ -1656,14 +1627,6 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				0DBD8AD0B11390F4B46A1C79 /* CoreDataStorageTests.swift in Sources */,
-				E2B6FBB3EDE0A0F49DA6441B /* GitHubModelDecodingTests.swift in Sources */,
-				1236590A0BED2B0471B7DB77 /* GitRequestRouterTests.swift in Sources */,
-				5028D5D4BE9BD9AB367EF9A3 /* KeychainAndTokenTests.swift in Sources */,
-				F113CC1C8D100574C464C881 /* LocalizationAndConfigTests.swift in Sources */,
-				CACF306B7423E119C5E983E5 /* SafetyTests.swift in Sources */,
-				1EE0BDE24250F4957F02A044 /* SecurityTests.swift in Sources */,
-				2C0BDD62B638BE8D97F42718 /* PerformanceTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
