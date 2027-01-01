@@ -1,11 +1,68 @@
 #!/bin/sh
-# Finishes one step of Enhance/PLAN.md: builds and tests the app, ticks the step, and commits everything.
+# Finishes one step of Enhance/PLAN.md: checks the rules, builds and tests the app, ticks the step, and commits what is in this app's folder.
 # Use it in the app's folder: sh Enhance/finish-step.sh 3 "What changed, in one sentence"
+# To build and test the last commit once more, without a new one: sh Enhance/finish-step.sh check
 set -u
 cd "$(dirname "$0")/.." || exit 2
 number="${1:-}"
 note="${2:-}"
 plan="Enhance/PLAN.md"
+prefix="$(git rev-parse --show-prefix)" || exit 2
+place() { git rev-parse --git-path "$1"; }
+# What is in this app's folder now, as Git would commit it. The real index stays as it is.
+tree_now() {
+  index="$(mktemp "${TMPDIR:-/tmp}/stack-smith-index.XXXXXX")" || return 1
+  cp "$(place index)" "$index" && GIT_INDEX_FILE="$index" git add --all -- . && GIT_INDEX_FILE="$index" git write-tree ${prefix:+--prefix="$prefix"}
+  result=$?
+  rm -f "$index"
+  return $result
+}
+# Files with Git beside this app, in the same repository, whose open changes the build would use without anyone seeing them in the commit.
+changed_outside() { [ -z "$prefix" ] || git diff --name-only HEAD -- ":(top)" ":(top,exclude,literal)$prefix"; }
+check_rules() {
+  [ -f Enhance/check.py ] || return 0
+  python3 Enhance/check.py --quick --never-worse "$1" && return 0
+  echo "A rule is broken in more places than before. Repair them, or write // rule-exception: <reason> at the place." >&2
+  return 1
+}
+# Builds and tests, and refuses when that changed a file, because then the commit wouldn't be what was tested. Leaves the tree in $tested.
+build_and_test() {
+  tested="$(tree_now)" || { echo "Git can't read the files. Is a merge still open?" >&2; return 1; }
+  log="$(place stack-smith-build.log)"
+  { bash Enhance/build.sh 2>&1; echo "$?" > "$log.end"; } | tee "$log"
+  [ "$(cat "$log.end")" = "0" ] || { echo "The app doesn't build, or a test fails. Repair it and run this again. Nothing was committed." >&2; return 1; }
+  after="$(tree_now)" || return 1
+  if [ "$tested" != "$after" ]; then
+    echo "Building changed these files, so what was tested is not what is here now:" >&2
+    git diff-tree -r --name-only "$tested" "$after" | head -n 10 >&2
+    echo "Keep them if they belong to the app, or add them to .gitignore. Then run this again." >&2
+    return 1
+  fi
+}
+# Notes that this very commit was built and tested. Stack Smith only puts commits online that have such a note.
+write_receipt() {
+  different="$(git diff-tree -r --name-only "$tested" "HEAD:$prefix" | grep -vx 'Enhance/PLAN.md')"
+  if [ -n "$different" ]; then echo "Git changed files during the commit, so it still has to be checked: sh Enhance/finish-step.sh check" >&2; return 1; fi
+  if [ -n "$(changed_outside)" ]; then echo "Files outside this app's folder have open changes, so the build doesn't prove the commit. Once they are committed, run: sh Enhance/finish-step.sh check" >&2; return 1; fi
+  log="$(place stack-smith-build.log)"
+  # How many tests ran, when the build says so: the largest XCTest suite and every run of Swift Testing.
+  tests="$(awk '/Executed [0-9]+ test/ { for (i = 1; i < NF; i++) if ($i == "Executed" && $(i + 1) + 0 >= most) { most = $(i + 1) + 0; seen = 1 } } /Test run with [0-9]+ test/ { for (i = 1; i < NF; i++) if ($i == "with") { sum += $(i + 1); seen = 1; break } } END { print seen ? most + sum : "null" }' "$log")"
+  hash_of() { shasum -a 256 "$1" | cut -d ' ' -f 1; }
+  printf '{"step":%s,"plan":"%s","commit":"%s","tree":"%s","build":"%s","script":"%s","tests":%s,"at":%s}\n' "$1" "$(git log -1 --format=%H -- Enhance/before.json)" "$(git rev-parse HEAD)" "$(git rev-parse "HEAD:$prefix")" "$(hash_of Enhance/build.sh)" "$(hash_of Enhance/finish-step.sh)" "$tests" "$(date +%s)" >> "$(place stack-smith-receipts)"
+  if [ "$tests" = 0 ]; then echo "No test ran. The app builds, but nothing proves yet that it does what it did."; fi
+}
+if [ "$number" = check ]; then
+  case "$(git branch --show-current)" in stack-smith/enhance*) ;; *) echo "This is not the branch of the plan." >&2; exit 2 ;; esac
+  if [ ! -f Enhance/build.sh ]; then echo "There is no Enhance/build.sh yet. The first step writes it." >&2; exit 2; fi
+  if [ -n "$(git status --porcelain -- .)" ]; then echo "There are open changes. Finish the step first, or put them aside." >&2; exit 2; fi
+  numbers="$(mktemp "${TMPDIR:-/tmp}/stack-smith-rules.XXXXXX")"
+  [ ! -f Enhance/rules.json ] || cp Enhance/rules.json "$numbers"
+  check_rules "$numbers" && build_and_test && write_receipt 0
+  result=$?
+  rm -f "$numbers"
+  [ "$result" -ne 0 ] || echo "The commit $(git rev-parse --short HEAD) is built and tested."
+  exit "$result"
+fi
 case "$number" in ''|*[!0-9]*) echo "Say which step: sh Enhance/finish-step.sh 3 \"What changed\"" >&2; exit 2 ;; esac
 case "$(git branch --show-current)" in stack-smith/enhance*) ;; *) echo "This is not the branch of the plan. Switch back to the stack-smith/enhance branch first." >&2; exit 2 ;; esac
 next="$(sed -n 's/^- \[ \] \*\*\([0-9][0-9]*\)\. .*/\1/p' "$plan" | head -n 1)"
@@ -38,16 +95,14 @@ case "$title" in *CocoaPods*)
     if [ -n "$left" ]; then echo "CocoaPods is still here: $left. Remove it first. Step $number stays open." >&2; exit 1; fi
   fi ;;
 esac
-if ! bash Enhance/build.sh; then
-  echo "The app doesn't build, or a test fails. Repair it and run this again. Step $number stays open and nothing was committed." >&2
-  exit 1
-fi
+if ! check_rules Enhance/rules.json || ! build_and_test; then echo "Step $number stays open." >&2; exit 1; fi
 cp "$plan" "$plan.before" || exit 2
 sed "s/^- \[ \] \*\*$number\. /- [x] **$number. /" "$plan.before" > "$plan"
 mv "$plan.before" "${TMPDIR:-/tmp}/stack-smith-plan.$$"
-if git add --all && git commit --quiet --message "Step $number: $title" --message "${note:-The app builds and its tests pass.}"; then
+if git add --all -- . && git commit --quiet --message "Step $number: $title" --message "${note:-The app builds and its tests pass.}" -- .; then
   rm -f "${TMPDIR:-/tmp}/stack-smith-plan.$$"
   echo "Step $number is finished, built and committed as $(git rev-parse --short HEAD)."
+  write_receipt "$number" || true
 else
   mv "${TMPDIR:-/tmp}/stack-smith-plan.$$" "$plan"
   echo "Git didn't commit, so step $number stays open. Read its message above." >&2

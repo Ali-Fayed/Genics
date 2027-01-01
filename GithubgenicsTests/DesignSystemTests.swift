@@ -81,4 +81,47 @@ struct DesignSystemTests {
         #expect(!AppColors.isFavoriteTint(AppColors.uiColor(.disabledTint)))
         #expect(!AppColors.isFavoriteTint(nil))
     }
+
+    @Test("Text colour tokens maintain 4.5:1 contrast in light and dark modes")
+    func textColorTokensMeetContrastInLightAndDark() {
+        let bundle = Bundle(for: AppDelegate.self)
+        let lightTraits = UITraitCollection(userInterfaceStyle: .light)
+        let darkTraits = UITraitCollection(userInterfaceStyle: .dark)
+        let textTokens = ["textPrimary", "textSecondary", "accent", "alertTint", "mutedTint", "sectionMuted"]
+        for traits in [lightTraits, darkTraits] {
+            guard
+                let background = UIColor(named: "background", in: bundle, compatibleWith: traits),
+                let surface = UIColor(named: "surface", in: bundle, compatibleWith: traits)
+            else {
+                Issue.record("Missing background or surface colour")
+                return
+            }
+            for name in textTokens {
+                guard let foreground = UIColor(named: name, in: bundle, compatibleWith: traits) else {
+                    Issue.record("Missing colour \(name)")
+                    continue
+                }
+                #expect(Self.contrastRatio(foreground, background) >= 4.5, "Low contrast for \(name) vs background")
+                #expect(Self.contrastRatio(foreground, surface) >= 4.5, "Low contrast for \(name) vs surface")
+            }
+        }
+    }
+
+    private static func contrastRatio(_ first: UIColor, _ second: UIColor) -> CGFloat {
+        let lum1 = relativeLuminance(first)
+        let lum2 = relativeLuminance(second)
+        return (max(lum1, lum2) + 0.05) / (min(lum1, lum2) + 0.05)
+    }
+
+    private static func relativeLuminance(_ color: UIColor) -> CGFloat {
+        var red: CGFloat = 0
+        var green: CGFloat = 0
+        var blue: CGFloat = 0
+        var alpha: CGFloat = 0
+        color.getRed(&red, green: &green, blue: &blue, alpha: &alpha)
+        let linear = { (value: CGFloat) -> CGFloat in
+            value <= 0.04045 ? value / 12.92 : pow((value + 0.055) / 1.055, 2.4)
+        }
+        return 0.2126 * linear(red) + 0.7152 * linear(green) + 0.0722 * linear(blue)
+    }
 }
