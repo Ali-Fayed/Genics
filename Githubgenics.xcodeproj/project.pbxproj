@@ -3,25 +3,25 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 77;
+	objectVersion = 70;
 	objects = {
 
 /* Begin PBXBuildFile section */
 		070ADF0B1EB8CD58B38FA614 /* NetworkKit in Frameworks */ = {isa = PBXBuildFile; productRef = C410AFB468CCCBAC570D760D /* NetworkKit */; };
-		B7D5DF832502CE0ACE5E2C67 /* StorageKit in Frameworks */ = {isa = PBXBuildFile; productRef = 472F0B35AEEF4439E7A005F5 /* StorageKit */; };
-		7A05FFF44C43A0D92C901DFB /* AppFoundation in Frameworks */ = {isa = PBXBuildFile; productRef = C7171067508225A424025E7E /* AppFoundation */; };
-		4FA1528A2F84089E9DB09898 /* Presentation in Frameworks */ = {isa = PBXBuildFile; productRef = ED9AC3AF995F152A6FA101DF /* Presentation */; };
-		8003D34D2E270B69B11F54DD /* DataLayer in Frameworks */ = {isa = PBXBuildFile; productRef = 22B39E53D9648380EA0087E4 /* DataLayer */; };
-		78E9AA534FB5B81F079DFE3A /* Domain in Frameworks */ = {isa = PBXBuildFile; productRef = DED0FAB7836621A46070A67A /* Domain */; };
+		211AA3D922246EF4589D7C29 /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = F4CEE32E7D8C0D8C48E4EA07 /* Lottie */; };
 		3F14035CBF18692571925056 /* CoordinatorKit in Frameworks */ = {isa = PBXBuildFile; productRef = CFA965BC4CF7086EA1F8C945 /* CoordinatorKit */; };
+		4C922974E97E891B828B592A /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0C00FFDBDEAB69966CB85437 /* Foundation.framework */; };
+		4FA1528A2F84089E9DB09898 /* Presentation in Frameworks */ = {isa = PBXBuildFile; productRef = ED9AC3AF995F152A6FA101DF /* Presentation */; };
 		5A1B2C3D4E5F60718293A4B7 /* DesignSystem in Frameworks */ = {isa = PBXBuildFile; productRef = 5A1B2C3D4E5F60718293A4B6 /* DesignSystem */; };
 		5A1B2C3D4E5F60718293A4B8 /* DesignSystem in Frameworks */ = {isa = PBXBuildFile; productRef = 5A1B2C3D4E5F60718293A4B6 /* DesignSystem */; };
-		4C922974E97E891B828B592A /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0C00FFDBDEAB69966CB85437 /* Foundation.framework */; };
-		211AA3D922246EF4589D7C29 /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = F4CEE32E7D8C0D8C48E4EA07 /* Lottie */; };
-		C0CED4A703F8EF11DF192B50 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = DA15FAF49415337C6A483C89 /* Kingfisher */; };
-		F7A73595B39A1F70924319CC /* JGProgressHUD in Frameworks */ = {isa = PBXBuildFile; productRef = 81AE0C1C528ACC27C5C1FBA2 /* JGProgressHUD */; };
 		71821F401C5DDBCE36E8E393 /* SnapKit in Frameworks */ = {isa = PBXBuildFile; productRef = CDFD7CC7382F9EF0CA380556 /* SnapKit */; };
+		78E9AA534FB5B81F079DFE3A /* Domain in Frameworks */ = {isa = PBXBuildFile; productRef = DED0FAB7836621A46070A67A /* Domain */; };
+		7A05FFF44C43A0D92C901DFB /* AppFoundation in Frameworks */ = {isa = PBXBuildFile; productRef = C7171067508225A424025E7E /* AppFoundation */; };
+		8003D34D2E270B69B11F54DD /* DataLayer in Frameworks */ = {isa = PBXBuildFile; productRef = 22B39E53D9648380EA0087E4 /* DataLayer */; };
+		B7D5DF832502CE0ACE5E2C67 /* StorageKit in Frameworks */ = {isa = PBXBuildFile; productRef = 472F0B35AEEF4439E7A005F5 /* StorageKit */; };
+		C0CED4A703F8EF11DF192B50 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = DA15FAF49415337C6A483C89 /* Kingfisher */; };
 		C63AE77EA79BA4F63C06202B /* SkeletonView in Frameworks */ = {isa = PBXBuildFile; productRef = A17081A41B17B1083365A619 /* SkeletonView */; };
+		F7A73595B39A1F70924319CC /* JGProgressHUD in Frameworks */ = {isa = PBXBuildFile; productRef = 81AE0C1C528ACC27C5C1FBA2 /* JGProgressHUD */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -43,6 +43,21 @@
 		4A86EB0BFD5E6B92B89366F6 /* Tests.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = Tests.xcconfig; sourceTree = "<group>"; };
 		EA566FE525927B9D00596E6A /* Githubgenics.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Githubgenics.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		AA0000010000000000000001 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = EA566FE425927B9D00596E6A /* Githubgenics */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		EA566FE725927B9D00596E6A /* Githubgenics */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (AA0000010000000000000001 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = Githubgenics; sourceTree = "<group>"; };
+		F6F96DA110924552C8967FA4 /* GithubgenicsTests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = GithubgenicsTests; sourceTree = "<group>"; };
+/* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		382DA9BEF497E3B39A6250DB /* Frameworks */ = {
@@ -76,32 +91,6 @@
 		};
 /* End PBXFrameworksBuildPhase section */
 
-/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		AA0000010000000000000001 /* Exceptions for "Githubgenics" folder in "Githubgenics" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				Info.plist,
-			);
-			target = EA566FE425927B9D00596E6A /* Githubgenics */;
-		};
-/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
-
-/* Begin PBXFileSystemSynchronizedRootGroup section */
-		EA566FE725927B9D00596E6A /* Githubgenics */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				AA0000010000000000000001 /* Exceptions for "Githubgenics" folder in "Githubgenics" target */,
-			);
-			path = Githubgenics;
-			sourceTree = "<group>";
-		};
-		F6F96DA110924552C8967FA4 /* GithubgenicsTests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = GithubgenicsTests;
-			sourceTree = "<group>";
-		};
-/* End PBXFileSystemSynchronizedRootGroup section */
-
 /* Begin PBXGroup section */
 		6A97B98CD3D839F6DDAE131C /* iOS */ = {
 			isa = PBXGroup;
@@ -119,7 +108,6 @@
 				15C9BCB853FCF8F80CE4B75B /* Release.xcconfig */,
 				4A86EB0BFD5E6B92B89366F6 /* Tests.xcconfig */,
 			);
-			name = Config;
 			path = Config;
 			sourceTree = "<group>";
 		};
@@ -305,9 +293,6 @@
 		};
 /* End PBXTargetDependency section */
 
-/* Begin PBXVariantGroup section */
-/* End PBXVariantGroup section */
-
 /* Begin XCBuildConfiguration section */
 		1D452A95C74CAEB740A8A8C9 /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -382,25 +367,13 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		AE8B54BE117888FF62B11B56 /* XCLocalSwiftPackageReference "Packages/NetworkKit" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = Packages/NetworkKit;
-		};
 		4FB07ABB2AABA74A09241F23 /* XCLocalSwiftPackageReference "Packages/StorageKit" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Packages/StorageKit;
 		};
-		E7CFBFAC0C776FF8B1CCE7C9 /* XCLocalSwiftPackageReference "Packages/AppFoundation" */ = {
+		5A1B2C3D4E5F60718293A4B5 /* XCLocalSwiftPackageReference "Packages/DesignSystem" */ = {
 			isa = XCLocalSwiftPackageReference;
-			relativePath = Packages/AppFoundation;
-		};
-		C19FC13CF44B78C041ED8279 /* XCLocalSwiftPackageReference "Packages/Presentation" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = Packages/Presentation;
-		};
-		CA6FCD130CB6E927C2165D75 /* XCLocalSwiftPackageReference "Packages/DataLayer" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = Packages/DataLayer;
+			relativePath = Packages/DesignSystem;
 		};
 		87CADE8BE1F8441E142753DB /* XCLocalSwiftPackageReference "Packages/Domain" */ = {
 			isa = XCLocalSwiftPackageReference;
@@ -410,9 +383,21 @@
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Packages/CoordinatorKit;
 		};
-		5A1B2C3D4E5F60718293A4B5 /* XCLocalSwiftPackageReference "Packages/DesignSystem" */ = {
+		AE8B54BE117888FF62B11B56 /* XCLocalSwiftPackageReference "Packages/NetworkKit" */ = {
 			isa = XCLocalSwiftPackageReference;
-			relativePath = Packages/DesignSystem;
+			relativePath = Packages/NetworkKit;
+		};
+		C19FC13CF44B78C041ED8279 /* XCLocalSwiftPackageReference "Packages/Presentation" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/Presentation;
+		};
+		CA6FCD130CB6E927C2165D75 /* XCLocalSwiftPackageReference "Packages/DataLayer" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/DataLayer;
+		};
+		E7CFBFAC0C776FF8B1CCE7C9 /* XCLocalSwiftPackageReference "Packages/AppFoundation" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/AppFoundation;
 		};
 /* End XCLocalSwiftPackageReference section */
 
@@ -460,40 +445,15 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		C410AFB468CCCBAC570D760D /* NetworkKit */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = AE8B54BE117888FF62B11B56 /* XCLocalSwiftPackageReference "Packages/NetworkKit" */;
-			productName = NetworkKit;
-		};
-		472F0B35AEEF4439E7A005F5 /* StorageKit */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 4FB07ABB2AABA74A09241F23 /* XCLocalSwiftPackageReference "Packages/StorageKit" */;
-			productName = StorageKit;
-		};
-		C7171067508225A424025E7E /* AppFoundation */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = E7CFBFAC0C776FF8B1CCE7C9 /* XCLocalSwiftPackageReference "Packages/AppFoundation" */;
-			productName = AppFoundation;
-		};
-		ED9AC3AF995F152A6FA101DF /* Presentation */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = C19FC13CF44B78C041ED8279 /* XCLocalSwiftPackageReference "Packages/Presentation" */;
-			productName = Presentation;
-		};
 		22B39E53D9648380EA0087E4 /* DataLayer */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = CA6FCD130CB6E927C2165D75 /* XCLocalSwiftPackageReference "Packages/DataLayer" */;
 			productName = DataLayer;
 		};
-		DED0FAB7836621A46070A67A /* Domain */ = {
+		472F0B35AEEF4439E7A005F5 /* StorageKit */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 87CADE8BE1F8441E142753DB /* XCLocalSwiftPackageReference "Packages/Domain" */;
-			productName = Domain;
-		};
-		CFA965BC4CF7086EA1F8C945 /* CoordinatorKit */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 87D07B43025390B8384EA4D4 /* XCLocalSwiftPackageReference "Packages/CoordinatorKit" */;
-			productName = CoordinatorKit;
+			package = 4FB07ABB2AABA74A09241F23 /* XCLocalSwiftPackageReference "Packages/StorageKit" */;
+			productName = StorageKit;
 		};
 		5A1B2C3D4E5F60718293A4B6 /* DesignSystem */ = {
 			isa = XCSwiftPackageProductDependency;
@@ -510,15 +470,40 @@
 			package = B59B6D29621FDEC6C9D78BEA /* XCRemoteSwiftPackageReference "SkeletonView" */;
 			productName = SkeletonView;
 		};
+		C410AFB468CCCBAC570D760D /* NetworkKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AE8B54BE117888FF62B11B56 /* XCLocalSwiftPackageReference "Packages/NetworkKit" */;
+			productName = NetworkKit;
+		};
+		C7171067508225A424025E7E /* AppFoundation */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E7CFBFAC0C776FF8B1CCE7C9 /* XCLocalSwiftPackageReference "Packages/AppFoundation" */;
+			productName = AppFoundation;
+		};
 		CDFD7CC7382F9EF0CA380556 /* SnapKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 91A63CC1E70F07F8266B0C36 /* XCRemoteSwiftPackageReference "SnapKit" */;
 			productName = SnapKit;
 		};
+		CFA965BC4CF7086EA1F8C945 /* CoordinatorKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 87D07B43025390B8384EA4D4 /* XCLocalSwiftPackageReference "Packages/CoordinatorKit" */;
+			productName = CoordinatorKit;
+		};
 		DA15FAF49415337C6A483C89 /* Kingfisher */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = F708DDBBE3B0C26B11A8D5D0 /* XCRemoteSwiftPackageReference "Kingfisher" */;
 			productName = Kingfisher;
+		};
+		DED0FAB7836621A46070A67A /* Domain */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 87CADE8BE1F8441E142753DB /* XCLocalSwiftPackageReference "Packages/Domain" */;
+			productName = Domain;
+		};
+		ED9AC3AF995F152A6FA101DF /* Presentation */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C19FC13CF44B78C041ED8279 /* XCLocalSwiftPackageReference "Packages/Presentation" */;
+			productName = Presentation;
 		};
 		F4CEE32E7D8C0D8C48E4EA07 /* Lottie */ = {
 			isa = XCSwiftPackageProductDependency;
@@ -526,9 +511,6 @@
 			productName = Lottie;
 		};
 /* End XCSwiftPackageProductDependency section */
-
-/* Begin XCVersionGroup section */
-/* End XCVersionGroup section */
 	};
 	rootObject = EA566FDD25927B9D00596E6A /* Project object */;
 }
