@@ -1,0 +1,12 @@
+// Unit test target overrides. Shared and Debug/Release settings come from the project.
+
+PRODUCT_NAME = $(TARGET_NAME)
+PRODUCT_BUNDLE_IDENTIFIER = comm.product.GenicsTests
+INFOPLIST_FILE =
+CODE_SIGN_ENTITLEMENTS =
+GENERATE_INFOPLIST_FILE = YES
+TARGETED_DEVICE_FAMILY = 1,2
+LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/Frameworks @loader_path/Frameworks
+TEST_HOST = $(BUILT_PRODUCTS_DIR)/Githubgenics.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Githubgenics
+BUNDLE_LOADER = $(TEST_HOST)
+CLANG_ENABLE_OBJC_WEAK = NO
