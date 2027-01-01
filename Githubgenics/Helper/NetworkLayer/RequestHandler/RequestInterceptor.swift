@@ -6,6 +6,7 @@
 //
 
 import Alamofire
+import Foundation
 
 final class RequestIntercptor: RequestInterceptor {
   let retryLimit = 5

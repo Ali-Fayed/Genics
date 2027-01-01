@@ -6,7 +6,6 @@ target 'Githubgenics' do
 
   # Pods for Githubgenics
 
-  pod 'Alamofire', '~> 5.2'
   pod 'Kingfisher', '~> 5.15.8'
   pod 'IQKeyboardManagerSwift'
   pod 'lottie-ios'
