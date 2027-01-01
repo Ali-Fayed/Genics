@@ -8,7 +8,6 @@
 
 import UIKit
 import CoreData
-import IQKeyboardManagerSwift
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -22,8 +21,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         AppLogger.app.debug("Application finished launching")
         GitNetworkMonitor.shared.startMonitoring()
         GitNetwrokReachability.shared.startNetworkMonitoring()
-        IQKeyboardManager.shared.isEnabled = true
-        IQKeyboardManager.shared.resignOnTouchOutside = true
         window?.overrideUserInterfaceStyle = .dark
         return true
     }

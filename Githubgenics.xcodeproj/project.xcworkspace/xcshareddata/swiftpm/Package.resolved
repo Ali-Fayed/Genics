@@ -1,78 +1,6 @@
 {
-  "originHash" : "79fc2095bad016b9b8c126fc8a1f0ca8a19309965b9942b8e85000a715ef53df",
+  "originHash" : "ad965f7fadf8da3c17d342656c3e0ad9862addb143e74294796e54e9aeeb8613",
   "pins" : [
-    {
-      "identity" : "iqkeyboardcore",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/hackiftekhar/IQKeyboardCore.git",
-      "state" : {
-        "revision" : "4ece00fae7ddff664eb7b2c7d3b4b722bcdd438c",
-        "version" : "1.0.9"
-      }
-    },
-    {
-      "identity" : "iqkeyboardmanager",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/hackiftekhar/IQKeyboardManager",
-      "state" : {
-        "revision" : "555472fdb20a96127643d48d101ef981a40993b6",
-        "version" : "8.0.1"
-      }
-    },
-    {
-      "identity" : "iqkeyboardnotification",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/hackiftekhar/IQKeyboardNotification.git",
-      "state" : {
-        "revision" : "efa705d7200edd95b6e31e65e25171f7e897f995",
-        "version" : "1.0.7"
-      }
-    },
-    {
-      "identity" : "iqkeyboardreturnmanager",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/hackiftekhar/IQKeyboardReturnManager.git",
-      "state" : {
-        "revision" : "495f694a6e62e431d776b4926a18fc26c62db317",
-        "version" : "1.0.6"
-      }
-    },
-    {
-      "identity" : "iqkeyboardtoolbar",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/hackiftekhar/IQKeyboardToolbar.git",
-      "state" : {
-        "revision" : "9d44e6b5d49776b8b979d5ff24cd4c7b3a4917c1",
-        "version" : "1.1.5"
-      }
-    },
-    {
-      "identity" : "iqkeyboardtoolbarmanager",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/hackiftekhar/IQKeyboardToolbarManager.git",
-      "state" : {
-        "revision" : "f462b3310ac31d4ece7b1346b35abf2c0b3e7eca",
-        "version" : "1.1.6"
-      }
-    },
-    {
-      "identity" : "iqtextinputviewnotification",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/hackiftekhar/IQTextInputViewNotification.git",
-      "state" : {
-        "revision" : "723784a2197121bb76a940cc6d79fd2fa6c23f43",
-        "version" : "1.0.9"
-      }
-    },
-    {
-      "identity" : "iqtextview",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/hackiftekhar/IQTextView.git",
-      "state" : {
-        "revision" : "76f514eba5218bdf67659168ba227c77da5f75fe",
-        "version" : "1.0.5"
-      }
-    },
     {
       "identity" : "jgprogresshud",
       "kind" : "remoteSourceControl",
@@ -100,15 +28,6 @@
       }
     },
     {
-      "identity" : "rxswift",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/ReactiveX/RxSwift",
-      "state" : {
-        "revision" : "7c17a6ccca06b5c107cfa4284e634562ddaf5951",
-        "version" : "6.2.0"
-      }
-    },
-    {
       "identity" : "skeletonview",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/Juanpe/SkeletonView",
@@ -124,15 +43,6 @@
       "state" : {
         "revision" : "d458564516e5676af9c70b4f4b2a9178294f1bc6",
         "version" : "5.0.1"
-      }
-    },
-    {
-      "identity" : "swiftyjson",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/SwiftyJSON/SwiftyJSON",
-      "state" : {
-        "revision" : "2b6054efa051565954e1d2b9da831680026cd768",
-        "version" : "4.3.0"
       }
     }
   ],
