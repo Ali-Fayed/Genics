@@ -1,0 +1,222 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "action.delete" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "حذف" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Delete" } }
+      }
+    },
+    "action.openInSafari" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "فتح في سفاري" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Open in Safari" } }
+      }
+    },
+    "action.retry" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "إعادة المحاولة" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Try Again" } }
+      }
+    },
+    "action.save" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "حفظ" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Save" } }
+      }
+    },
+    "action.share" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "مشاركة" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Share" } }
+      }
+    },
+    "auth.cancel" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "إلغاء" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Cancel" } }
+      }
+    },
+    "auth.continue" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "متابعة" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Continue" } }
+      }
+    },
+    "auth.dismiss" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "إغلاق" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Dismiss" } }
+      }
+    },
+    "auth.guestMode" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "وضع الضيف" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Guest Mode" } }
+      }
+    },
+    "auth.privacyPolicy" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "سياسة الخصوصية" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Privacy Policy" } }
+      }
+    },
+    "auth.signInFailedMessage" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "حدث خطأ أثناء تسجيل الدخول." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Something went wrong signing in." } }
+      }
+    },
+    "auth.signInFailedTitle" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "عذراً" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Oops" } }
+      }
+    },
+    "auth.signInWithGitHub" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "تسجيل الدخول عبر GitHub" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Sign in with GitHub" } }
+      }
+    },
+    "auth.termsOfUse" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "شروط الاستخدام" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Terms of Use" } }
+      }
+    },
+    "empty.noBookmarks" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "لا توجد عناصر محفوظة" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No Bookmarks" } }
+      }
+    },
+    "empty.noResults" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "لا توجد نتائج" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No Results" } }
+      }
+    },
+    "explore.popular" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "الشائعة" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Popular" } }
+      }
+    },
+    "explore.topRepositories" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "أفضل المستودعات" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Top Repositories" } }
+      }
+    },
+    "explore.trendingSwift" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "المتداول في سويفت" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Trending Swift" } }
+      }
+    },
+    "home.features" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "المميزات" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Features" } }
+      }
+    },
+    "home.myWork" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "أعمالي" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "My Work" } }
+      }
+    },
+    "network.errorTitle" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "خطأ في الإنترنت" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Internet Error" } }
+      }
+    },
+    "network.offlineMessage" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "أنت الآن في وضع عدم الاتصال" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "You are now in offline mode" } }
+      }
+    },
+    "network.offlineTitle" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "لا يوجد اتصال بالإنترنت" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No Internet" } }
+      }
+    },
+    "network.ok" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "حسناً" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "OK" } }
+      }
+    },
+    "network.tryAgain" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "حاول مرة أخرى" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Try Again" } }
+      }
+    },
+    "search.placeholder" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "بحث" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Search" } }
+      }
+    },
+    "settings.darkMode" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "الوضع الداكن" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Dark Mode" } }
+      }
+    },
+    "settings.language" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "اللغة" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Language" } }
+      }
+    },
+    "settings.signOut" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "تسجيل الخروج" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Sign Out" } }
+      }
+    },
+    "settings.title" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "الإعدادات" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Settings" } }
+      }
+    },
+    "settings.version" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "الإصدار" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Version" } }
+      }
+    },
+    "tab.bookmarks" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "المحفوظات" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Bookmarks" } }
+      }
+    },
+    "tab.explore" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "استكشف" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Explore" } }
+      }
+    },
+    "tab.home" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "الرئيسية" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Home" } }
+      }
+    },
+    "tab.profile" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "الملف الشخصي" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Profile" } }
+      }
+    }
+  },
+  "version" : "1.0"
+}

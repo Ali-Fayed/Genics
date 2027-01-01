@@ -56,7 +56,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "EA566FE425927B9D00596E6A"
-            BuildableName = "Githubgenics"
+            BuildableName = "Githubgenics.app"
             BlueprintName = "Githubgenics"
             ReferencedContainer = "container:Githubgenics.xcodeproj">
          </BuildableReference>
@@ -73,7 +73,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "EA566FE425927B9D00596E6A"
-            BuildableName = "Githubgenics"
+            BuildableName = "Githubgenics.app"
             BlueprintName = "Githubgenics"
             ReferencedContainer = "container:Githubgenics.xcodeproj">
          </BuildableReference>

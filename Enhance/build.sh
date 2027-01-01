@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.."
 
 swiftlint lint --strict --quiet
 
-for pkg in AppFoundation StorageKit NetworkKit DesignSystem Domain DataLayer Presentation; do
+for pkg in AppFoundation AppResources StorageKit NetworkKit DesignSystem Domain DataLayer Presentation; do
   if [ -d "Packages/$pkg/Tests" ]; then
     swift test --package-path "Packages/$pkg" --quiet
   fi
