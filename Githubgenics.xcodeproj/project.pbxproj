@@ -11,6 +11,7 @@
 		0DBD8AD0B11390F4B46A1C79 /* CoreDataStorageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 425EDB81E0000939D0B9AB88 /* CoreDataStorageTests.swift */; };
 		1236590A0BED2B0471B7DB77 /* GitRequestRouterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2CEDC1FEB9BD04A54A4AB8C /* GitRequestRouterTests.swift */; };
 		1EE0BDE24250F4957F02A044 /* SecurityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF136A2E0F2620FCD446401F /* SecurityTests.swift */; };
+		211AA3D922246EF4589D7C29 /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = F4CEE32E7D8C0D8C48E4EA07 /* Lottie */; };
 		2C0BDD62B638BE8D97F42718 /* PerformanceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBC9E46CFAF3FEF12579F70D /* PerformanceTests.swift */; };
 		4C922974E97E891B828B592A /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0C00FFDBDEAB69966CB85437 /* Foundation.framework */; };
 		4E32D8F477D7CF1C5E637AAD /* Pods_Githubgenics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6C956E6BB032E64279D0C86D /* Pods_Githubgenics.framework */; };
@@ -350,6 +351,7 @@
 				65080ECF28C419FFB11726A5 /* Alamofire in Frameworks */,
 				C0CED4A703F8EF11DF192B50 /* Kingfisher in Frameworks */,
 				03F466DC38BA61D88EC02E91 /* IQKeyboardManagerSwift in Frameworks */,
+				211AA3D922246EF4589D7C29 /* Lottie in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1545,6 +1547,7 @@
 				2CE36136B44275AA40AA9CFE /* Alamofire */,
 				DA15FAF49415337C6A483C89 /* Kingfisher */,
 				F22C3EDFE22394FE7088740B /* IQKeyboardManagerSwift */,
+				F4CEE32E7D8C0D8C48E4EA07 /* Lottie */,
 			);
 			productName = Githubgenics;
 			productReference = EA566FE525927B9D00596E6A /* Githubgenics.app */;
@@ -1579,6 +1582,7 @@
 				CA55CA9E8475D3BD3EA0C5E2 /* XCRemoteSwiftPackageReference "Alamofire" */,
 				F708DDBBE3B0C26B11A8D5D0 /* XCRemoteSwiftPackageReference "Kingfisher" */,
 				39E5069B94F785F2EEF5EFD7 /* XCRemoteSwiftPackageReference "IQKeyboardManager" */,
+				F7514424AFC93FCF0A9C92C0 /* XCRemoteSwiftPackageReference "lottie-spm" */,
 			);
 			productRefGroup = EA566FE625927B9D00596E6A /* Products */;
 			projectDirPath = "";
@@ -2137,6 +2141,14 @@
 				version = 5.15.8;
 			};
 		};
+		F7514424AFC93FCF0A9C92C0 /* XCRemoteSwiftPackageReference "lottie-spm" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/airbnb/lottie-spm";
+			requirement = {
+				kind = exactVersion;
+				version = 4.6.0;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -2159,6 +2171,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 39E5069B94F785F2EEF5EFD7 /* XCRemoteSwiftPackageReference "IQKeyboardManager" */;
 			productName = IQKeyboardManagerSwift;
+		};
+		F4CEE32E7D8C0D8C48E4EA07 /* Lottie */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F7514424AFC93FCF0A9C92C0 /* XCRemoteSwiftPackageReference "lottie-spm" */;
+			productName = Lottie;
 		};
 /* End XCSwiftPackageProductDependency section */
 

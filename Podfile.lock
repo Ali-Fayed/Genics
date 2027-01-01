@@ -1,6 +1,5 @@
 PODS:
   - JGProgressHUD (2.2)
-  - lottie-ios (4.6.0)
   - RxCocoa (6.2.0):
     - RxRelay (= 6.2.0)
     - RxSwift (= 6.2.0)
@@ -12,7 +11,6 @@ PODS:
 
 DEPENDENCIES:
   - JGProgressHUD
-  - lottie-ios
   - RxCocoa (= 6.2.0)
   - RxSwift (= 6.2.0)
   - SnapKit (~> 5.0.0)
@@ -21,7 +19,6 @@ DEPENDENCIES:
 SPEC REPOS:
   trunk:
     - JGProgressHUD
-    - lottie-ios
     - RxCocoa
     - RxRelay
     - RxSwift
@@ -30,13 +27,12 @@ SPEC REPOS:
 
 SPEC CHECKSUMS:
   JGProgressHUD: d83d7a981b85d11205e19ff8ad5bb9c40571c847
-  lottie-ios: 8f959969761e9c45d70353667d00af0e5b9cadb3
   RxCocoa: 4baf94bb35f2c0ab31bc0cb9f1900155f646ba42
   RxRelay: e72dbfd157807478401ef1982e1c61c945c94b2f
   RxSwift: d356ab7bee873611322f134c5f9ef379fa183d8f
   SnapKit: 97b92857e3df3a0c71833cce143274bf6ef8e5eb
   SwiftyJSON: 6faa0040f8b59dead0ee07436cbf76b73c08fd08
 
-PODFILE CHECKSUM: 007a5d2e891e49d365751b9a2abec7e6a1faa2d6
+PODFILE CHECKSUM: 12e9b4d3af2b71e24dd00c94b3d265b29c78259e
 
 COCOAPODS: 1.16.2
