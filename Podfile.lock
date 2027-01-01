@@ -49,7 +49,6 @@ PODS:
   - RxRelay (6.2.0):
     - RxSwift (= 6.2.0)
   - RxSwift (6.2.0)
-  - SkeletonView (1.30.4)
   - SnapKit (5.0.1)
   - SwiftyJSON (4.3.0)
 
@@ -61,7 +60,6 @@ DEPENDENCIES:
   - lottie-ios
   - RxCocoa (= 6.2.0)
   - RxSwift (= 6.2.0)
-  - SkeletonView
   - SnapKit (~> 5.0.0)
   - SwiftyJSON (~> 4.0)
 
@@ -82,7 +80,6 @@ SPEC REPOS:
     - RxCocoa
     - RxRelay
     - RxSwift
-    - SkeletonView
     - SnapKit
     - SwiftyJSON
 
@@ -102,10 +99,9 @@ SPEC CHECKSUMS:
   RxCocoa: 4baf94bb35f2c0ab31bc0cb9f1900155f646ba42
   RxRelay: e72dbfd157807478401ef1982e1c61c945c94b2f
   RxSwift: d356ab7bee873611322f134c5f9ef379fa183d8f
-  SkeletonView: 5a050f6411e697abd4cda0a8d767013399dccd69
   SnapKit: 97b92857e3df3a0c71833cce143274bf6ef8e5eb
   SwiftyJSON: 6faa0040f8b59dead0ee07436cbf76b73c08fd08
 
-PODFILE CHECKSUM: dbf71495fd041e884b4afa855aeb4018c1163e22
+PODFILE CHECKSUM: 8d91348cc1dc8ef437ee90d9d299177205258916
 
 COCOAPODS: 1.16.2

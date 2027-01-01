@@ -1,0 +1,15 @@
+{
+  "originHash" : "5c6244d74d87438f9dc236b3008c2039898623ce1fe4f08b09118e28165d010d",
+  "pins" : [
+    {
+      "identity" : "skeletonview",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/Juanpe/SkeletonView",
+      "state" : {
+        "revision" : "739a4f5d78731bebc48811c75fa9e1f4c4cef23e",
+        "version" : "1.30.4"
+      }
+    }
+  ],
+  "version" : 3
+}

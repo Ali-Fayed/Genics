@@ -6,7 +6,7 @@ The state is `open`, then `done` once the app builds and works without the pod. 
 
 | ID | Pod | Version | What it is | Suggested way | What was done | State |
 |---|---|---|---|---|---|---|
-| P1 | SkeletonView | not locked | look in `Pods` | https://github.com/Juanpe/SkeletonView, product SkeletonView. |  | open |
+| P1 | SkeletonView | 1.30.4 | Loading skeleton view (IBDesignable `isSkeletonable` in storyboards/XIBs) | https://github.com/Juanpe/SkeletonView, product SkeletonView. | Migrated to Swift Package `https://github.com/Juanpe/SkeletonView` exact `1.30.4` (product `SkeletonView`), removed from Podfile. | done |
 | P2 | Alamofire | not locked | look in `Pods` | https://github.com/Alamofire/Alamofire, product Alamofire. A later step replaces it, so only move it here. |  | open |
 | P3 | Kingfisher | not locked | look in `Pods` | https://github.com/onevcat/Kingfisher, product Kingfisher. A later step replaces it, so only move it here. |  | open |
 | P4 | IQKeyboardManagerSwift | not locked | look in `Pods` | https://github.com/hackiftekhar/IQKeyboardManager, product IQKeyboardManagerSwift. A later step replaces it, so only move it here. |  | open |

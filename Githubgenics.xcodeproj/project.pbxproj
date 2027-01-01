@@ -16,6 +16,7 @@
 		5028D5D4BE9BD9AB367EF9A3 /* KeychainAndTokenTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E80F396354B2D4D252F3691C /* KeychainAndTokenTests.swift */; };
 		82833AE479091B7F3454D788 /* Pods_GithubgenicsTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8EC02E96E281528BC31ABE03 /* Pods_GithubgenicsTests.framework */; };
 		A02AF762BA86A1701EB2B8C4 /* AppLogger.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3679C7BCA2C4EE867C4740C /* AppLogger.swift */; };
+		C63AE77EA79BA4F63C06202B /* SkeletonView in Frameworks */ = {isa = PBXBuildFile; productRef = A17081A41B17B1083365A619 /* SkeletonView */; };
 		CACF306B7423E119C5E983E5 /* SafetyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DE98A0D8D0B800F1078F232 /* SafetyTests.swift */; };
 		D3E572E14A4F2FCA8ACABA30 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = C971A6B58D8746B57AC1613F /* PrivacyInfo.xcprivacy */; };
 		E2B6FBB3EDE0A0F49DA6441B /* GitHubModelDecodingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 916A490A4247AB271F70C5FF /* GitHubModelDecodingTests.swift */; };
@@ -342,6 +343,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				4E32D8F477D7CF1C5E637AAD /* Pods_Githubgenics.framework in Frameworks */,
+				C63AE77EA79BA4F63C06202B /* SkeletonView in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1532,6 +1534,9 @@
 			dependencies = (
 			);
 			name = Githubgenics;
+			packageProductDependencies = (
+				A17081A41B17B1083365A619 /* SkeletonView */,
+			);
 			productName = Githubgenics;
 			productReference = EA566FE525927B9D00596E6A /* Githubgenics.app */;
 			productType = "com.apple.product-type.application";
@@ -1560,6 +1565,9 @@
 				ar,
 			);
 			mainGroup = EA566FDC25927B9D00596E6A;
+			packageReferences = (
+				B59B6D29621FDEC6C9D78BEA /* XCRemoteSwiftPackageReference "SkeletonView" */,
+			);
 			productRefGroup = EA566FE625927B9D00596E6A /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -2083,6 +2091,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		B59B6D29621FDEC6C9D78BEA /* XCRemoteSwiftPackageReference "SkeletonView" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/Juanpe/SkeletonView";
+			requirement = {
+				kind = exactVersion;
+				version = 1.30.4;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		A17081A41B17B1083365A619 /* SkeletonView */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = B59B6D29621FDEC6C9D78BEA /* XCRemoteSwiftPackageReference "SkeletonView" */;
+			productName = SkeletonView;
+		};
+/* End XCSwiftPackageProductDependency section */
 
 /* Begin XCVersionGroup section */
 		EA668B9F25BFE83C00392A30 /* Githubgenics.xcdatamodeld */ = {
