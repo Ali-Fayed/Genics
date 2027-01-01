@@ -1,0 +1,7 @@
+// UI tests. Everything else comes from the project.
+PRODUCT_NAME = GithubgenicsUITests
+PRODUCT_BUNDLE_IDENTIFIER = $(APP_BUNDLE_IDENTIFIER).uitests
+INFOPLIST_FILE =
+LD_RUNPATH_SEARCH_PATHS = $(inherited) @loader_path/Frameworks
+TEST_TARGET_NAME = Githubgenics
+SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated

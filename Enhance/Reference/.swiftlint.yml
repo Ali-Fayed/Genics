@@ -1,0 +1,37 @@
+included:
+  - Githubgenics
+  - GithubgenicsTests
+  - GithubgenicsUITests
+  - Packages/AppResources/Sources
+  - Packages/DesignSystem/Sources
+  - Packages/CoordinatorKit/Sources
+  - Packages/NetworkKit/Sources
+  - Packages/Domain/Sources
+  - Packages/DataLayer/Sources
+  - Packages/Presentation/Sources
+opt_in_rules:
+  - closure_spacing
+  - empty_count
+  - explicit_init
+  - first_where
+  - force_unwrapping
+  - implicitly_unwrapped_optional
+  - redundant_nil_coalescing
+  - toggle_bool
+line_length:
+  warning: 140
+  ignores_comments: true
+cyclomatic_complexity:
+  ignores_case_statements: true
+file_length:
+  warning: 250
+  error: 400
+type_body_length:
+  warning: 250
+  error: 400
+custom_rules:
+  no_print:
+    name: "No print"
+    regex: '\bprint\('
+    message: "Use os.Logger, never print()."
+    severity: error
