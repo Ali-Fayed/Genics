@@ -13,12 +13,12 @@
 		1EE0BDE24250F4957F02A044 /* SecurityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF136A2E0F2620FCD446401F /* SecurityTests.swift */; };
 		211AA3D922246EF4589D7C29 /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = F4CEE32E7D8C0D8C48E4EA07 /* Lottie */; };
 		2C0BDD62B638BE8D97F42718 /* PerformanceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBC9E46CFAF3FEF12579F70D /* PerformanceTests.swift */; };
+		32B0240E2AAEF77313D2389F /* RxSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 978BF64E7D3FDCFC925639CA /* RxSwift */; };
 		4C922974E97E891B828B592A /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0C00FFDBDEAB69966CB85437 /* Foundation.framework */; };
-		4E32D8F477D7CF1C5E637AAD /* Pods_Githubgenics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6C956E6BB032E64279D0C86D /* Pods_Githubgenics.framework */; };
 		5028D5D4BE9BD9AB367EF9A3 /* KeychainAndTokenTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E80F396354B2D4D252F3691C /* KeychainAndTokenTests.swift */; };
 		65080ECF28C419FFB11726A5 /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = 2CE36136B44275AA40AA9CFE /* Alamofire */; };
 		71821F401C5DDBCE36E8E393 /* SnapKit in Frameworks */ = {isa = PBXBuildFile; productRef = CDFD7CC7382F9EF0CA380556 /* SnapKit */; };
-		82833AE479091B7F3454D788 /* Pods_GithubgenicsTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8EC02E96E281528BC31ABE03 /* Pods_GithubgenicsTests.framework */; };
+		787F13B292A77B5D1A0A3AA5 /* RxCocoa in Frameworks */ = {isa = PBXBuildFile; productRef = 3F108EF6266B82437F818DAB /* RxCocoa */; };
 		A02AF762BA86A1701EB2B8C4 /* AppLogger.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3679C7BCA2C4EE867C4740C /* AppLogger.swift */; };
 		A2FB656C60D976822CCE8F0C /* SwiftyJSON in Frameworks */ = {isa = PBXBuildFile; productRef = C1610C2472092ED5204B33B6 /* SwiftyJSON */; };
 		C0CED4A703F8EF11DF192B50 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = DA15FAF49415337C6A483C89 /* Kingfisher */; };
@@ -181,12 +181,7 @@
 		3B8B310E849158F2A7205052 /* GithubgenicsTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GithubgenicsTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		425EDB81E0000939D0B9AB88 /* CoreDataStorageTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CoreDataStorageTests.swift; sourceTree = "<group>"; };
 		452F107843AB4C24309FD110 /* LocalizationAndConfigTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LocalizationAndConfigTests.swift; sourceTree = "<group>"; };
-		6C956E6BB032E64279D0C86D /* Pods_Githubgenics.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Githubgenics.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		85D1552260616A4DF2A58762 /* Pods-GithubgenicsTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-GithubgenicsTests.release.xcconfig"; path = "Target Support Files/Pods-GithubgenicsTests/Pods-GithubgenicsTests.release.xcconfig"; sourceTree = "<group>"; };
-		8EC02E96E281528BC31ABE03 /* Pods_GithubgenicsTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_GithubgenicsTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		916A490A4247AB271F70C5FF /* GitHubModelDecodingTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GitHubModelDecodingTests.swift; sourceTree = "<group>"; };
-		96EA4BC81517436BEC21AB62 /* Pods-Githubgenics.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Githubgenics.debug.xcconfig"; path = "Target Support Files/Pods-Githubgenics/Pods-Githubgenics.debug.xcconfig"; sourceTree = "<group>"; };
-		B43592FB3E722C73C20E1EFF /* Pods-Githubgenics.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Githubgenics.release.xcconfig"; path = "Target Support Files/Pods-Githubgenics/Pods-Githubgenics.release.xcconfig"; sourceTree = "<group>"; };
 		C3679C7BCA2C4EE867C4740C /* AppLogger.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppLogger.swift; sourceTree = "<group>"; };
 		C971A6B58D8746B57AC1613F /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		CF136A2E0F2620FCD446401F /* SecurityTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SecurityTests.swift; sourceTree = "<group>"; };
@@ -332,7 +327,6 @@
 		EAFD8FD526008AE2008ABA1E /* GithubViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GithubViewController.swift; sourceTree = "<group>"; };
 		EBC9E46CFAF3FEF12579F70D /* PerformanceTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PerformanceTests.swift; sourceTree = "<group>"; };
 		F2CEDC1FEB9BD04A54A4AB8C /* GitRequestRouterTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GitRequestRouterTests.swift; sourceTree = "<group>"; };
-		F775D8AAAF1809213AA01523 /* Pods-GithubgenicsTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-GithubgenicsTests.debug.xcconfig"; path = "Target Support Files/Pods-GithubgenicsTests/Pods-GithubgenicsTests.debug.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -341,7 +335,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				4C922974E97E891B828B592A /* Foundation.framework in Frameworks */,
-				82833AE479091B7F3454D788 /* Pods_GithubgenicsTests.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -349,7 +342,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				4E32D8F477D7CF1C5E637AAD /* Pods_Githubgenics.framework in Frameworks */,
 				C63AE77EA79BA4F63C06202B /* SkeletonView in Frameworks */,
 				65080ECF28C419FFB11726A5 /* Alamofire in Frameworks */,
 				C0CED4A703F8EF11DF192B50 /* Kingfisher in Frameworks */,
@@ -358,6 +350,8 @@
 				A2FB656C60D976822CCE8F0C /* SwiftyJSON in Frameworks */,
 				F7A73595B39A1F70924319CC /* JGProgressHUD in Frameworks */,
 				71821F401C5DDBCE36E8E393 /* SnapKit in Frameworks */,
+				32B0240E2AAEF77313D2389F /* RxSwift in Frameworks */,
+				787F13B292A77B5D1A0A3AA5 /* RxCocoa in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -375,9 +369,7 @@
 		B9640142B75DF33193081D74 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				6C956E6BB032E64279D0C86D /* Pods_Githubgenics.framework */,
 				6A97B98CD3D839F6DDAE131C /* iOS */,
-				8EC02E96E281528BC31ABE03 /* Pods_GithubgenicsTests.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -385,10 +377,6 @@
 		CB322849B6A5E692B7FCA807 /* Pods */ = {
 			isa = PBXGroup;
 			children = (
-				96EA4BC81517436BEC21AB62 /* Pods-Githubgenics.debug.xcconfig */,
-				B43592FB3E722C73C20E1EFF /* Pods-Githubgenics.release.xcconfig */,
-				85D1552260616A4DF2A58762 /* Pods-GithubgenicsTests.release.xcconfig */,
-				F775D8AAAF1809213AA01523 /* Pods-GithubgenicsTests.debug.xcconfig */,
 			);
 			path = Pods;
 			sourceTree = "<group>";
@@ -1518,7 +1506,6 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 85F73D568F091EAEE44DE956 /* Build configuration list for PBXNativeTarget "GithubgenicsTests" */;
 			buildPhases = (
-				B861BB4E3AD9FF2838136A3A /* [CP] Check Pods Manifest.lock */,
 				D5D6FA611F1C4F4EEB5A81D5 /* Sources */,
 				382DA9BEF497E3B39A6250DB /* Frameworks */,
 				B566FFF0CCDB16D596843673 /* Resources */,
@@ -1537,11 +1524,9 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = EA566FFC25927B9E00596E6A /* Build configuration list for PBXNativeTarget "Githubgenics" */;
 			buildPhases = (
-				2E970170D47D8F9027D78EDA /* [CP] Check Pods Manifest.lock */,
 				EA566FE125927B9D00596E6A /* Sources */,
 				EA566FE225927B9D00596E6A /* Frameworks */,
 				EA566FE325927B9D00596E6A /* Resources */,
-				85413B89828482E7D6B3AF74 /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -1557,6 +1542,8 @@
 				C1610C2472092ED5204B33B6 /* SwiftyJSON */,
 				81AE0C1C528ACC27C5C1FBA2 /* JGProgressHUD */,
 				CDFD7CC7382F9EF0CA380556 /* SnapKit */,
+				978BF64E7D3FDCFC925639CA /* RxSwift */,
+				3F108EF6266B82437F818DAB /* RxCocoa */,
 			);
 			productName = Githubgenics;
 			productReference = EA566FE525927B9D00596E6A /* Githubgenics.app */;
@@ -1595,6 +1582,7 @@
 				DB117492E236D2943EE2A1BC /* XCRemoteSwiftPackageReference "SwiftyJSON" */,
 				9199495AB13980569876DD22 /* XCRemoteSwiftPackageReference "JGProgressHUD" */,
 				91A63CC1E70F07F8266B0C36 /* XCRemoteSwiftPackageReference "SnapKit" */,
+				DF349DDA3FC9B6CF33720EAE /* XCRemoteSwiftPackageReference "RxSwift" */,
 			);
 			productRefGroup = EA566FE625927B9D00596E6A /* Products */;
 			projectDirPath = "";
@@ -1645,70 +1633,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
-
-/* Begin PBXShellScriptBuildPhase section */
-		2E970170D47D8F9027D78EDA /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-Githubgenics-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
-		85413B89828482E7D6B3AF74 /* [CP] Embed Pods Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-Githubgenics/Pods-Githubgenics-frameworks-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			name = "[CP] Embed Pods Frameworks";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-Githubgenics/Pods-Githubgenics-frameworks-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Githubgenics/Pods-Githubgenics-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		B861BB4E3AD9FF2838136A3A /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-GithubgenicsTests-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
-/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		D5D6FA611F1C4F4EEB5A81D5 /* Sources */ = {
@@ -1881,7 +1805,6 @@
 /* Begin XCBuildConfiguration section */
 		1D452A95C74CAEB740A8A8C9 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = F775D8AAAF1809213AA01523 /* Pods-GithubgenicsTests.debug.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CLANG_ENABLE_OBJC_WEAK = NO;
@@ -1904,7 +1827,6 @@
 		};
 		5D031AA48796DE9F31B9FC49 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 85D1552260616A4DF2A58762 /* Pods-GithubgenicsTests.release.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CLANG_ENABLE_OBJC_WEAK = NO;
@@ -2046,7 +1968,6 @@
 		};
 		EA566FFD25927B9E00596E6A /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 96EA4BC81517436BEC21AB62 /* Pods-Githubgenics.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -2068,7 +1989,6 @@
 		};
 		EA566FFE25927B9E00596E6A /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = B43592FB3E722C73C20E1EFF /* Pods-Githubgenics.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -2169,6 +2089,14 @@
 				version = 4.3.0;
 			};
 		};
+		DF349DDA3FC9B6CF33720EAE /* XCRemoteSwiftPackageReference "RxSwift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/ReactiveX/RxSwift";
+			requirement = {
+				kind = exactVersion;
+				version = 6.2.0;
+			};
+		};
 		F708DDBBE3B0C26B11A8D5D0 /* XCRemoteSwiftPackageReference "Kingfisher" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/onevcat/Kingfisher";
@@ -2193,10 +2121,20 @@
 			package = CA55CA9E8475D3BD3EA0C5E2 /* XCRemoteSwiftPackageReference "Alamofire" */;
 			productName = Alamofire;
 		};
+		3F108EF6266B82437F818DAB /* RxCocoa */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DF349DDA3FC9B6CF33720EAE /* XCRemoteSwiftPackageReference "RxSwift" */;
+			productName = RxCocoa;
+		};
 		81AE0C1C528ACC27C5C1FBA2 /* JGProgressHUD */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 9199495AB13980569876DD22 /* XCRemoteSwiftPackageReference "JGProgressHUD" */;
 			productName = JGProgressHUD;
+		};
+		978BF64E7D3FDCFC925639CA /* RxSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DF349DDA3FC9B6CF33720EAE /* XCRemoteSwiftPackageReference "RxSwift" */;
+			productName = RxSwift;
 		};
 		A17081A41B17B1083365A619 /* SkeletonView */ = {
 			isa = XCSwiftPackageProductDependency;

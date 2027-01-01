@@ -3,10 +3,6 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-if [ -f Podfile ] && [ ! -d Pods ]; then
-  pod install
-fi
-
 SIM_ID="$(
   xcrun simctl list devices available -j | /usr/bin/python3 -c '
 import json, sys
@@ -34,7 +30,7 @@ fi
 echo "Using simulator: $SIM_ID"
 
 xcodebuild test \
-  -workspace Githubgenics.xcworkspace \
+  -project Githubgenics.xcodeproj \
   -scheme Githubgenics \
   -destination "platform=iOS Simulator,id=$SIM_ID" \
   -quiet

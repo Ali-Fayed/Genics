@@ -1,9 +1,6 @@
 # Local OAuth secrets (never commit)
 Secrets.plist
 
-# CocoaPods (removed after Step 9)
-Pods/
-
 # Xcode user data and macOS metadata
 xcuserdata/
 *.xcuserstate

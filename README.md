@@ -49,10 +49,7 @@
 
 ## Important Notes:
   
-- open your terminal type 'cd' and drag the project folder and type this line:
-```
-pod install
-```
+- Open `Githubgenics.xcodeproj` in Xcode (dependencies are managed via Swift Package Manager — no CocoaPods required).
 - Open Your Github account and  [Create New Github oAuth app][gitapp]
 - Copy your "Client ID & Client secret" to
 ```

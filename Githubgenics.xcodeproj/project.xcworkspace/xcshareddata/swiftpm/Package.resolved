@@ -1,5 +1,5 @@
 {
-  "originHash" : "9ab1be7c861c124ed291980b5cf110cd8e5ee233245b75b374ff2be939fe3dfa",
+  "originHash" : "684aab97fa29b6f99eb17b9a0a8167b7207c3d3560b9be1da8d1b48c0ddacc0f",
   "pins" : [
     {
       "identity" : "alamofire",
@@ -106,6 +106,15 @@
       "state" : {
         "revision" : "69faaefa7721fba9e434a52c16adf4329c9084db",
         "version" : "4.6.0"
+      }
+    },
+    {
+      "identity" : "rxswift",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ReactiveX/RxSwift",
+      "state" : {
+        "revision" : "7c17a6ccca06b5c107cfa4284e634562ddaf5951",
+        "version" : "6.2.0"
       }
     },
     {
