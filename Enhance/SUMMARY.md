@@ -1,38 +1,37 @@
 # Summary for the owner
 
-## Step 11: Share one design
+## What is better now
 
-- Added `Packages/DesignSystem` with named colour, font and spacing tokens plus shared `AppConditionLabel` and `AppSectionHeader` components, and unit tests in `Packages/DesignSystem/Tests` and `GithubgenicsTests/DesignSystemTests.swift`.
-- Added `Githubgenics/Assets/Colors.xcassets` with light and dark values named after their job; merged equal colours and replaced inline storyboard/XIB colours with the named tokens. Appearance is unchanged.
-- Organized the 19 catalog pictures into feature folders (`Authentication`, `Home`, `Profile`, `Repositories`, `Common`) with consistent names, and moved the two loose files `images/1.png` and `images/2.png` into `Common` as `promoOne` and `promoTwo`.
-- Replaced 11 duplicate condition-label frames and the two duplicate section-header builders with the shared components.
-- Verified with `swiftlint lint --strict --quiet` and `bash Enhance/build.sh` (all package tests and simulator app tests pass).
+- **Safer and more private:** Removed hardcoded GitHub OAuth secrets from the code (they now load from a git-ignored `Secrets.plist` or environment variables), locked Keychain tokens to this device only (`WhenUnlockedThisDeviceOnly`) with automatic migration for existing users, added server-side session revocation on sign-out, added an app-switcher privacy blur, added `PrivacyInfo.xcprivacy`, and eliminated every force unwrap (`!`), `try!`, `fatalError`, and `print()` across the app.
+- **Faster and lighter:** Fixed stacked blur views in Explore cells (2.8× faster reuse, 50× fewer blur views), cut Explore's initial network calls from 9 to 3, removed artificial 500 ms pagination delays, moved JSON decoding off the main thread, and fixed retain cycles across view controllers and view models.
+- **Cleaner architecture and build:** Replaced CocoaPods with Swift Package Manager, removed Alamofire in favour of a single `URLSession`-based `NetworkKit` layer, split the app into 9 local Swift 6 packages (`Domain`, `DataLayer`, `Presentation`, `CoordinatorKit`, `NetworkKit`, `StorageKit`, `DesignSystem`, `AppResources`, `AppFoundation`), moved build settings into `Config/*.xcconfig`, converted Xcode groups to synchronized folders, and enforced strict SwiftLint rules with zero warnings.
+- **Complete icon, light and dark mode:** Added dark and tinted versions of the app icon (`1024-dark.png`, `1024-tinted.png`), added dark-mode variants for every colour in `Colors.xcassets`, and verified ≥ 4.5:1 text contrast in both light and dark modes.
+- **Modern Swift & adaptive layout:** Converted `NetworkingManger` to `async`/`await`, replaced `DispatchQueue.main.async` with `@MainActor` / `Task`, enabled `SWIFT_STRICT_CONCURRENCY = targeted` in the app target (and Swift 6 strict concurrency in all local packages), removed fixed `UIScreen.main.bounds` sizing from `AppDelegate`, and enabled Universal iPhone/iPad/iPhone Duo support with landscape and multi-window support.
+- **Ready for translation & tested:** Added `Packages/AppResources` with a String Catalog (`Localizable.xcstrings`) containing English (`en`) and Arabic (`ar`) translations, typed `L10n`, `AppSymbols`, and `AppImages`, and automated Swift Testing suites across all local packages and `GithubgenicsTests`.
 
-### Pictures and colours nobody uses
+## Before and now
 
-I have **not deleted** any of these. Please tell me whether you want them deleted.
-
-Pictures nobody uses (all still in `Githubgenics/Assets/Assets.xcassets/Common` or `Repositories`, under their new names):
-
-| New name | Old name or place | Where it came from |
+| Area | Before | Now |
 | --- | --- | --- |
-| `favoriteStarAlternate` | `fav_star-Red` | Original catalog |
-| `follow` | `follow` | Original catalog |
-| `like` | `like` | Original catalog |
-| `organizationAlternate` | `org` | Original catalog |
-| `placeholder` | `placeholder` (`placeholder.svg`) | Original catalog |
-| `unlike` | `unlike` | Original catalog |
-| `promoOne` | `images/1.png` | Loose file outside any catalog |
-| `promoTwo` | `images/2.png` | Loose file outside any catalog |
+| Minimum iOS | iOS 14.1 | iOS 17.0 (people on older iOS keep their installed version) |
+| Dependencies | CocoaPods (10 pods including Alamofire) | Swift Package Manager (Alamofire removed; `URLSession` + `NetworkKit`) |
+| Architecture | Single app target with `.shared` singletons | MVVM + Clean across 9 local Swift 6 packages + `AppContainer` DI |
+| Build settings & project | Inline in `project.pbxproj`, manual groups | `Config/*.xcconfig`, synchronized folders, strict SwiftLint (0 warnings) |
+| App icon & colours | Single icon, 7 colours missing dark mode | Light + dark + tinted icons; all 12 colours have light & dark with ≥ 4.5:1 contrast |
+| Code safety | Force unwraps, `fatalError`, silent `catch`, hardcoded OAuth secret | 0 force unwraps, 0 files > 250 lines, 0 missing headers, Keychain + `Secrets.plist` |
+| Tests | 0 test targets | 10 app test suites + 8 package test suites (all passing) |
 
-Colours nobody uses:
+## What was not checked
 
-| Current token | Old catalog names | Note |
-| --- | --- | --- |
-| `buttonBackground` | `Button` | White in light mode, blue in dark mode; kept in `Colors.xcassets` as an unused token |
-| `sectionMuted` | `Section`, `Section Background Color` | Equal grey; merged into one unused token |
-| (removed from catalog, never referenced) | `Tool Bar Button` | White in both modes; was never used in a storyboard, XIB or Swift file |
+- **Interactive UI flows (`19` rows marked `open` in `Enhance/BEHAVIOUR.md`):** Automated unit tests verified 33 of 52 rows (`0` broken). The remaining 19 rows require live GitHub OAuth sign-in or interactive taps/gestures in the simulator (e.g., signing in with GitHub, starring/bookmarking via swipe/context menu, opening Safari/WebView, toggling language/dark mode live).
+- **Visual inspection on all devices and settings:** The test suite ran on the iPhone 18 Pro simulator (iOS 27.0). Interactive visual checks on **iPad**, **iPhone Duo** (closed, half-open, open, split view), **large Dynamic Type**, and **Arabic right-to-left (RTL)** screens were not performed in this headless session.
 
-### Still to decide later
+## What you should try or decide
 
-- Rotate the old GitHub OAuth `client_secret` because it remains in Git history, and supply the new one through a git-ignored `Secrets.plist` or a token-exchange backend.
+1. **Rotate the old GitHub OAuth `client_secret`:** Because the previous secret was committed in earlier Git history, revoke it in GitHub Settings and provide the new one via a git-ignored `Secrets.plist` (see `Githubgenics/Secrets.example.plist`) or a token-exchange backend.
+2. **Review unused pictures and colours (not deleted yet):**
+   - Unused pictures in `Assets.xcassets`: `favoriteStarAlternate`, `follow`, `like`, `organizationAlternate`, `placeholder`, `unlike`, `promoOne`, `promoTwo`.
+   - Unused colours in `Colors.xcassets`: `buttonBackground`, `sectionMuted`.
+   - Decide whether to delete them.
+3. **Review Arabic translations:** Have a native Arabic speaker review the strings in `Packages/AppResources/Sources/AppResources/Resources/Localizable.xcstrings`.
+4. **Try the app on devices:** Test light/dark mode, large text, Arabic RTL, and iPhone/iPad/iPhone Duo layouts in Xcode.
