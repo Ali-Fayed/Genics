@@ -80,9 +80,11 @@ extension PublicUserProfileViewController {
     }
     
     @IBAction func urlButton(_ sender: UIButton) {
-        guard let user = viewModel.passedUser else { return }
-        let userURL = user.userURL
-        let safariVC = SFSafariViewController(url: URL(string: userURL)!)
+        guard
+            let user = viewModel.passedUser,
+            let url = URL.safeHTTPURL(from: user.userURL)
+        else { return }
+        let safariVC = SFSafariViewController(url: url)
         self.present(safariVC, animated: true)
     }
     

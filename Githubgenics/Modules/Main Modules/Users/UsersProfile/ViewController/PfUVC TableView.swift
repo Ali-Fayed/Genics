@@ -33,7 +33,8 @@ extension PublicUserProfileViewController: UITableViewDataSource, UITableViewDel
         
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: true)
-        viewModel.pushToPublicDestnationVC(indexPath: indexPath, navigationController: navigationController!)
+        guard let navigationController else { return }
+        viewModel.pushToPublicDestnationVC(indexPath: indexPath, navigationController: navigationController)
     }
 
 }

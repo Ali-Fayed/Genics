@@ -19,6 +19,6 @@ extension Orgs: Decodable {
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: Orgs.self)
         orgName = try container.decode(String.self, forKey: .orgName)
-        orgDescription = try container.decode(String.self, forKey: .orgDescription)
+        orgDescription = try container.decodeIfPresent(String.self, forKey: .orgDescription)
     }
 }

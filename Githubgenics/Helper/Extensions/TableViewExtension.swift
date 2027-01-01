@@ -14,10 +14,11 @@ extension UITableView {
         self.register(UINib(nibName: String(describing: Cell.self), bundle: nil), forCellReuseIdentifier: String(describing: Cell.self))
     }
 
-    func dequeue<Cell: UITableViewCell>() -> Cell{
+    func dequeue<Cell: UITableViewCell>() -> Cell {
         let identifier = String(describing: Cell.self)
         guard let cell = self.dequeueReusableCell(withIdentifier: identifier) as? Cell else {
-            fatalError("Error in cell")
+            AppLogger.ui.error("Failed to dequeue reusable cell with identifier \(identifier, privacy: .public)")
+            return Cell(style: .default, reuseIdentifier: identifier)
         }
         return cell
     }

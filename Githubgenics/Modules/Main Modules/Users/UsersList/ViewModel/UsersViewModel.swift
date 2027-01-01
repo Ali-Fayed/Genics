@@ -16,7 +16,7 @@ class UsersViewModel {
     var lastSearch = [LastSearch]()
     var pageNo: Int = 1
     var totalPages: Int = 100
-    let context = (UIApplication.shared.delegate as! AppDelegate).persistentContainer.viewContext
+    var context: NSManagedObjectContext { DataBaseManger.shared.context }
     var numberOfSearchHistoryCell: Int {
         return searchHistory.count
     }
@@ -91,24 +91,24 @@ class UsersViewModel {
                     tableView.reloadData()
                 }
             } catch {
-            //
-        }
+                AppLogger.storage.error("Failed to reset recent search history: \(error.localizedDescription, privacy: .public)")
+            }
     }
     func saveUserToBookmarks (indexPath: IndexPath) {
-        let model = usersModel[indexPath.row]
+        guard let model = usersModel[safe: indexPath.row] else { return }
         let items = UsersDataBase(context: self.context)
         items.userName = model.userName
         items.userAvatar = model.userAvatar
         items.userURL = model.userURL
-        try! self.context.save()
+        DataBaseManger.shared.save(context: self.context)
     }
     func saveToLastSearch (indexPath: IndexPath) {
-        let model = usersModel[indexPath.row]
+        guard let model = usersModel[safe: indexPath.row] else { return }
         let items = LastSearch(context: self.context)
         items.userName = model.userName
         items.userAvatar = model.userAvatar
         items.userURL = model.userURL
-        try! self.context.save()
+        DataBaseManger.shared.save(context: self.context)
     }
     func pushWithData (navigationController: UINavigationController) {
         let publicProfileView = PublicUserProfileViewController.instaintiate(on: .publicProfileView)
@@ -118,15 +118,15 @@ class UsersViewModel {
         navigationController.pushViewController(publicProfileView, animated: true)
     }
     func deleteAndFetchRecentTableData (indexPath:IndexPath) {
-        let item = searchHistory[indexPath.row]
+        guard let item = searchHistory[safe: indexPath.row] else { return }
         DataBaseManger.shared.delete(returnType: SearchHistory.self, delete: item)
-        DataBaseManger.shared.fetch(returnType: SearchHistory.self) { (history) in
-            self.searchHistory = history
+        DataBaseManger.shared.fetch(returnType: SearchHistory.self) { [weak self] (history) in
+            self?.searchHistory = history
         }
     }
     func saveSearchWord (text: String) {
         let history = SearchHistory(context: self.context)
         history.keyword = text
-        try! self.context.save()
+        DataBaseManger.shared.save(context: self.context)
     }
 }

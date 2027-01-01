@@ -76,7 +76,7 @@ extension SettingsViewController {
                     }
                     
                 } catch {
-                    //
+                    AppLogger.storage.error("Failed to clear search history records: \(error.localizedDescription, privacy: .public)")
                 }
             default:
                 //
@@ -93,7 +93,7 @@ extension SettingsViewController {
                         HapticsManger.shared.selectionVibrate(for: .heavy)
                     }
                 } catch {
-                    //
+                    AppLogger.storage.error("Failed to clear bookmark records: \(error.localizedDescription, privacy: .public)")
                 }
             //
             
@@ -102,11 +102,13 @@ extension SettingsViewController {
             switch indexPath.row {
             case 0:
                 let policyURL = "https://docs.github.com/en/github/site-policy/github-privacy-statement"
-                let policyVC = SFSafariViewController(url: URL(string: policyURL)!)
+                guard let url = URL.safeHTTPURL(from: policyURL) else { return }
+                let policyVC = SFSafariViewController(url: url)
                 self.present(policyVC, animated: true)
             default:
                 let termsURL = "https://docs.github.com/en/github/site-policy/github-terms-of-service"
-                let termsVC = SFSafariViewController(url: URL(string: termsURL)!)
+                guard let url = URL.safeHTTPURL(from: termsURL) else { return }
+                let termsVC = SFSafariViewController(url: url)
                 self.present(termsVC, animated: true)
             }
         case 2:
@@ -115,7 +117,7 @@ extension SettingsViewController {
             }
             if UIApplication.shared.canOpenURL(settingsUrl) {
                 UIApplication.shared.open(settingsUrl, completionHandler: { (success) in
-                    print("Settings opened: \(success)") // Prints true
+                    AppLogger.ui.debug("Opened system settings: \(success, privacy: .public)")
                 })
             }
         default:

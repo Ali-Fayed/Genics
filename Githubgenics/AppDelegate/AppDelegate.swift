@@ -16,7 +16,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     lazy var window: UIWindow? = UIWindow(frame: UIScreen.main.bounds)
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        print(NSSearchPathForDirectoriesInDomains(.documentDirectory, .userDomainMask, true).last! as String)
+        AppLogger.app.debug("Application finished launching")
         GitNetworkMonitor.shared.startMonitoring()
         GitNetwrokReachability.shared.startNetworkMonitoring()
         IQKeyboardManager.shared.isEnabled = true
@@ -42,9 +42,17 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     // MARK: - Core Data stack
     lazy var persistentContainer: NSPersistentContainer = {
         let container = NSPersistentContainer(name: "Githubgenics")
-        container.loadPersistentStores(completionHandler: { (storeDescription, error) in
+        container.loadPersistentStores(completionHandler: { (_, error) in
             if let error = error as NSError? {
-                fatalError("Unresolved error \(error), \(error.userInfo)")
+                AppLogger.storage.fault("Failed to load persistent store: \(error.domain, privacy: .public) code \(error.code, privacy: .public)")
+                let fallback = NSPersistentStoreDescription()
+                fallback.type = NSInMemoryStoreType
+                container.persistentStoreDescriptions = [fallback]
+                container.loadPersistentStores { _, fallbackError in
+                    if let fallbackError = fallbackError as NSError? {
+                        AppLogger.storage.fault("In-memory store fallback failed: \(fallbackError.domain, privacy: .public) code \(fallbackError.code, privacy: .public)")
+                    }
+                }
             }
         })
         return container
@@ -59,7 +67,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
                 try context.save()
             } catch {
                 let nserror = error as NSError
-                fatalError("Unresolved error \(nserror), \(nserror.userInfo)")
+                AppLogger.storage.error("Failed to save Core Data context: \(nserror.domain, privacy: .public) code \(nserror.code, privacy: .public)")
+                context.rollback()
             }
         }
     }

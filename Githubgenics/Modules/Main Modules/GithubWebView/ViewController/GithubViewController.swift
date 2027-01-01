@@ -47,35 +47,47 @@ class GithubViewController : CommonViews, WKNavigationDelegate {
     
     func initWebView() {
         let githubURL = "https://github.com/"
-       let fileUrl = URL(string: githubURL)
-       webView.load(URLRequest(url: fileUrl!))
-       navigationItem.rightBarButtonItems =
-           [ UIBarButtonItem(title: ">", style: .plain, target: self, action: #selector(goForward)),
-            UIBarButtonItem(title: "<", style: .plain, target: self, action: #selector(goBack))]
-       let swipeLeftRecognizer = UISwipeGestureRecognizer(target: self, action: #selector(goForward(recognizer:)))
-       let swipeRightRecognizer = UISwipeGestureRecognizer(target: self, action: #selector(goBack(recognizer:)))
-       swipeLeftRecognizer.direction = .left
-       swipeRightRecognizer.direction = .right
-       webView.addGestureRecognizer(swipeLeftRecognizer)
-       webView.addGestureRecognizer(swipeRightRecognizer)
+        if let fileUrl = URL.safeHTTPURL(from: githubURL) {
+            webView.load(URLRequest(url: fileUrl))
+        }
+        navigationItem.rightBarButtonItems = [
+            UIBarButtonItem(title: ">", style: .plain, target: self, action: #selector(goForwardTapped)),
+            UIBarButtonItem(title: "<", style: .plain, target: self, action: #selector(goBackTapped))
+        ]
+        let swipeLeftRecognizer = UISwipeGestureRecognizer(target: self, action: #selector(goForward(recognizer:)))
+        let swipeRightRecognizer = UISwipeGestureRecognizer(target: self, action: #selector(goBack(recognizer:)))
+        swipeLeftRecognizer.direction = .left
+        swipeRightRecognizer.direction = .right
+        webView.addGestureRecognizer(swipeLeftRecognizer)
+        webView.addGestureRecognizer(swipeRightRecognizer)
         webView.navigationDelegate = self
     }
     // MARK:- WebView Navigation
+    @objc func goForwardTapped() {
+        if webView.canGoForward {
+            webView.goForward()
+        }
+        HapticsManger.shared.selectionVibrate(for: .light)
+    }
+
+    @objc func goBackTapped() {
+        if webView.canGoBack {
+            webView.goBack()
+        }
+        HapticsManger.shared.selectionVibrate(for: .light)
+    }
+
     @objc func goForward (recognizer: UISwipeGestureRecognizer) {
-        if (recognizer.direction == .left) {
-              if webView.canGoForward {
-                  webView.goForward()
-              }
+        if recognizer.direction == .left, webView.canGoForward {
+            webView.goForward()
         }
         HapticsManger.shared.selectionVibrate(for: .light)
     }
     
     @objc func goBack (recognizer: UISwipeGestureRecognizer) {
-        if (recognizer.direction == .right) {
-               if webView.canGoBack {
-                   webView.goBack()
-               }
-           }
+        if recognizer.direction == .right, webView.canGoBack {
+            webView.goBack()
+        }
         HapticsManger.shared.selectionVibrate(for: .light)
     }
     

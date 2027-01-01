@@ -13,6 +13,8 @@
 		4E32D8F477D7CF1C5E637AAD /* Pods_Githubgenics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6C956E6BB032E64279D0C86D /* Pods_Githubgenics.framework */; };
 		5028D5D4BE9BD9AB367EF9A3 /* KeychainAndTokenTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E80F396354B2D4D252F3691C /* KeychainAndTokenTests.swift */; };
 		82833AE479091B7F3454D788 /* Pods_GithubgenicsTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8EC02E96E281528BC31ABE03 /* Pods_GithubgenicsTests.framework */; };
+		A02AF762BA86A1701EB2B8C4 /* AppLogger.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3679C7BCA2C4EE867C4740C /* AppLogger.swift */; };
+		CACF306B7423E119C5E983E5 /* SafetyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DE98A0D8D0B800F1078F232 /* SafetyTests.swift */; };
 		E2B6FBB3EDE0A0F49DA6441B /* GitHubModelDecodingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 916A490A4247AB271F70C5FF /* GitHubModelDecodingTests.swift */; };
 		EA000B6625ED4E41005EF5D0 /* CommitsCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA000B6425ED4E41005EF5D0 /* CommitsCell.swift */; };
 		EA000B6725ED4E41005EF5D0 /* CommitsCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = EA000B6525ED4E41005EF5D0 /* CommitsCell.xib */; };
@@ -164,6 +166,7 @@
 
 /* Begin PBXFileReference section */
 		0C00FFDBDEAB69966CB85437 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		0DE98A0D8D0B800F1078F232 /* SafetyTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SafetyTests.swift; sourceTree = "<group>"; };
 		3B8B310E849158F2A7205052 /* GithubgenicsTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GithubgenicsTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		425EDB81E0000939D0B9AB88 /* CoreDataStorageTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CoreDataStorageTests.swift; sourceTree = "<group>"; };
 		452F107843AB4C24309FD110 /* LocalizationAndConfigTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LocalizationAndConfigTests.swift; sourceTree = "<group>"; };
@@ -173,6 +176,7 @@
 		916A490A4247AB271F70C5FF /* GitHubModelDecodingTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GitHubModelDecodingTests.swift; sourceTree = "<group>"; };
 		96EA4BC81517436BEC21AB62 /* Pods-Githubgenics.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Githubgenics.debug.xcconfig"; path = "Target Support Files/Pods-Githubgenics/Pods-Githubgenics.debug.xcconfig"; sourceTree = "<group>"; };
 		B43592FB3E722C73C20E1EFF /* Pods-Githubgenics.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Githubgenics.release.xcconfig"; path = "Target Support Files/Pods-Githubgenics/Pods-Githubgenics.release.xcconfig"; sourceTree = "<group>"; };
+		C3679C7BCA2C4EE867C4740C /* AppLogger.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppLogger.swift; sourceTree = "<group>"; };
 		E80F396354B2D4D252F3691C /* KeychainAndTokenTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KeychainAndTokenTests.swift; sourceTree = "<group>"; };
 		EA000B6425ED4E41005EF5D0 /* CommitsCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommitsCell.swift; sourceTree = "<group>"; };
 		EA000B6525ED4E41005EF5D0 /* CommitsCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = CommitsCell.xib; sourceTree = "<group>"; };
@@ -1121,6 +1125,7 @@
 				EA05895425C5567700BC1024 /* DataBaseManger.swift */,
 				EAAF81FD25D4EDAD006C44EC /* CellDelegate.swift */,
 				EA5FD26225D62CAD002E8927 /* HapticsManger.swift */,
+				C3679C7BCA2C4EE867C4740C /* AppLogger.swift */,
 			);
 			path = Mangers;
 			sourceTree = "<group>";
@@ -1475,6 +1480,7 @@
 				F2CEDC1FEB9BD04A54A4AB8C /* GitRequestRouterTests.swift */,
 				E80F396354B2D4D252F3691C /* KeychainAndTokenTests.swift */,
 				452F107843AB4C24309FD110 /* LocalizationAndConfigTests.swift */,
+				0DE98A0D8D0B800F1078F232 /* SafetyTests.swift */,
 			);
 			name = GithubgenicsTests;
 			path = GithubgenicsTests;
@@ -1668,6 +1674,7 @@
 				1236590A0BED2B0471B7DB77 /* GitRequestRouterTests.swift in Sources */,
 				5028D5D4BE9BD9AB367EF9A3 /* KeychainAndTokenTests.swift in Sources */,
 				F113CC1C8D100574C464C881 /* LocalizationAndConfigTests.swift in Sources */,
+				CACF306B7423E119C5E983E5 /* SafetyTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1788,6 +1795,7 @@
 				EA23A07025ED5C1A001B943F /* PublicOrgsViewController.swift in Sources */,
 				EA0C2D9725BD068C00D3898A /* LastSearch+CoreDataProperties.swift in Sources */,
 				EADCD07825E36681005F7033 /* Orgs.swift in Sources */,
+				A02AF762BA86A1701EB2B8C4 /* AppLogger.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

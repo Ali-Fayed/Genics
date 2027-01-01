@@ -63,18 +63,15 @@ extension TableViewCell:  UICollectionViewDataSource , UICollectionViewDelegate,
     }
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
-        let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "cell", for: indexPath) as? ExploreCollectionViewCell
-        switch indexPath.row {
-        case 0:
-            cell!.cellData(with: bestRepos[indexPath.row])
-            return cell!
-        case 1:
-            cell!.cellData(with: bestRepos[indexPath.row])
-            return cell!
-        default:
-            cell!.cellData(with: bestRepos[indexPath.row])
-            return cell!
+        guard
+            let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "cell", for: indexPath) as? ExploreCollectionViewCell,
+            let repository = bestRepos[safe: indexPath.row]
+        else {
+            AppLogger.ui.error("Failed to dequeue ExploreCollectionViewCell at item \(indexPath.item, privacy: .public)")
+            return UICollectionViewCell()
         }
+        cell.cellData(with: repository)
+        return cell
     }
     
     func collectionView(_ collectionView: UICollectionView, didDeselectItemAt indexPath: IndexPath) {

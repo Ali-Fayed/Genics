@@ -25,12 +25,14 @@ extension Commit: Decodable {
   init(from decoder: Decoder) throws {
     let container = try decoder.container(keyedBy: CodingKeys.self)
     let commit = try container.nestedContainer(keyedBy: CodingKeys.self, forKey: .commit)
-    let authoro = try container.nestedContainer(keyedBy: CodingKeys.self, forKey: .author)
-    authorAvatarURL = try authoro.decode(String.self, forKey: .avatarURL)
+    if let authorContainer = try? container.nestedContainer(keyedBy: CodingKeys.self, forKey: .author) {
+      authorAvatarURL = try authorContainer.decodeIfPresent(String.self, forKey: .avatarURL) ?? ""
+    } else {
+      authorAvatarURL = ""
+    }
     message = try commit.decode(String.self, forKey: .message)
     let author = try commit.nestedContainer(keyedBy: CodingKeys.self, forKey: .author)
     authorName = try author.decode(String.self, forKey: .authorName)
     commitURL = try container.decode(String.self, forKey: .htmlURL)
-
   }
 }

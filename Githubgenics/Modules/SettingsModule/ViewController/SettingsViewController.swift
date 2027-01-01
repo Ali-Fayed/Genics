@@ -13,7 +13,7 @@ import SafariServices
 
 class SettingsViewController: UITableViewController {
     
-    let context = (UIApplication.shared.delegate as! AppDelegate).persistentContainer.viewContext
+    var context: NSManagedObjectContext { DataBaseManger.shared.context }
     var setting = Titles.darkMode
     var settings = [Titles.darkMode , Titles.removeAllRecords , Titles.removeAllBookmarks]
     var policy = ["\(Titles.privacyPolicyTitle)" , "\(Titles.termsOfUseTitle)"]

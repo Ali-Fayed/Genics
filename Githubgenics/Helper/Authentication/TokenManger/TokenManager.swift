@@ -27,25 +27,25 @@ class TokenManager {
     func saveAccessToken(gitToken: AccessToken) {
         do {
             try secureStore.setValue(gitToken.accessToken, for: userAccount)
-        } catch let exception {
-            print("Error saving access token: \(exception)")
+        } catch {
+            AppLogger.auth.error("Failed to save access token to Keychain")
         }
     }
     
     func fetchAccessToken() -> String? {
         do {
             return try secureStore.getValue(for: userAccount)
-        } catch let exception {
-            print("Error fetching access token: \(exception)")
+        } catch {
+            AppLogger.auth.error("Failed to fetch access token from Keychain")
         }
         return nil
     }
     
     func clearAccessToken() {
         do {
-            return try secureStore.removeValue(for: userAccount)
-        } catch let exception {
-            print("Error clearing access token: \(exception)")
+            try secureStore.removeValue(for: userAccount)
+        } catch {
+            AppLogger.auth.error("Failed to clear access token from Keychain")
         }
     }
 }

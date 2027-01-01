@@ -59,7 +59,7 @@ class PublicReposViewController: CommonViews {
                 starButton = decoded
             }
         } catch {
-            //
+            AppLogger.storage.error("Failed to decode saved star state for public repos: \(error.localizedDescription, privacy: .public)")
         }
     }
     
@@ -70,7 +70,7 @@ class PublicReposViewController: CommonViews {
             let archived = try NSKeyedArchiver.archivedData(withRootObject: starButton, requiringSecureCoding: true)
             UserDefaults.standard.set(archived, forKey: userName)
         } catch {
-            //
+            AppLogger.storage.error("Failed to archive star state for public repos: \(error.localizedDescription, privacy: .public)")
         }
     }
     

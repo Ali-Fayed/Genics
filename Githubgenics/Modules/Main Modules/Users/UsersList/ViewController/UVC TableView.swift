@@ -40,7 +40,9 @@ extension UsersViewController : UITableViewDataSource , UITableViewDelegate, UIT
         tableView.deselectRow(at: indexPath, animated: true)
         switch tableView {
         case self.tableView:
-            viewModel.pushWithData(navigationController: navigationController!)
+            if let navigationController {
+                viewModel.pushWithData(navigationController: navigationController)
+            }
             if searchController.searchBar.text?.isEmpty == false {
                 viewModel.saveToLastSearch(indexPath: indexPath)
             }
@@ -157,26 +159,56 @@ extension UsersViewController : UITableViewDataSource , UITableViewDelegate, UIT
     }
     //MARK:- LongPress Actions
     func openInSafari (indexPath: IndexPath) {
-        let usersURL = self.viewModel.getUsersCellsViewModel(at: indexPath).userURL
-        let safariVC = SFSafariViewController(url: URL(string: usersURL)!)
+        guard
+            let user = self.viewModel.usersModel[safe: indexPath.row],
+            let url = URL.safeHTTPURL(from: user.userURL)
+        else { return }
+        let safariVC = SFSafariViewController(url: url)
         self.present(safariVC, animated: true)
     }
     func shareUser (indexPath: IndexPath) {
-        let avatarUrl = self.viewModel.getUsersCellsViewModel(at: indexPath).userAvatar
-        let usersURL = self.viewModel.getUsersCellsViewModel(at: indexPath).userURL
-        let fileUrl = URL(string: avatarUrl)
-        let data = try? Data(contentsOf: fileUrl!)
-        let image = UIImage(data: data!)
-        let sheetVC = UIActivityViewController(activityItems: [image!,usersURL], applicationActivities: nil)
-        HapticsManger.shared.selectionVibrate(for: .medium)
-        self.present(sheetVC, animated: true)
+        guard let user = self.viewModel.usersModel[safe: indexPath.row] else { return }
+        let usersURL = user.userURL
+        guard let fileUrl = URL.safeHTTPURL(from: user.userAvatar) else {
+            let sheetVC = UIActivityViewController(activityItems: [usersURL], applicationActivities: nil)
+            HapticsManger.shared.selectionVibrate(for: .medium)
+            self.present(sheetVC, animated: true)
+            return
+        }
+        URLSession.shared.dataTask(with: fileUrl) { [weak self] data, _, error in
+            if let error {
+                AppLogger.network.error("Failed to download user avatar for sharing: \(error.localizedDescription, privacy: .public)")
+            }
+            DispatchQueue.main.async {
+                guard let self else { return }
+                var items: [Any] = [usersURL]
+                if let data, let image = UIImage(data: data) {
+                    items.insert(image, at: 0)
+                }
+                let sheetVC = UIActivityViewController(activityItems: items, applicationActivities: nil)
+                HapticsManger.shared.selectionVibrate(for: .medium)
+                self.present(sheetVC, animated: true)
+            }
+        }.resume()
     }
     func saveeImage (indexPath: IndexPath) {
-        let usersAvatarURL = self.viewModel.getUsersCellsViewModel(at: indexPath).userAvatar
-        let fileUrl = URL(string: usersAvatarURL)
-        let data = try? Data(contentsOf: fileUrl!)
-        let image = UIImage(data: data!)
-        UIImageWriteToSavedPhotosAlbum(image!, nil, nil, nil)
-        HapticsManger.shared.selectionVibrate(for: .heavy)
+        guard
+            let user = self.viewModel.usersModel[safe: indexPath.row],
+            let fileUrl = URL.safeHTTPURL(from: user.userAvatar)
+        else { return }
+        URLSession.shared.dataTask(with: fileUrl) { data, _, error in
+            if let error {
+                AppLogger.network.error("Failed to download user avatar to save: \(error.localizedDescription, privacy: .public)")
+                return
+            }
+            guard let data, let image = UIImage(data: data) else {
+                AppLogger.ui.error("Downloaded user avatar data could not be decoded as UIImage")
+                return
+            }
+            DispatchQueue.main.async {
+                UIImageWriteToSavedPhotosAlbum(image, nil, nil, nil)
+                HapticsManger.shared.selectionVibrate(for: .heavy)
+            }
+        }.resume()
     }
 }

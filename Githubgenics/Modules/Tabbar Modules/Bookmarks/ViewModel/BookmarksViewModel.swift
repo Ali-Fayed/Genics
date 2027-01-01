@@ -14,7 +14,7 @@ class BookmarksViewModel {
     var savedRepositories = [SavedRepositories]()
     var bookmarkedUsers = [UsersDataBase]()
     var passedRepo : SavedRepositories?
-    let context = (UIApplication.shared.delegate as! AppDelegate).persistentContainer.viewContext
+    var context: NSManagedObjectContext { DataBaseManger.shared.context }
     var numberOfReposCells: Int {
         return savedRepositories.count
     }
@@ -62,7 +62,7 @@ class BookmarksViewModel {
                 savedRepositories = try context.fetch(request2)
                 
             } catch {
-                print(error)
+                AppLogger.storage.error("Failed to search bookmarks: \(error.localizedDescription, privacy: .public)")
             }
             tableView.reloadData()
         }
@@ -126,7 +126,7 @@ extension BookmarksViewController {
                 }
                 self.viewModel.renderViewData(tableView: tableView)
             } catch {
-                //
+                AppLogger.storage.error("Failed to remove all bookmarks: \(error.localizedDescription, privacy: .public)")
             }
     }
     

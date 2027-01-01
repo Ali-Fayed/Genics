@@ -5,6 +5,7 @@
 //  Created by Ali Fayed on 07/04/2021.
 //
 
+import CoreData
 import UIKit
 import SafariServices
 
@@ -13,7 +14,7 @@ class HomeViewModel {
     var searchTableData = [ProfileTableData]()
     var searchHistory = [SearchHistory]()
     var router = HomeCordinator()
-    let context = (UIApplication.shared.delegate as! AppDelegate).persistentContainer.viewContext
+    var context: NSManagedObjectContext { DataBaseManger.shared.context }
     var numberOfHomeTableCells: Int {
         return profileTableData.count
     }
@@ -71,7 +72,7 @@ class HomeViewModel {
     func saveSearchWord (text: String) {
         let history = SearchHistory(context: self.context)
         history.keyword = text
-        try! self.context.save()
+        DataBaseManger.shared.save(context: self.context)
     }
     func passCellTextToSearchBar (at indexPath: IndexPath, with tableView: UITableView, with searchController: UISearchController) {
         let history = getSearchHistoryCellViewModel(at: indexPath).keyword
@@ -93,7 +94,8 @@ class HomeViewModel {
     
     func pushToRepoURLPage (viewController: UIViewController) {
         let repoURL = "https://github.com/Ali-Fayed/Githubgenics"
-        let repoVC = SFSafariViewController(url: URL(string: repoURL)!)
+        guard let url = URL.safeHTTPURL(from: repoURL) else { return }
+        let repoVC = SFSafariViewController(url: url)
         viewController.present(repoVC, animated: true)
     }
     func handleDelete (at indexPath: IndexPath) {

@@ -5,6 +5,7 @@
 //  Created by Ali Fayed on 08/04/2021.
 //
 
+import CoreData
 import UIKit
 import JGProgressHUD
 
@@ -14,7 +15,7 @@ class ReposViewModel {
     var savedRepositories = [SavedRepositories]()
     var pageNo: Int = 1
     var totalPages: Int = 100
-    let context = (UIApplication.shared.delegate as! AppDelegate).persistentContainer.viewContext
+    var context: NSManagedObjectContext { DataBaseManger.shared.context }
     var numberOfReposCell: Int {
         return publicRepositories.count
     }
@@ -96,14 +97,14 @@ class ReposViewModel {
         }
     }
     func saveRepos(indexPath: IndexPath) {
+        guard let repository = publicRepositories[safe: indexPath.row] else { return }
         let saveRepoInfo = SavedRepositories(context: self.context)
-        let repository = self.getReposViewModel(at: indexPath)
         saveRepoInfo.repoName = repository.repositoryName
         saveRepoInfo.repoDescription = repository.repositoryDescription
         saveRepoInfo.repoProgrammingLanguage = repository.repositoryLanguage
         saveRepoInfo.repoUserFullName = repository.repoFullName
         saveRepoInfo.repoStars = Float(repository.repositoryStars ?? 0)
         saveRepoInfo.repoURL = repository.repositoryURL
-        try! self.context.save()
+        DataBaseManger.shared.save(context: self.context)
     }
 }

@@ -26,7 +26,7 @@ class HeaderView: UIViewController {
                 self.userAvatar.layer.cornerRadius = self.userAvatar.frame.height/2
                 self.userAvatar.clipsToBounds = true
             case .failure(let error):
-                print(error)
+                AppLogger.network.error("Failed to load authenticated user header: \(error.localizedDescription, privacy: .public)")
             }
             
         }

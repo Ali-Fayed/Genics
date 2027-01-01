@@ -40,11 +40,15 @@ extension BookmarksViewController: UITableViewDelegate , UITableViewDataSource {
         tableView.deselectRow(at: indexPath, animated: true)
         switch indexPath.section {
         case 0:
-            guard let userURL = viewModel.getUsersViewModel(at: indexPath).userURL else { return }
-            let safariVC = SFSafariViewController(url: URL(string: userURL)!)
+            guard
+                let user = viewModel.bookmarkedUsers[safe: indexPath.row],
+                let url = URL.safeHTTPURL(from: user.userURL)
+            else { return }
+            let safariVC = SFSafariViewController(url: url)
             present(safariVC, animated: true)
         default:
-            viewModel.pushToDestnationVC(indexPath: indexPath, navigationController: navigationController!, view: view, tableView: self.tableView, loadingSpinner: loadingSpinner)
+            guard let navigationController else { return }
+            viewModel.pushToDestnationVC(indexPath: indexPath, navigationController: navigationController, view: view, tableView: self.tableView, loadingSpinner: loadingSpinner)
         }
     }
      func tableView(_ tableView: UITableView, editingStyleForRowAt indexPath: IndexPath) -> UITableViewCell.EditingStyle {
@@ -131,28 +135,40 @@ extension BookmarksViewController: UITableViewDelegate , UITableViewDataSource {
     }
     // MARK: - Actions
     func openUserInSafari (indexPath: IndexPath) {
-        guard let userURL = self.viewModel.getUsersViewModel(at: indexPath).userURL else {return}
-        let safariVC = SFSafariViewController(url: URL(string: userURL)!)
+        guard
+            let user = self.viewModel.bookmarkedUsers[safe: indexPath.row],
+            let url = URL.safeHTTPURL(from: user.userURL)
+        else { return }
+        let safariVC = SFSafariViewController(url: url)
         self.present(safariVC, animated: true)
     }
     func shareUser (indexPath: IndexPath) {
-        let image = UIImage(systemName: "bell")
-       guard let userURL = self.viewModel.getUsersViewModel(at: indexPath).userURL else {return}
-       let sheetVC = UIActivityViewController(activityItems: [image!,userURL], applicationActivities: nil)
-       HapticsManger.shared.selectionVibrate(for: .medium)
-       self.present(sheetVC, animated: true)
+        guard let userURL = self.viewModel.bookmarkedUsers[safe: indexPath.row]?.userURL else { return }
+        var items: [Any] = [userURL]
+        if let image = UIImage(systemName: "bell") {
+            items.insert(image, at: 0)
+        }
+        let sheetVC = UIActivityViewController(activityItems: items, applicationActivities: nil)
+        HapticsManger.shared.selectionVibrate(for: .medium)
+        self.present(sheetVC, animated: true)
     }
     
     func openRepoInSafari (indexPath: IndexPath) {
-        guard let repoURL = self.viewModel.getReposViewModel(at: indexPath).repoURL else {return}
-        let safariVC = SFSafariViewController(url: URL(string: repoURL)!)
+        guard
+            let repo = self.viewModel.savedRepositories[safe: indexPath.row],
+            let url = URL.safeHTTPURL(from: repo.repoURL)
+        else { return }
+        let safariVC = SFSafariViewController(url: url)
         self.present(safariVC, animated: true)
     }
     func shareRepo (indexPath: IndexPath) {
-        let image = UIImage(systemName: "bell")
-       guard let repoURL = self.viewModel.getReposViewModel(at: indexPath).repoURL else {return}
-       let sheetVC = UIActivityViewController(activityItems: [image!,repoURL], applicationActivities: nil)
-       HapticsManger.shared.selectionVibrate(for: .medium)
-       self.present(sheetVC, animated: true)
+        guard let repoURL = self.viewModel.savedRepositories[safe: indexPath.row]?.repoURL else { return }
+        var items: [Any] = [repoURL]
+        if let image = UIImage(systemName: "bell") {
+            items.insert(image, at: 0)
+        }
+        let sheetVC = UIActivityViewController(activityItems: items, applicationActivities: nil)
+        HapticsManger.shared.selectionVibrate(for: .medium)
+        self.present(sheetVC, animated: true)
     }
 }

@@ -31,8 +31,11 @@ extension CommitsViewController: UITableViewDelegate, UITableViewDataSource {
         
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: true)
-        let commitURL = viewModel.getCommitViewModel(at: indexPath).commitURL
-        let safariVC = SFSafariViewController(url: URL(string: commitURL)!)
+        guard
+            let commit = viewModel.commits[safe: indexPath.row],
+            let url = URL.safeHTTPURL(from: commit.commitURL)
+        else { return }
+        let safariVC = SFSafariViewController(url: url)
         self.present(safariVC, animated: true)
     }
 }

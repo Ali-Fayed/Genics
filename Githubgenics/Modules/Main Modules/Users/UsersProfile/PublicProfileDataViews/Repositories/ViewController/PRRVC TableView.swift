@@ -21,8 +21,8 @@ extension PublicReposViewController: UITableViewDelegate, UITableViewDataSource 
         cell.delegate = self
         cell.buttonAccessory()
         // handle starbutton
-        if starButton[indexPath.row] != nil {
-            cell.accessoryView?.tintColor = starButton[indexPath.row]! ? .red : .lightGray
+        if let isStarred = starButton[indexPath.row] {
+            cell.accessoryView?.tintColor = isStarred ? .red : .lightGray
         } else {
             starButton[indexPath.row] = false
             cell.accessoryView?.tintColor = .lightGray
@@ -36,7 +36,8 @@ extension PublicReposViewController: UITableViewDelegate, UITableViewDataSource 
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: true)
-        viewModel.pushToDestnationVC(indexPath: indexPath, navigationController: navigationController!, view: view, tableView: tableView, loadingSpinner: loadingSpinner)
+        guard let navigationController else { return }
+        viewModel.pushToDestnationVC(indexPath: indexPath, navigationController: navigationController, view: view, tableView: tableView, loadingSpinner: loadingSpinner)
     }
 
     func tableView(_ tableView: UITableView, willDisplay cell: UITableViewCell, forRowAt indexPath: IndexPath) {
@@ -77,8 +78,11 @@ extension PublicReposViewController: UITableViewDelegate, UITableViewDataSource 
     //MARK:- Actions
     
     func openInSafari (indexPath: IndexPath) {
-        let repositoryURL = self.viewModel.getReposViewModel(at: indexPath).repositoryURL
-        let safariVC = SFSafariViewController(url: URL(string: repositoryURL)!)
+        guard
+            let repository = self.viewModel.repositoryModel[safe: indexPath.row],
+            let url = URL.safeHTTPURL(from: repository.repositoryURL)
+        else { return }
+        let safariVC = SFSafariViewController(url: url)
         self.present(safariVC, animated: true)
     }
     func share (indexPath: IndexPath) {

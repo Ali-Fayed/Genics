@@ -8,19 +8,19 @@
 import Alamofire
 import UIKit
 
-class NetworkLogger: EventMonitor {
+final class NetworkLogger: EventMonitor {
   let queue = DispatchQueue(label: "com.product.IOS14.Githubgenics.networklogger")
 
   func requestDidFinish(_ request: Request) {
-    print(request.description)
+    let method = request.request?.httpMethod ?? "UNKNOWN"
+    let host = request.request?.url?.host ?? "unknown-host"
+    let path = request.request?.url?.path ?? ""
+    AppLogger.network.debug("Request finished: \(method, privacy: .public) \(host, privacy: .public)\(path, privacy: .public)")
   }
 
   func request<Value>(_ request: DataRequest, didParseResponse response: DataResponse<Value, AFError>) {
-    guard let data = response.data else {
-      return
-    }
-    if let json = try? JSONSerialization.jsonObject(with: data, options: .mutableContainers) {
-      print(json)
-    }
+    let statusCode = response.response?.statusCode ?? -1
+    let path = request.request?.url?.path ?? ""
+    AppLogger.network.debug("Response parsed: status \(statusCode, privacy: .public) for \(path, privacy: .public)")
   }
 }

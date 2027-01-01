@@ -30,7 +30,11 @@ extension Storyboarded where Self: UIViewController {
     static func instaintiate(on storyboard: AppStoryboards) -> Self {
         let vcID = String(describing: self)
         let storyBoard = UIStoryboard(name: storyboard.rawValue, bundle: nil)
-        return storyBoard.instantiateViewController(identifier: vcID) as! Self
+        guard let controller = storyBoard.instantiateViewController(identifier: vcID) as? Self else {
+            AppLogger.ui.error("Failed to instantiate \(vcID, privacy: .public) from storyboard \(storyboard.rawValue, privacy: .public)")
+            return Self()
+        }
+        return controller
     }
 }
 extension UIViewController: Storyboarded {}

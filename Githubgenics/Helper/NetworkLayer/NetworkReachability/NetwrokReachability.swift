@@ -42,7 +42,7 @@ class GitNetwrokReachability {
             case .reachable(.ethernetOrWiFi):
                 self.dismissOfflineAlert()
             case .unknown:
-                print("Unknown state")
+                AppLogger.network.debug("Network reachability state unknown")
             }
         }
     }
@@ -57,7 +57,7 @@ class GitNetwrokReachability {
             case .reachable(.ethernetOrWiFi):
                 self.dismissOfflineAlert()
             case .unknown:
-                print("Unknown state")
+                AppLogger.network.debug("Network reachability state unknown")
             }
         }
     }

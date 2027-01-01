@@ -23,10 +23,9 @@ class CustomFailScreen: UIView {
     @IBAction func reloadAction(_ sender: UIButton) {
         handler?()
     }
-    func getFromNib<T>(view: T) -> T {
+    func getFromNib<T>(view: T) -> T? {
         let nibName = String(describing: type(of: view))
-        let viewFromNib: T = Bundle.main.loadNibNamed(nibName, owner: nil, options: nil)?.first as! T
-        return viewFromNib
+        return Bundle.main.loadNibNamed(nibName, owner: nil, options: nil)?.first as? T
     }
     @IBAction func cancelButtonAction(_ sender: Any) {
         self.removeFromSuperview()
@@ -70,7 +69,9 @@ extension UIViewController {
         }else if let errorDescription = error.message {
             customFailureView?.messageLAbel.text = errorDescription
         }
-        superView.addSubview(customFailureView!)
+        if let failureView = customFailureView {
+            superView.addSubview(failureView)
+        }
     }
     func hideFailView () {
         self.customFailureView?.removeFromSuperview()

@@ -53,8 +53,8 @@ extension HomeViewController: UITableViewDataSource, UITableViewDelegate {
             return cell
         case searchOptionsTableView:
             let cell = tableView.dequeue() as SearchOptionsCell
-            let searchText = searchController.searchBar.text
-            cell.getData(with: viewModel.getSearchOptionsCellViewModel(at: indexPath), with: searchText!)
+            let searchText = searchController.searchBar.text ?? ""
+            cell.getData(with: viewModel.getSearchOptionsCellViewModel(at: indexPath), with: searchText)
             return cell
         default:
             break
@@ -67,7 +67,8 @@ extension HomeViewController: UITableViewDataSource, UITableViewDelegate {
         case homeTableView:
             switch indexPath.section {
             case 0:
-                viewModel.pushToDestinationVC(indexPath: indexPath, navigationController: navigationController!)
+                guard let navigationController else { return }
+                viewModel.pushToDestinationVC(indexPath: indexPath, navigationController: navigationController)
             case 1:
                 pushToRepoURLPage()
             default:
@@ -79,9 +80,9 @@ extension HomeViewController: UITableViewDataSource, UITableViewDelegate {
                 self.searchOptionsTableView.reloadData()
             }
         case searchOptionsTableView:
-            guard let text = searchController.searchBar.text else { return }
+            guard let text = searchController.searchBar.text, let navigationController else { return }
             viewModel.saveSearchWord(text: text)
-            viewModel.pushToDestinationSearchedVC(indexPath: indexPath, navigationController: navigationController!, searchText: text)
+            viewModel.pushToDestinationSearchedVC(indexPath: indexPath, navigationController: navigationController, searchText: text)
         default:
             break
         }
@@ -175,7 +176,8 @@ extension HomeViewController: UITableViewDataSource, UITableViewDelegate {
     }
     func pushToRepoURLPage () {
         let repoURL = "https://github.com/Ali-Fayed/Githubgenics"
-        let safariVC = SFSafariViewController(url: URL(string: repoURL)!)
+        guard let url = URL.safeHTTPURL(from: repoURL) else { return }
+        let safariVC = SFSafariViewController(url: url)
         present(safariVC, animated: true)
     }
 }

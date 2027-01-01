@@ -26,10 +26,10 @@ struct ApiError: Error, Equatable, Codable {
     }
     init(from decoder: Decoder) throws {
         let values = try decoder.container(keyedBy: CodingKeys.self)
-        message = try? values.decode(String.self, forKey: .message)
-        code = try? values.decode(ErrorCode.self, forKey: .code)
-        statusCode = try? values.decode(Int.self, forKey: .statusCode)
-        details = try? values.decode([ErrorDetails].self, forKey: .details)
+        message = try values.decodeIfPresent(String.self, forKey: .message)
+        code = try values.decodeIfPresent(ErrorCode.self, forKey: .code)
+        statusCode = try values.decodeIfPresent(Int.self, forKey: .statusCode)
+        details = try values.decodeIfPresent([ErrorDetails].self, forKey: .details)
     }
 }
 struct ErrorDetails: Equatable, Codable {
@@ -51,12 +51,12 @@ struct ErrorDetails: Equatable, Codable {
     }
     init(from decoder: Decoder) throws {
         let values = try decoder.container(keyedBy: CodingKeys.self)
-        name = try? values.decode(String.self, forKey: .name)
-        type = try? values.decode(ErrorCode.self, forKey: .type)
-        value = try? values.decode(String.self, forKey: .value)
-        message = try? values.decode(String.self, forKey: .message)
-        minCount = try? values.decode(Int.self, forKey: .minCount)
-        max = try? values.decode(String.self, forKey: .max)
-        min = try? values.decode(String.self, forKey: .min)
+        name = try values.decodeIfPresent(String.self, forKey: .name)
+        type = try values.decodeIfPresent(ErrorCode.self, forKey: .type)
+        value = try values.decodeIfPresent(String.self, forKey: .value)
+        message = try values.decodeIfPresent(String.self, forKey: .message)
+        minCount = try values.decodeIfPresent(Int.self, forKey: .minCount)
+        max = try values.decodeIfPresent(String.self, forKey: .max)
+        min = try values.decodeIfPresent(String.self, forKey: .min)
     }
 }

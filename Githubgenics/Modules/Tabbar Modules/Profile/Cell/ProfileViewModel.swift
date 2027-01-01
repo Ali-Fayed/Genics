@@ -5,6 +5,7 @@
 //  Created by Ali Fayed on 08/04/2021.
 //
 
+import CoreData
 import UIKit
 import SwiftyJSON
 import Alamofire
@@ -15,7 +16,7 @@ class ProfileViewModel {
     var selectedRepository: Repository?
     var passedUser : User?
     var router = ProfileCordinator()
-    let context = (UIApplication.shared.delegate as! AppDelegate).persistentContainer.viewContext
+    var context: NSManagedObjectContext { DataBaseManger.shared.context }
     var isLoggedIn: Bool {
         if TokenManager.shared.fetchAccessToken() != nil {
             return true
@@ -89,7 +90,7 @@ class ProfileViewModel {
         users.userName = self.passedUser?.userName
         users.userAvatar = self.passedUser?.userAvatar
         users.userURL = self.passedUser?.userURL
-        try! self.context.save()
+        DataBaseManger.shared.save(context: self.context)
     }
 
 }

@@ -5,6 +5,7 @@
 //  Created by Ali Fayed on 09/04/2021.
 //
 
+import CoreData
 import UIKit
 import JGProgressHUD
 
@@ -16,7 +17,7 @@ class PublicReposViewModel {
     var repository: Repository?
     var pageNo : Int = 1
     var totalPages : Int = 100
-    let context = (UIApplication.shared.delegate as! AppDelegate).persistentContainer.viewContext
+    var context: NSManagedObjectContext { DataBaseManger.shared.context }
     
     var numberOfReposCells: Int {
         return  repositoryModel.count
@@ -89,14 +90,15 @@ class PublicReposViewModel {
     }
     
     func saveRepoToBookmarks(at indexPath: IndexPath) {
-        let repository = self.getReposViewModel(at: indexPath)
+        guard let repository = repositoryModel[safe: indexPath.row] else { return }
         let saveRepoInfo = SavedRepositories(context: self.context)
-            saveRepoInfo.repoName = repository.repositoryName
-            saveRepoInfo.repoDescription = repository.repositoryDescription
-            saveRepoInfo.repoProgrammingLanguage = repository.repositoryLanguage
-            saveRepoInfo.repoUserFullName = repository.repoFullName
-            saveRepoInfo.repoStars = Float(repository.repositoryStars ?? 0)
-            saveRepoInfo.repoURL = repository.repositoryURL
+        saveRepoInfo.repoName = repository.repositoryName
+        saveRepoInfo.repoDescription = repository.repositoryDescription
+        saveRepoInfo.repoProgrammingLanguage = repository.repositoryLanguage
+        saveRepoInfo.repoUserFullName = repository.repoFullName
+        saveRepoInfo.repoStars = Float(repository.repositoryStars ?? 0)
+        saveRepoInfo.repoURL = repository.repositoryURL
+        DataBaseManger.shared.save(context: self.context)
     }
 
 }

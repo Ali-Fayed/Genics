@@ -24,11 +24,12 @@ extension PrivateStarredViewController : UITableViewDataSource , UITableViewDele
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: true)
-        viewModel.pushToDestinationVC(indexPath: indexPath, navigationController: navigationController!)
+        guard let navigationController else { return }
+        viewModel.pushToDestinationVC(indexPath: indexPath, navigationController: navigationController)
     }
     
     func tableView(_ tableView: UITableView, willSelectRowAt indexPath: IndexPath) -> IndexPath? {
-        viewModel.starttedRepositories = viewModel.starttedRepos[indexPath.row]
+        viewModel.starttedRepositories = viewModel.starttedRepos[safe: indexPath.row]
         return indexPath
     }    
 }

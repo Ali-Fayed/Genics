@@ -50,13 +50,15 @@ class LoginViewController: CommonViews {
     
     @IBAction func privacyPolicy(_ sender: Any) {
         let privacyURL = "https://docs.github.com/en/github/site-policy/github-privacy-statement"
-        let safariVC = SFSafariViewController(url: URL(string: privacyURL)!)
+        guard let url = URL.safeHTTPURL(from: privacyURL) else { return }
+        let safariVC = SFSafariViewController(url: url)
         self.present(safariVC, animated: true)
     }
     
     @IBAction func terms(_ sender: Any) {
         let termsURL = "https://docs.github.com/en/github/site-policy/github-terms-of-service"
-        let safariVC = SFSafariViewController(url: URL(string: termsURL)!)
+        guard let url = URL.safeHTTPURL(from: termsURL) else { return }
+        let safariVC = SFSafariViewController(url: url)
         self.present(safariVC, animated: true)
     }
     
@@ -123,14 +125,17 @@ extension LoginViewController {
     }
     
     private func handlesignin(success: Bool) {
-        guard success else {
-            let alert = UIAlertController(title: "Oops", message: "Something went wrong signing in.", preferredStyle: .alert)
-            alert.addAction(UIAlertAction(title: "Dismiss", style: .cancel, handler: nil))
-            return
+        DispatchQueue.main.async {
+            guard success else {
+                let alert = UIAlertController(title: "Oops", message: "Something went wrong signing in.", preferredStyle: .alert)
+                alert.addAction(UIAlertAction(title: "Dismiss", style: .cancel, handler: nil))
+                self.present(alert, animated: true)
+                return
+            }
+            let tabBarView = TabBarViewController.instaintiate(on: .tabBarView)
+            tabBarView.modalPresentationStyle = .fullScreen
+            self.navigationController?.pushViewController(tabBarView, animated: true)
         }
-        let tabBarView = TabBarViewController.instaintiate(on: .tabBarView)
-        tabBarView.modalPresentationStyle = .fullScreen
-        self.navigationController?.pushViewController(tabBarView, animated: true)
     }
 }
 

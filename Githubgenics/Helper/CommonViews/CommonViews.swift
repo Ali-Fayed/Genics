@@ -5,13 +5,14 @@
 //  Created by Ali Fayed on 21/03/2021.
 //
 
+import CoreData
 import UIKit
 import JGProgressHUD
 
 class CommonViews : UIViewController {
 
     let tableFooterView = UIView()
-    let context = (UIApplication.shared.delegate as! AppDelegate).persistentContainer.viewContext
+    var context: NSManagedObjectContext { DataBaseManger.shared.context }
     let loadingSpinner = JGProgressHUD(style: .dark)
     var pageNo : Int = 1
     var totalPages : Int = 100

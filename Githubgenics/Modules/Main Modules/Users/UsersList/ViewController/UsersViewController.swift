@@ -166,14 +166,23 @@ extension UsersViewController:  UICollectionViewDataSource , UICollectionViewDel
         return viewModel.numberOfLastSearchCells
     }
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
-        let cell = collectionView.dequeueReusableCell(withReuseIdentifier: LastSearchCollectionCell.lastSearchCell, for: indexPath) as? LastSearchCollectionCell
-        cell!.cellData(with: viewModel.getLastSearchViewModel(at: indexPath))
-        return cell!
+        guard
+            let cell = collectionView.dequeueReusableCell(withReuseIdentifier: LastSearchCollectionCell.lastSearchCell, for: indexPath) as? LastSearchCollectionCell,
+            let model = viewModel.lastSearch[safe: indexPath.row]
+        else {
+            AppLogger.ui.error("Failed to dequeue LastSearchCollectionCell at item \(indexPath.item, privacy: .public)")
+            return UICollectionViewCell()
+        }
+        cell.cellData(with: model)
+        return cell
     }
     func collectionView(_ collectionView: UICollectionView, didDeselectItemAt indexPath: IndexPath) {
         collectionView.deselectItem(at: indexPath, animated: true)
-        let userURL = viewModel.getLastSearchViewModel(at: indexPath).userURL
-        let safariVC = SFSafariViewController(url: URL(string: userURL!)!)
+        guard
+            let model = viewModel.lastSearch[safe: indexPath.row],
+            let url = URL.safeHTTPURL(from: model.userURL)
+        else { return }
+        let safariVC = SFSafariViewController(url: url)
         present(safariVC, animated: true)
     }
 }

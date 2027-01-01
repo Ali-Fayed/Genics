@@ -52,7 +52,8 @@ class ProfileViewController: CommonViews {
                         userBio: userBio, userLoginName: userLogin, userLocation: userLocation, tableView: tableView)
     }
     @IBAction func didTapSettingsButton(_ sender: UIBarButtonItem) {
-        router.pushTo(destination: .settings, navigationController: navigationController!, passedUser: nil)
+        guard let navigationController else { return }
+        router.pushTo(destination: .settings, navigationController: navigationController, passedUser: nil)
     }
 }
 //MARK: - TableView
@@ -67,7 +68,8 @@ extension ProfileViewController: UITableViewDataSource, UITableViewDelegate {
     }
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: true)
-        viewModel.pushToPrivateDestnationVC(indexPath: indexPath, navigationController: navigationController!)
+        guard let navigationController else { return }
+        viewModel.pushToPrivateDestnationVC(indexPath: indexPath, navigationController: navigationController)
     }
     func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
         return 10

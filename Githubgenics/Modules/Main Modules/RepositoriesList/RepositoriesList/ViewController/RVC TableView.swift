@@ -26,7 +26,8 @@ extension RepositoriesViewController: UITableViewDataSource, UITableViewDelegate
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: true)
-        viewModel.pushWithData(navigationController: navigationController!)
+        guard let navigationController else { return }
+        viewModel.pushWithData(navigationController: navigationController)
     }
     
     func tableView(_ tableView: UITableView, willSelectRowAt indexPath: IndexPath) -> IndexPath? {
@@ -66,17 +67,23 @@ extension RepositoriesViewController: UITableViewDataSource, UITableViewDelegate
     //MARK:- Actions
     
     func pushURLpage(indexPath: IndexPath)  {
-        let repositoryURL = self.viewModel.getReposViewModel(at: indexPath).repositoryURL
-        let safariVC = SFSafariViewController(url: URL(string: repositoryURL)!)
+        guard
+            let repository = self.viewModel.publicRepositories[safe: indexPath.row],
+            let url = URL.safeHTTPURL(from: repository.repositoryURL)
+        else { return }
+        let safariVC = SFSafariViewController(url: url)
         self.present(safariVC, animated: true)
     }
     
     func shareRepo(indexPath: IndexPath) {
-        let image = UIImage(systemName: "bell")
-       let repositoryURL = self.viewModel.getReposViewModel(at: indexPath).repositoryURL
-       let sheetVC = UIActivityViewController(activityItems: [image!,repositoryURL], applicationActivities: nil)
-       HapticsManger.shared.selectionVibrate(for: .medium)
-       self.present(sheetVC, animated: true)
+        guard let repository = self.viewModel.publicRepositories[safe: indexPath.row] else { return }
+        var items: [Any] = [repository.repositoryURL]
+        if let image = UIImage(systemName: "bell") {
+            items.insert(image, at: 0)
+        }
+        let sheetVC = UIActivityViewController(activityItems: items, applicationActivities: nil)
+        HapticsManger.shared.selectionVibrate(for: .medium)
+        self.present(sheetVC, animated: true)
     }
     
 }

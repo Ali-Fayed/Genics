@@ -5,6 +5,7 @@
 //  Created by Ali Fayed on 09/04/2021.
 //
 
+import CoreData
 import UIKit
 import JGProgressHUD
 
@@ -15,7 +16,7 @@ class PublicStarredViewModel {
     var passedUser: User?
     var pageNo : Int = 1
     var totalPages : Int = 100
-    let context = (UIApplication.shared.delegate as! AppDelegate).persistentContainer.viewContext
+    var context: NSManagedObjectContext { DataBaseManger.shared.context }
     
     var numberOfStarredCells: Int {
         return  starttedRepos.count
@@ -81,14 +82,15 @@ class PublicStarredViewModel {
     }
     
     func saveRepoToBookmarks(at indexPath: IndexPath) {
+        guard let repository = starttedRepos[safe: indexPath.row] else { return }
         let saveRepoInfo = SavedRepositories(context: self.context)
-        let repository = starttedRepos[indexPath.row]
-            saveRepoInfo.repoName = repository.repositoryName
-            saveRepoInfo.repoDescription = repository.repositoryDescription
-            saveRepoInfo.repoProgrammingLanguage = repository.repositoryLanguage
-            saveRepoInfo.repoUserFullName = repository.repoFullName
-            saveRepoInfo.repoStars = Float(repository.repositoryStars ?? 0)
-            saveRepoInfo.repoURL = repository.repositoryURL
+        saveRepoInfo.repoName = repository.repositoryName
+        saveRepoInfo.repoDescription = repository.repositoryDescription
+        saveRepoInfo.repoProgrammingLanguage = repository.repositoryLanguage
+        saveRepoInfo.repoUserFullName = repository.repoFullName
+        saveRepoInfo.repoStars = Float(repository.repositoryStars ?? 0)
+        saveRepoInfo.repoURL = repository.repositoryURL
+        DataBaseManger.shared.save(context: self.context)
     }
     
     func pushToDestnationVC(indexPath: IndexPath, navigationController: UINavigationController ) {

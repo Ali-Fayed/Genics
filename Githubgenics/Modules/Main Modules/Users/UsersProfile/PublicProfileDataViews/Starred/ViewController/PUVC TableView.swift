@@ -20,8 +20,8 @@ extension PublicStarredViewController : UITableViewDataSource , UITableViewDeleg
         cell.delegate = self
         cell.buttonAccessory()
         // handle starbutton
-        if starButton[indexPath.row] != nil {
-            cell.accessoryView?.tintColor = starButton[indexPath.row]! ? .red : .lightGray
+        if let isStarred = starButton[indexPath.row] {
+            cell.accessoryView?.tintColor = isStarred ? .red : .lightGray
         } else {
             starButton[indexPath.row] = false
             cell.accessoryView?.tintColor = .lightGray
@@ -40,11 +40,12 @@ extension PublicStarredViewController : UITableViewDataSource , UITableViewDeleg
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: true)
-        viewModel.pushToDestnationVC(indexPath: indexPath, navigationController: navigationController!)
+        guard let navigationController else { return }
+        viewModel.pushToDestnationVC(indexPath: indexPath, navigationController: navigationController)
     }
     
     func tableView(_ tableView: UITableView, willSelectRowAt indexPath: IndexPath) -> IndexPath? {
-        viewModel.starttedRepositories = viewModel.starttedRepos[indexPath.row]
+        viewModel.starttedRepositories = viewModel.starttedRepos[safe: indexPath.row]
         return indexPath
     }
     
@@ -54,7 +55,6 @@ extension PublicStarredViewController : UITableViewDataSource , UITableViewDeleg
             
             let bookmarkAction = UIAction(title: "Bookmark", image: UIImage(systemName: "bookmark.fill")) { _ in
                 self.viewModel.saveRepoToBookmarks(at: indexPath)
-                try! self.context.save()
             }
             
             let safariAction = UIAction(
@@ -77,8 +77,11 @@ extension PublicStarredViewController : UITableViewDataSource , UITableViewDeleg
     //MARK:- Actions
     
     func openInSafari (indexPath: IndexPath) {
-        let repositoryURL = self.viewModel.getStarredViewModel(at: indexPath).repositoryURL
-        let safariVC = SFSafariViewController(url: URL(string: repositoryURL)!)
+        guard
+            let repository = self.viewModel.starttedRepos[safe: indexPath.row],
+            let url = URL.safeHTTPURL(from: repository.repositoryURL)
+        else { return }
+        let safariVC = SFSafariViewController(url: url)
         self.present(safariVC, animated: true)
     }
     func share (indexPath: IndexPath) {

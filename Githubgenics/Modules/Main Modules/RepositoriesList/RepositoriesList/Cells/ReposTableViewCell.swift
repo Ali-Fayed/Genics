@@ -5,6 +5,7 @@
 //  Created by Ali Fayed on 25/12/2020.
 //
 
+import CoreData
 import UIKit
 import Kingfisher
 
@@ -16,7 +17,7 @@ class ReposTableViewCell: UITableViewCell {
     @IBOutlet weak var userRepoStars: UILabel!
     @IBOutlet weak var userRepoLangauge: UILabel!
     
-    let context = (UIApplication.shared.delegate as! AppDelegate).persistentContainer.viewContext
+    var context: NSManagedObjectContext { DataBaseManger.shared.context }
     weak var delegate : DetailViewCellDelegate?
     var defaults = UserDefaults.standard
     override func awakeFromNib() {
@@ -41,7 +42,7 @@ class ReposTableViewCell: UITableViewCell {
     func cellData( with model: Repository ) {
         self.userRepoName?.text = model.repositoryName
         self.userRepoDescription?.text = model.repositoryDescription
-        self.userRepoStars?.text = String(model.repositoryStars!)
+        self.userRepoStars?.text = String(model.repositoryStars ?? 0)
         self.userRepoLangauge?.text = model.repositoryLanguage
     }
         
