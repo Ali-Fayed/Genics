@@ -3,6 +3,14 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
+swiftlint lint --strict --quiet
+
+for pkg in Domain DataLayer Presentation; do
+  if [ -d "Packages/$pkg/Tests" ]; then
+    swift test --package-path "Packages/$pkg" --quiet
+  fi
+done
+
 SIM_ID="$(
   xcrun simctl list devices available -j | /usr/bin/python3 -c '
 import json, sys
