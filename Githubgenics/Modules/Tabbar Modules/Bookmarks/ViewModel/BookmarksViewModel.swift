@@ -48,7 +48,7 @@ class BookmarksViewModel {
         guard let searchText = searchController.searchBar.text else { return }
         if searchText.isEmpty {
             renderViewData(tableView: tableView)
-            DispatchQueue.main.async {
+            Task { @MainActor in
                 tableView.reloadData()
             }
         } else {
@@ -124,7 +124,7 @@ extension BookmarksViewController {
                 try self.context.execute(resetRequest)
                 try self.context.execute(resetRequest2)
                 try self.context.save()
-                DispatchQueue.main.async {
+                Task { @MainActor in
                     self.tableView.reloadData()
                     HapticsManger.shared.selectionVibrate(for: .heavy)
                     self.viewModel.noBookmarksState(tableView: self.tableView, conditionLabel: self.conditionLabel)

@@ -78,7 +78,7 @@ class HomeViewModel {
     }
     func passCellTextToSearchBar(at indexPath: IndexPath, with tableView: UITableView, with searchController: UISearchController) {
         let history = getSearchHistoryCellViewModel(at: indexPath).keyword
-        DispatchQueue.main.async {
+        Task { @MainActor in
             searchController.searchBar.text = history
             tableView.reloadData()
             searchController.searchBar.becomeFirstResponder()

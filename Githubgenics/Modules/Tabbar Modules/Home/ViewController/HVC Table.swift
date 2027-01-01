@@ -77,7 +77,7 @@ extension HomeViewController: UITableViewDataSource, UITableViewDelegate {
             }
         case searchHistoryTableView:
             viewModel.passCellTextToSearchBar(at: indexPath, with: searchHistoryTableView, with: searchController)
-            DispatchQueue.main.async {
+            Task { @MainActor in
                 self.searchOptionsTableView.reloadData()
             }
         case searchOptionsTableView:
@@ -164,7 +164,7 @@ extension HomeViewController: UITableViewDataSource, UITableViewDelegate {
                 }
                 tableView.deleteRows(at: [indexPath], with: .fade)
                 tableView.endUpdates()
-                DispatchQueue.main.async {
+                Task { @MainActor in
                     if self.viewModel.searchHistory.isEmpty == true {
                         self.conditionLabel.isHidden = false
                     }

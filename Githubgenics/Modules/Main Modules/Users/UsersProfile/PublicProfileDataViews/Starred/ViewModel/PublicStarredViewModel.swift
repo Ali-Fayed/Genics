@@ -39,7 +39,7 @@ class PublicStarredViewModel {
             switch result {
             case .success(let result):
                 self?.starttedRepos = result
-                DispatchQueue.main.async {
+                Task { @MainActor in
                     if self?.starttedRepos.isEmpty == true {
                         tableView.isHidden = true
                         conditionLabel.isHidden = false
@@ -71,7 +71,7 @@ class PublicStarredViewModel {
                 ) { [weak self] result in
                     switch result {
                     case .success(let result):
-                        DispatchQueue.main.async {
+                        Task { @MainActor in
                             if result.isEmpty == false {
                                 self?.starttedRepos.append(contentsOf: result)
                                 tableView.reloadData()

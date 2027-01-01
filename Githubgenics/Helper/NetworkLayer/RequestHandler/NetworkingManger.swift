@@ -37,16 +37,24 @@ final class NetworkingManger {
 
     func performRequest<T: Decodable>(
         dataModel: T.Type,
+        requestData: URLRequestProviding
+    ) async throws -> T {
+        let request = interceptor.adapt(try requestData.asURLRequest())
+        return try await execute(request: request, dataModel: dataModel, retryCount: 0)
+    }
+
+    func performRequest<T: Decodable>(
+        dataModel: T.Type,
         requestData: URLRequestProviding,
         pagination isPaginating: Bool = false,
         completion: @escaping (Result<T, Error>) -> Void
     ) {
-        do {
-            let request = interceptor.adapt(try requestData.asURLRequest())
-            execute(request: request, dataModel: dataModel, retryCount: 0, completion: completion)
-        } catch {
-            DispatchQueue.main.async {
-                completion(.failure(error))
+        Task {
+            do {
+                let decoded = try await performRequest(dataModel: dataModel, requestData: requestData)
+                await MainActor.run { completion(.success(decoded)) }
+            } catch {
+                await MainActor.run { completion(.failure(error)) }
             }
         }
     }
@@ -54,49 +62,30 @@ final class NetworkingManger {
     private func execute<T: Decodable>(
         request: URLRequest,
         dataModel: T.Type,
-        retryCount: Int,
-        completion: @escaping (Result<T, Error>) -> Void
-    ) {
-        session.dataTask(with: request) { [weak self] data, response, error in
-            guard let self else { return }
-            self.logger.logRequestFinished(request)
-            let httpResponse = response as? HTTPURLResponse
-            self.logger.logResponse(httpResponse, for: request)
+        retryCount: Int
+    ) async throws -> T {
+        let (data, response) = try await session.data(for: request)
+        logger.logRequestFinished(request)
+        let httpResponse = response as? HTTPURLResponse
+        logger.logResponse(httpResponse, for: request)
 
-            if let error {
-                DispatchQueue.main.async { completion(.failure(error)) }
-                return
-            }
+        guard let httpResponse else {
+            throw NetworkError.invalidResponse
+        }
 
-            guard let httpResponse else {
-                DispatchQueue.main.async { completion(.failure(NetworkError.invalidResponse)) }
-                return
-            }
+        if interceptor.shouldRetry(
+            request: request,
+            statusCode: httpResponse.statusCode,
+            retryCount: retryCount
+        ) {
+            try await Task.sleep(for: .seconds(interceptor.retryDelay))
+            return try await execute(request: request, dataModel: dataModel, retryCount: retryCount + 1)
+        }
 
-            if self.interceptor.shouldRetry(
-                request: request,
-                statusCode: httpResponse.statusCode,
-                retryCount: retryCount
-            ) {
-                let delay = self.interceptor.retryDelay
-                DispatchQueue.global(qos: .userInitiated).asyncAfter(deadline: .now() + delay) { [weak self] in
-                    self?.execute(request: request, dataModel: dataModel, retryCount: retryCount + 1, completion: completion)
-                }
-                return
-            }
+        guard (200...300).contains(httpResponse.statusCode) else {
+            throw NetworkError.http(status: httpResponse.statusCode, body: data)
+        }
 
-            guard (200...300).contains(httpResponse.statusCode), let data else {
-                let statusError = NetworkError.http(status: httpResponse.statusCode, body: data ?? Data())
-                DispatchQueue.main.async { completion(.failure(statusError)) }
-                return
-            }
-
-            do {
-                let decoded = try self.decoder.decode(T.self, from: data)
-                DispatchQueue.main.async { completion(.success(decoded)) }
-            } catch {
-                DispatchQueue.main.async { completion(.failure(error)) }
-            }
-        }.resume()
+        return try decoder.decode(T.self, from: data)
     }
 }

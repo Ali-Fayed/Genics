@@ -26,7 +26,7 @@ class IssuesViewController: CommonViews {
 
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
-        DispatchQueue.main.async {
+        Task { @MainActor in
             if self.searchController.searchBar.text?.isEmpty == false {
                 self.searchController.searchBar.becomeFirstResponder()
             }

@@ -21,7 +21,7 @@ extension RepositoriesViewController: UISearchBarDelegate {
                 self.conditionLabel.alpha = 0.0
             }
         })
-        DispatchQueue.main.async {
+        Task { @MainActor in
             self.searchController.searchBar.text = nil
             self.conditionLabel.isHidden = false
             self.pageNo = 1
@@ -35,7 +35,7 @@ extension RepositoriesViewController: UISearchBarDelegate {
         guard let query = searchBar.text else {
             return
         }
-        DispatchQueue.main.async {
+        Task { @MainActor in
             self.tableView.reloadData()
             self.viewModel.searchRepositories(
                 tableView: self.tableView,
@@ -63,7 +63,7 @@ extension RepositoriesViewController: UISearchBarDelegate {
             self.conditionLabel.alpha = 0.0
         })
 
-        DispatchQueue.main.async {
+        Task { @MainActor in
             self.searchController.searchBar.resignFirstResponder()
             self.searchController.searchBar.text = nil
             self.conditionLabel.isHidden = true
@@ -74,7 +74,7 @@ extension RepositoriesViewController: UISearchBarDelegate {
     }
 
     func didPresentSearchController(searchController: UISearchController) {
-        DispatchQueue.main.async {
+        Task { @MainActor in
             self.searchController.searchBar.becomeFirstResponder()
 
         }

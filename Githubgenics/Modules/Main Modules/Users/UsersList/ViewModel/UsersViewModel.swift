@@ -41,7 +41,7 @@ class UsersViewModel {
         NetworkingManger.shared.performRequest(dataModel: Users.self, requestData: data) { [weak self] (result) in
             switch result {
             case .success(let result):
-                DispatchQueue.main.async {
+                Task { @MainActor in
                     if searchController.searchBar.text?.isEmpty == true {
                         self?.usersModel.append(contentsOf: result.items)
                         self?.pageNo += 1
@@ -77,7 +77,7 @@ class UsersViewModel {
             try context.execute(resetHistory)
             try context.execute(resetLast)
             try context.save()
-            DispatchQueue.main.async {
+            Task { @MainActor in
                 tableView.reloadData()
                 collectionView.reloadData()
                 tableView.isHidden = true

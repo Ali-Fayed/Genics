@@ -89,7 +89,7 @@ class ReposViewModel {
                 ) { [weak self] result in
                     switch result {
                     case .success(let result):
-                        DispatchQueue.main.async {
+                        Task { @MainActor in
                             if result.items.isEmpty == false {
                                 self?.publicRepositories.append(contentsOf: result.items)
                                 tableView.reloadData()

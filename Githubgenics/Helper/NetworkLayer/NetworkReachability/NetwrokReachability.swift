@@ -9,6 +9,7 @@
 import Network
 import UIKit
 
+@MainActor
 final class GitNetwrokReachability {
 
     static let shared = GitNetwrokReachability()
@@ -19,7 +20,8 @@ final class GitNetwrokReachability {
     let offlineAlertController: UIAlertController = {
         let alert = UIAlertController(title: "Internet Error", message: Messages.internetError, preferredStyle: .alert)
         let action = UIAlertAction(title: "Try Again", style: .default) { _ in
-            DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
+            Task { @MainActor in
+                try? await Task.sleep(for: .seconds(5))
                 GitNetwrokReachability.shared.retryOnce()
             }
         }
@@ -38,9 +40,10 @@ final class GitNetwrokReachability {
         guard !isMonitoring else { return }
         isMonitoring = true
         monitor.pathUpdateHandler = { [weak self] path in
-            DispatchQueue.main.async {
+            let isSatisfied = path.status == .satisfied
+            Task { @MainActor [weak self] in
                 guard let self else { return }
-                if path.status == .satisfied {
+                if isSatisfied {
                     self.dismissOfflineAlert()
                 } else {
                     self.showOfflineAlert()
@@ -56,13 +59,10 @@ final class GitNetwrokReachability {
     }
 
     func retryOnce() {
-        DispatchQueue.main.async { [weak self] in
-            guard let self else { return }
-            if self.monitor.currentPath.status == .satisfied {
-                self.dismissOfflineAlert()
-            } else {
-                self.show()
-            }
+        if monitor.currentPath.status == .satisfied {
+            dismissOfflineAlert()
+        } else {
+            show()
         }
     }
 

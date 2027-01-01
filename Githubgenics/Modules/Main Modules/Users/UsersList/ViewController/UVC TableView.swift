@@ -189,7 +189,7 @@ extension UsersViewController: UITableViewDataSource, UITableViewDelegate, UITab
             if let error {
                 AppLogger.network.error("Failed to download user avatar for sharing: \(error.localizedDescription, privacy: .public)")
             }
-            DispatchQueue.main.async {
+            Task { @MainActor in
                 guard let self else { return }
                 var items: [Any] = [usersURL]
                 if let data, let image = UIImage(data: data) {
@@ -215,7 +215,7 @@ extension UsersViewController: UITableViewDataSource, UITableViewDelegate, UITab
                 AppLogger.interface.error("Downloaded user avatar data could not be decoded as UIImage")
                 return
             }
-            DispatchQueue.main.async {
+            Task { @MainActor in
                 UIImageWriteToSavedPhotosAlbum(image, nil, nil, nil)
                 HapticsManger.shared.selectionVibrate(for: .heavy)
             }

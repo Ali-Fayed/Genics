@@ -55,7 +55,7 @@ class HomeViewController: CommonViews {
 // MARK: - SearchBar
 extension HomeViewController: UISearchBarDelegate {
     func searchBarTextDidBeginEditing(_ searchBar: UISearchBar) {
-        DispatchQueue.main.async { [weak self] in
+        Task { @MainActor [weak self] in
             guard let self else { return }
             self.searchHistoryTableView.reloadData()
             if self.searchController.searchBar.text?.isEmpty == true {
@@ -82,7 +82,7 @@ extension HomeViewController: UISearchBarDelegate {
         DataBaseManger().fetch(returnType: SearchHistory.self) { [weak self] (result) in
             self?.viewModel.searchHistory = result
         }
-        DispatchQueue.main.async { [weak self] in
+        Task { @MainActor [weak self] in
             self?.homeTableView.isHidden = false
             self?.searchHistoryTableView.isHidden = true
             self?.searchOptionsTableView.isHidden = true
@@ -93,7 +93,7 @@ extension HomeViewController: UISearchBarDelegate {
         }
     }
     func searchBar(_ searchBar: UISearchBar, textDidChange searchText: String) {
-        DispatchQueue.main.async { [weak self] in
+        Task { @MainActor [weak self] in
             self?.searchOptionsTableView.reloadData()
             self?.conditionLabel.isHidden = true
 

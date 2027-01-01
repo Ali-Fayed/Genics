@@ -88,7 +88,7 @@ extension SettingsViewController {
                 try context.execute(NSBatchDeleteRequest(fetchRequest: request))
             }
             try context.save()
-            DispatchQueue.main.async {
+            Task { @MainActor in
                 HapticsManger.shared.selectionVibrate(for: .heavy)
             }
         } catch {

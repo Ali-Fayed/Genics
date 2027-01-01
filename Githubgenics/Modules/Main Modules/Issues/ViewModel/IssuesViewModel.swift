@@ -31,7 +31,7 @@ class IssuesViewModel {
             switch result {
             case .success(let result):
                 self?.issuesData = result.items
-                DispatchQueue.main.async {
+                Task { @MainActor in
                     tableView.reloadData()
                     loadingSpinner.dismiss()
                 }
@@ -52,7 +52,7 @@ class IssuesViewModel {
             switch result {
             case .success(let result):
                 self?.issuesData = result.items
-                DispatchQueue.main.async {
+                Task { @MainActor in
                     tableView.reloadData()
                     loadingSpinner.dismiss()
                 }
@@ -71,7 +71,7 @@ class IssuesViewModel {
         ) { [weak self] result in
             switch result {
             case .success(let result):
-                DispatchQueue.main.async {
+                Task { @MainActor in
                     if result.items.isEmpty == false {
                         self?.issuesData.append(contentsOf: result.items)
                         tableView.reloadData()

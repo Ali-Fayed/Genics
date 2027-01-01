@@ -32,7 +32,7 @@ class OrgsViewModel {
         ) { [weak self] result in
             switch result {
             case .success(let result):
-                DispatchQueue.main.async {
+                Task { @MainActor in
                     self?.orgsModel = result
                     tableView.reloadData()
                     loadingSpinner.dismiss()

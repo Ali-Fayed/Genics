@@ -156,7 +156,7 @@ extension LoginViewController {
     }
 
     private func handlesignin(success: Bool) {
-        DispatchQueue.main.async {
+        Task { @MainActor in
             guard success else {
                 let alert = UIAlertController(title: "Oops", message: "Something went wrong signing in.", preferredStyle: .alert)
                 alert.addAction(UIAlertAction(title: "Dismiss", style: .cancel, handler: nil))

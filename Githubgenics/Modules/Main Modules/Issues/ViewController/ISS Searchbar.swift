@@ -17,7 +17,7 @@ extension IssuesViewController: UISearchBarDelegate {
             self.conditionLabel.alpha = 1.0
         })
 
-        DispatchQueue.main.async {
+        Task { @MainActor in
             self.tableView.isHidden = false
             self.conditionLabel.isHidden = false
             self.searchController.searchBar.becomeFirstResponder()
@@ -44,7 +44,7 @@ extension IssuesViewController: UISearchBarDelegate {
             self.tableView.alpha = 1.0
             self.conditionLabel.alpha = 0.0
         })
-        DispatchQueue.main.async {
+        Task { @MainActor in
             self.searchController.searchBar.resignFirstResponder()
             self.searchController.searchBar.text = nil
             self.conditionLabel.isHidden = true

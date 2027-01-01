@@ -52,7 +52,7 @@ class PrivateReposViewModel {
         ) { [weak self] result in
             switch result {
             case .success(let result):
-                DispatchQueue.main.async {
+                Task { @MainActor in
                     if result.isEmpty == false {
                         self?.repositoryModel.append(contentsOf: result)
                         tableView.reloadData()

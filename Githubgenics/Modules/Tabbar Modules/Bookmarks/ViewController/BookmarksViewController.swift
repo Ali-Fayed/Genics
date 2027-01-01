@@ -61,7 +61,7 @@ class BookmarksViewController: CommonViews {
 // MARK: - SearchBar
 extension BookmarksViewController: UISearchBarDelegate {
     func searchBarTextDidBeginEditing(_ searchBar: UISearchBar) {
-        DispatchQueue.main.async {
+        Task { @MainActor in
             self.searchController.searchBar.becomeFirstResponder()
             self.searchLabel.isHidden = false
         }
@@ -80,7 +80,7 @@ extension BookmarksViewController: UISearchBarDelegate {
     }
     func searchBarCancelButtonClicked(_ searchBar: UISearchBar) {
         viewModel.renderViewData(tableView: tableView)
-        DispatchQueue.main.async {
+        Task { @MainActor in
             self.searchController.searchBar.text = nil
             self.searchLabel.isHidden = true
         }

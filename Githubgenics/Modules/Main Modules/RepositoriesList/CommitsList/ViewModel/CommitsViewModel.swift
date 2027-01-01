@@ -87,7 +87,7 @@ class CommitsViewModel {
                 ) { [weak self] result in
                     switch result {
                     case .success(let result):
-                        DispatchQueue.main.async {
+                        Task { @MainActor in
                             if result.isEmpty == false {
                                 self?.commits.append(contentsOf: result)
                                 tableView.reloadData()

@@ -13,6 +13,11 @@ class SplashViewController: CommonViews {
 
     let animationView = LottieAnimationView()
     static let animation = "loadingspinner"
+    private var transitionTask: Task<Void, Never>?
+
+    deinit {
+        transitionTask?.cancel()
+    }
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -36,8 +41,10 @@ class SplashViewController: CommonViews {
     }
 
     func handleAnimation() {
-        DispatchQueue.main.asyncAfter(deadline: .now() + 2) { [weak self] in
-            guard let self else { return }
+        transitionTask?.cancel()
+        transitionTask = Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .seconds(2))
+            guard !Task.isCancelled, let self else { return }
             if self.isLoggedIn {
                 let tabBarView = TabBarViewController.instaintiate(on: .tabBarView)
                 self.navigationController?.pushViewController(tabBarView, animated: true)

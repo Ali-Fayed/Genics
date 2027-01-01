@@ -45,7 +45,7 @@ class PublicReposViewModel {
             switch result {
             case .success(let result):
                 self?.repositoryModel = result
-                DispatchQueue.main.async {
+                Task { @MainActor in
                     loadingSpinner.dismiss()
                     tableView.reloadData()
                     if self?.repositoryModel.isEmpty == true {
@@ -76,7 +76,7 @@ class PublicReposViewModel {
                 ) { [weak self] result in
                     switch result {
                     case .success(let result):
-                        DispatchQueue.main.async {
+                        Task { @MainActor in
                             if result.isEmpty == false {
                                 self?.repositoryModel.append(contentsOf: result)
                                 tableView.reloadData()

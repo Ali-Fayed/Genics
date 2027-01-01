@@ -105,7 +105,7 @@ class UsersViewController: CommonViews {
 extension UsersViewController: UISearchBarDelegate {
     // animation when click on search bar and push searchBar to navbar headerView
     func searchBarTextDidBeginEditing(_ searchBar: UISearchBar) {
-        DispatchQueue.main.async {
+        Task { @MainActor in
             self.viewModel.pageNo = 1
             self.tableView.reloadData()
             self.recentSearchTable.reloadData()
@@ -145,7 +145,7 @@ extension UsersViewController: UISearchBarDelegate {
     // canel and return to man view and return searchBar to tableHeader
     func searchBarCancelButtonClicked(_ searchBar: UISearchBar) {
         viewModel.fetchUsers(tableView: tableView, searchController: searchController, loadingIndicator: loadingSpinner, query: "a")
-        DispatchQueue.main.async {
+        Task { @MainActor in
             self.searchController.searchBar.text = nil
             self.recentSearchTable.isHidden = true
             self.tableView.isHidden = false
