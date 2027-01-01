@@ -161,6 +161,7 @@
 		EAFD8FD226006B92008ABA1E /* Issues.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAFD8FD126006B92008ABA1E /* Issues.swift */; };
 		EAFD8FD626008AE2008ABA1E /* GithubViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAFD8FD526008AE2008ABA1E /* GithubViewController.swift */; };
 		F113CC1C8D100574C464C881 /* LocalizationAndConfigTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 452F107843AB4C24309FD110 /* LocalizationAndConfigTests.swift */; };
+		F7A73595B39A1F70924319CC /* JGProgressHUD in Frameworks */ = {isa = PBXBuildFile; productRef = 81AE0C1C528ACC27C5C1FBA2 /* JGProgressHUD */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -354,6 +355,7 @@
 				03F466DC38BA61D88EC02E91 /* IQKeyboardManagerSwift in Frameworks */,
 				211AA3D922246EF4589D7C29 /* Lottie in Frameworks */,
 				A2FB656C60D976822CCE8F0C /* SwiftyJSON in Frameworks */,
+				F7A73595B39A1F70924319CC /* JGProgressHUD in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1551,6 +1553,7 @@
 				F22C3EDFE22394FE7088740B /* IQKeyboardManagerSwift */,
 				F4CEE32E7D8C0D8C48E4EA07 /* Lottie */,
 				C1610C2472092ED5204B33B6 /* SwiftyJSON */,
+				81AE0C1C528ACC27C5C1FBA2 /* JGProgressHUD */,
 			);
 			productName = Githubgenics;
 			productReference = EA566FE525927B9D00596E6A /* Githubgenics.app */;
@@ -1587,6 +1590,7 @@
 				39E5069B94F785F2EEF5EFD7 /* XCRemoteSwiftPackageReference "IQKeyboardManager" */,
 				F7514424AFC93FCF0A9C92C0 /* XCRemoteSwiftPackageReference "lottie-spm" */,
 				DB117492E236D2943EE2A1BC /* XCRemoteSwiftPackageReference "SwiftyJSON" */,
+				9199495AB13980569876DD22 /* XCRemoteSwiftPackageReference "JGProgressHUD" */,
 			);
 			productRefGroup = EA566FE625927B9D00596E6A /* Products */;
 			projectDirPath = "";
@@ -2121,6 +2125,14 @@
 				version = 8.0.1;
 			};
 		};
+		9199495AB13980569876DD22 /* XCRemoteSwiftPackageReference "JGProgressHUD" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/JonasGessner/JGProgressHUD";
+			requirement = {
+				kind = revision;
+				revision = 78d7cd35f1d90ff74fd82e486f2cbe4b24be8cf9;
+			};
+		};
 		B59B6D29621FDEC6C9D78BEA /* XCRemoteSwiftPackageReference "SkeletonView" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/Juanpe/SkeletonView";
@@ -2168,6 +2180,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = CA55CA9E8475D3BD3EA0C5E2 /* XCRemoteSwiftPackageReference "Alamofire" */;
 			productName = Alamofire;
+		};
+		81AE0C1C528ACC27C5C1FBA2 /* JGProgressHUD */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 9199495AB13980569876DD22 /* XCRemoteSwiftPackageReference "JGProgressHUD" */;
+			productName = JGProgressHUD;
 		};
 		A17081A41B17B1083365A619 /* SkeletonView */ = {
 			isa = XCSwiftPackageProductDependency;

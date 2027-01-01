@@ -1,5 +1,5 @@
 {
-  "originHash" : "8812d85d39273a2e1e21726257ded3c5bb2316eb98896eba023df36bcfa7567e",
+  "originHash" : "174ed59d02adda5c314aa0362e4207bff05ccbe6d134ac8e9aa1e22070c54f73",
   "pins" : [
     {
       "identity" : "alamofire",
@@ -80,6 +80,14 @@
       "state" : {
         "revision" : "76f514eba5218bdf67659168ba227c77da5f75fe",
         "version" : "1.0.5"
+      }
+    },
+    {
+      "identity" : "jgprogresshud",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/JonasGessner/JGProgressHUD",
+      "state" : {
+        "revision" : "78d7cd35f1d90ff74fd82e486f2cbe4b24be8cf9"
       }
     },
     {
