@@ -191,7 +191,6 @@
 				DA15FAF49415337C6A483C89 /* Kingfisher */,
 				F22C3EDFE22394FE7088740B /* IQKeyboardManagerSwift */,
 				F4CEE32E7D8C0D8C48E4EA07 /* Lottie */,
-				C1610C2472092ED5204B33B6 /* SwiftyJSON */,
 				81AE0C1C528ACC27C5C1FBA2 /* JGProgressHUD */,
 				CDFD7CC7382F9EF0CA380556 /* SnapKit */,
 				978BF64E7D3FDCFC925639CA /* RxSwift */,
@@ -237,7 +236,6 @@
 				F708DDBBE3B0C26B11A8D5D0 /* XCRemoteSwiftPackageReference "Kingfisher" */,
 				39E5069B94F785F2EEF5EFD7 /* XCRemoteSwiftPackageReference "IQKeyboardManager" */,
 				F7514424AFC93FCF0A9C92C0 /* XCRemoteSwiftPackageReference "lottie-spm" */,
-				DB117492E236D2943EE2A1BC /* XCRemoteSwiftPackageReference "SwiftyJSON" */,
 				9199495AB13980569876DD22 /* XCRemoteSwiftPackageReference "JGProgressHUD" */,
 				91A63CC1E70F07F8266B0C36 /* XCRemoteSwiftPackageReference "SnapKit" */,
 				DF349DDA3FC9B6CF33720EAE /* XCRemoteSwiftPackageReference "RxSwift" */,
@@ -435,14 +433,6 @@
 				version = 1.30.4;
 			};
 		};
-		DB117492E236D2943EE2A1BC /* XCRemoteSwiftPackageReference "SwiftyJSON" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/SwiftyJSON/SwiftyJSON";
-			requirement = {
-				kind = exactVersion;
-				version = 4.3.0;
-			};
-		};
 		DF349DDA3FC9B6CF33720EAE /* XCRemoteSwiftPackageReference "RxSwift" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/ReactiveX/RxSwift";
@@ -524,11 +514,6 @@
 			isa = XCSwiftPackageProductDependency;
 			package = B59B6D29621FDEC6C9D78BEA /* XCRemoteSwiftPackageReference "SkeletonView" */;
 			productName = SkeletonView;
-		};
-		C1610C2472092ED5204B33B6 /* SwiftyJSON */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = DB117492E236D2943EE2A1BC /* XCRemoteSwiftPackageReference "SwiftyJSON" */;
-			productName = SwiftyJSON;
 		};
 		CDFD7CC7382F9EF0CA380556 /* SnapKit */ = {
 			isa = XCSwiftPackageProductDependency;

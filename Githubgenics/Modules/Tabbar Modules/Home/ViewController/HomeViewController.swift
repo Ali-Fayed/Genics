@@ -7,7 +7,6 @@
 //
 
 import UIKit
-import SwiftyJSON
 import SafariServices
 
 class HomeViewController: CommonViews {

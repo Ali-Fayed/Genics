@@ -7,7 +7,6 @@
 //
 
 import UIKit
-import SwiftyJSON
 import CoreData
 import SafariServices
 
