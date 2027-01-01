@@ -18,4 +18,8 @@ target 'Githubgenics' do
 #  pod 'SwiftLint'
   pod 'RxSwift', '6.2.0'
   pod 'RxCocoa', '6.2.0'
+
+  target 'GithubgenicsTests' do
+    inherit! :search_paths
+  end
 end

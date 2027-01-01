@@ -33,10 +33,9 @@ fi
 
 echo "Using simulator: $SIM_ID"
 
-xcodebuild build \
+xcodebuild test \
   -workspace Githubgenics.xcworkspace \
   -scheme Githubgenics \
   -destination "platform=iOS Simulator,id=$SIM_ID" \
-  CODE_SIGNING_ALLOWED=NO \
   IPHONEOS_DEPLOYMENT_TARGET=15.0 \
   -quiet

@@ -1,0 +1,48 @@
+//
+//  LocalizationAndConfigTests.swift
+//  Githubgenics
+//
+//  Created by Ali Fayed on 01/01/2027.
+//  Copyright © 2027 Githubgenics. All rights reserved.
+//
+
+import Foundation
+import Testing
+@testable import Githubgenics
+
+struct LocalizationAndConfigTests {
+
+    @Test("App bundle preserves bundle identifier, OAuth URL scheme, and photo library permission description")
+    func bundleMetadataPreserved() throws {
+        let bundle = Bundle(for: AppDelegate.self)
+        #expect(bundle.bundleIdentifier == "comm.product.Genics")
+
+        let photoPermission = bundle.object(forInfoDictionaryKey: "NSPhotoLibraryAddUsageDescription") as? String
+        #expect(photoPermission?.isEmpty == false)
+
+        let urlTypes = bundle.object(forInfoDictionaryKey: "CFBundleURLTypes") as? [[String: Any]] ?? []
+        let schemes = urlTypes.flatMap { $0["CFBundleURLSchemes"] as? [String] ?? [] }
+        #expect(schemes.contains("githubgenicapp"))
+    }
+
+    @Test("English and Arabic localization tables exist in the app bundle")
+    func localizationTablesExist() {
+        let bundle = Bundle(for: AppDelegate.self)
+        #expect(bundle.path(forResource: "Localizable", ofType: "strings", inDirectory: nil, forLocalization: "en") != nil)
+        #expect(bundle.path(forResource: "Localizable", ofType: "strings", inDirectory: nil, forLocalization: "ar") != nil)
+        #expect(Titles.homeViewTitle.isEmpty == false)
+        #expect(Messages.internetError.isEmpty == false)
+    }
+
+    @Test("HomeViewModel populates expected home feature rows and search option rows")
+    @MainActor
+    func homeViewModelRows() {
+        let viewModel = HomeViewModel()
+        viewModel.initHomeTableCellData()
+        viewModel.initSearchOptionsTableCellData()
+        #expect(viewModel.numberOfHomeTableCells == 4)
+        #expect(viewModel.numberOfSearchOptionsCells == 3)
+        #expect(viewModel.getHomeCellViewModel(at: IndexPath(row: 0, section: 0)).cellHeader == Titles.usersViewTitle)
+        #expect(viewModel.getSearchOptionsCellViewModel(at: IndexPath(row: 1, section: 0)).cellHeader == Titles.repositoriesViewTitle)
+    }
+}
