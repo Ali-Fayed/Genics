@@ -1,5 +1,5 @@
 {
-  "originHash" : "d1e5b2f5c4bc016922f564d0fdd4830685d7b94aa8f5f5006dda753ab7fdde9a",
+  "originHash" : "8812d85d39273a2e1e21726257ded3c5bb2316eb98896eba023df36bcfa7567e",
   "pins" : [
     {
       "identity" : "alamofire",
@@ -107,6 +107,15 @@
       "state" : {
         "revision" : "739a4f5d78731bebc48811c75fa9e1f4c4cef23e",
         "version" : "1.30.4"
+      }
+    },
+    {
+      "identity" : "swiftyjson",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/SwiftyJSON/SwiftyJSON",
+      "state" : {
+        "revision" : "2b6054efa051565954e1d2b9da831680026cd768",
+        "version" : "4.3.0"
       }
     }
   ],

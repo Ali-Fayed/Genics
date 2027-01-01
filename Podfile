@@ -6,7 +6,6 @@ target 'Githubgenics' do
 
   # Pods for Githubgenics
 
-  pod 'SwiftyJSON', '~> 4.0'
   pod 'JGProgressHUD'
   pod 'SnapKit', '~> 5.0.0'
 #  pod 'SwiftLint'

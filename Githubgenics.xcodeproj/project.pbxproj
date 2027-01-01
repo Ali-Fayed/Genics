@@ -19,6 +19,7 @@
 		65080ECF28C419FFB11726A5 /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = 2CE36136B44275AA40AA9CFE /* Alamofire */; };
 		82833AE479091B7F3454D788 /* Pods_GithubgenicsTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8EC02E96E281528BC31ABE03 /* Pods_GithubgenicsTests.framework */; };
 		A02AF762BA86A1701EB2B8C4 /* AppLogger.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3679C7BCA2C4EE867C4740C /* AppLogger.swift */; };
+		A2FB656C60D976822CCE8F0C /* SwiftyJSON in Frameworks */ = {isa = PBXBuildFile; productRef = C1610C2472092ED5204B33B6 /* SwiftyJSON */; };
 		C0CED4A703F8EF11DF192B50 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = DA15FAF49415337C6A483C89 /* Kingfisher */; };
 		C63AE77EA79BA4F63C06202B /* SkeletonView in Frameworks */ = {isa = PBXBuildFile; productRef = A17081A41B17B1083365A619 /* SkeletonView */; };
 		CACF306B7423E119C5E983E5 /* SafetyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DE98A0D8D0B800F1078F232 /* SafetyTests.swift */; };
@@ -352,6 +353,7 @@
 				C0CED4A703F8EF11DF192B50 /* Kingfisher in Frameworks */,
 				03F466DC38BA61D88EC02E91 /* IQKeyboardManagerSwift in Frameworks */,
 				211AA3D922246EF4589D7C29 /* Lottie in Frameworks */,
+				A2FB656C60D976822CCE8F0C /* SwiftyJSON in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1548,6 +1550,7 @@
 				DA15FAF49415337C6A483C89 /* Kingfisher */,
 				F22C3EDFE22394FE7088740B /* IQKeyboardManagerSwift */,
 				F4CEE32E7D8C0D8C48E4EA07 /* Lottie */,
+				C1610C2472092ED5204B33B6 /* SwiftyJSON */,
 			);
 			productName = Githubgenics;
 			productReference = EA566FE525927B9D00596E6A /* Githubgenics.app */;
@@ -1583,6 +1586,7 @@
 				F708DDBBE3B0C26B11A8D5D0 /* XCRemoteSwiftPackageReference "Kingfisher" */,
 				39E5069B94F785F2EEF5EFD7 /* XCRemoteSwiftPackageReference "IQKeyboardManager" */,
 				F7514424AFC93FCF0A9C92C0 /* XCRemoteSwiftPackageReference "lottie-spm" */,
+				DB117492E236D2943EE2A1BC /* XCRemoteSwiftPackageReference "SwiftyJSON" */,
 			);
 			productRefGroup = EA566FE625927B9D00596E6A /* Products */;
 			projectDirPath = "";
@@ -2133,6 +2137,14 @@
 				version = 5.11.2;
 			};
 		};
+		DB117492E236D2943EE2A1BC /* XCRemoteSwiftPackageReference "SwiftyJSON" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/SwiftyJSON/SwiftyJSON";
+			requirement = {
+				kind = exactVersion;
+				version = 4.3.0;
+			};
+		};
 		F708DDBBE3B0C26B11A8D5D0 /* XCRemoteSwiftPackageReference "Kingfisher" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/onevcat/Kingfisher";
@@ -2161,6 +2173,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = B59B6D29621FDEC6C9D78BEA /* XCRemoteSwiftPackageReference "SkeletonView" */;
 			productName = SkeletonView;
+		};
+		C1610C2472092ED5204B33B6 /* SwiftyJSON */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DB117492E236D2943EE2A1BC /* XCRemoteSwiftPackageReference "SwiftyJSON" */;
+			productName = SwiftyJSON;
 		};
 		DA15FAF49415337C6A483C89 /* Kingfisher */ = {
 			isa = XCSwiftPackageProductDependency;
