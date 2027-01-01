@@ -17,6 +17,7 @@
 		65080ECF28C419FFB11726A5 /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = 2CE36136B44275AA40AA9CFE /* Alamofire */; };
 		82833AE479091B7F3454D788 /* Pods_GithubgenicsTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8EC02E96E281528BC31ABE03 /* Pods_GithubgenicsTests.framework */; };
 		A02AF762BA86A1701EB2B8C4 /* AppLogger.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3679C7BCA2C4EE867C4740C /* AppLogger.swift */; };
+		C0CED4A703F8EF11DF192B50 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = DA15FAF49415337C6A483C89 /* Kingfisher */; };
 		C63AE77EA79BA4F63C06202B /* SkeletonView in Frameworks */ = {isa = PBXBuildFile; productRef = A17081A41B17B1083365A619 /* SkeletonView */; };
 		CACF306B7423E119C5E983E5 /* SafetyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DE98A0D8D0B800F1078F232 /* SafetyTests.swift */; };
 		D3E572E14A4F2FCA8ACABA30 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = C971A6B58D8746B57AC1613F /* PrivacyInfo.xcprivacy */; };
@@ -346,6 +347,7 @@
 				4E32D8F477D7CF1C5E637AAD /* Pods_Githubgenics.framework in Frameworks */,
 				C63AE77EA79BA4F63C06202B /* SkeletonView in Frameworks */,
 				65080ECF28C419FFB11726A5 /* Alamofire in Frameworks */,
+				C0CED4A703F8EF11DF192B50 /* Kingfisher in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1539,6 +1541,7 @@
 			packageProductDependencies = (
 				A17081A41B17B1083365A619 /* SkeletonView */,
 				2CE36136B44275AA40AA9CFE /* Alamofire */,
+				DA15FAF49415337C6A483C89 /* Kingfisher */,
 			);
 			productName = Githubgenics;
 			productReference = EA566FE525927B9D00596E6A /* Githubgenics.app */;
@@ -1571,6 +1574,7 @@
 			packageReferences = (
 				B59B6D29621FDEC6C9D78BEA /* XCRemoteSwiftPackageReference "SkeletonView" */,
 				CA55CA9E8475D3BD3EA0C5E2 /* XCRemoteSwiftPackageReference "Alamofire" */,
+				F708DDBBE3B0C26B11A8D5D0 /* XCRemoteSwiftPackageReference "Kingfisher" */,
 			);
 			productRefGroup = EA566FE625927B9D00596E6A /* Products */;
 			projectDirPath = "";
@@ -2113,6 +2117,14 @@
 				version = 5.11.2;
 			};
 		};
+		F708DDBBE3B0C26B11A8D5D0 /* XCRemoteSwiftPackageReference "Kingfisher" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/onevcat/Kingfisher";
+			requirement = {
+				kind = exactVersion;
+				version = 5.15.8;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -2125,6 +2137,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = B59B6D29621FDEC6C9D78BEA /* XCRemoteSwiftPackageReference "SkeletonView" */;
 			productName = SkeletonView;
+		};
+		DA15FAF49415337C6A483C89 /* Kingfisher */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F708DDBBE3B0C26B11A8D5D0 /* XCRemoteSwiftPackageReference "Kingfisher" */;
+			productName = Kingfisher;
 		};
 /* End XCSwiftPackageProductDependency section */
 

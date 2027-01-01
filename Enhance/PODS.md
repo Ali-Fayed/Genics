@@ -8,7 +8,7 @@ The state is `open`, then `done` once the app builds and works without the pod. 
 |---|---|---|---|---|---|---|
 | P1 | SkeletonView | 1.30.4 | Loading skeleton view (IBDesignable `isSkeletonable` in storyboards/XIBs) | https://github.com/Juanpe/SkeletonView, product SkeletonView. | Migrated to Swift Package `https://github.com/Juanpe/SkeletonView` exact `1.30.4` (product `SkeletonView`), removed from Podfile. | done |
 | P2 | Alamofire | 5.11.2 | HTTP networking & reachability | https://github.com/Alamofire/Alamofire, product Alamofire. A later step replaces it, so only move it here. | Migrated to Swift Package `https://github.com/Alamofire/Alamofire` exact `5.11.2` (product `Alamofire`), removed from Podfile. | done |
-| P3 | Kingfisher | not locked | look in `Pods` | https://github.com/onevcat/Kingfisher, product Kingfisher. A later step replaces it, so only move it here. |  | open |
+| P3 | Kingfisher | 5.15.8 | Remote image downloading & caching | https://github.com/onevcat/Kingfisher, product Kingfisher. A later step replaces it, so only move it here. | Migrated to Swift Package `https://github.com/onevcat/Kingfisher` exact `5.15.8` (product `Kingfisher`), removed from Podfile. | done |
 | P4 | IQKeyboardManagerSwift | not locked | look in `Pods` | https://github.com/hackiftekhar/IQKeyboardManager, product IQKeyboardManagerSwift. A later step replaces it, so only move it here. |  | open |
 | P5 | lottie-ios | not locked | look in `Pods` | https://github.com/airbnb/lottie-spm, product Lottie. |  | open |
 | P6 | SwiftyJSON | not locked | look in `Pods` | https://github.com/SwiftyJSON/SwiftyJSON, product SwiftyJSON. A later step replaces it, so only move it here. |  | open |

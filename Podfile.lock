@@ -38,9 +38,6 @@ PODS:
   - IQTextView (1.0.5):
     - IQKeyboardToolbar/Placeholderable
   - JGProgressHUD (2.2)
-  - Kingfisher (5.15.8):
-    - Kingfisher/Core (= 5.15.8)
-  - Kingfisher/Core (5.15.8)
   - lottie-ios (4.6.0)
   - RxCocoa (6.2.0):
     - RxRelay (= 6.2.0)
@@ -54,7 +51,6 @@ PODS:
 DEPENDENCIES:
   - IQKeyboardManagerSwift
   - JGProgressHUD
-  - Kingfisher (~> 5.15.8)
   - lottie-ios
   - RxCocoa (= 6.2.0)
   - RxSwift (= 6.2.0)
@@ -72,7 +68,6 @@ SPEC REPOS:
     - IQTextInputViewNotification
     - IQTextView
     - JGProgressHUD
-    - Kingfisher
     - lottie-ios
     - RxCocoa
     - RxRelay
@@ -90,7 +85,6 @@ SPEC CHECKSUMS:
   IQTextInputViewNotification: 3b9fb27a16e7ee8958cc9092cfb07a1a9e1fd559
   IQTextView: ae13b4922f22e6f027f62c557d9f4f236b19d5c7
   JGProgressHUD: d83d7a981b85d11205e19ff8ad5bb9c40571c847
-  Kingfisher: a3c03d702433fa6cfedabb2bddbe076fb8f2e902
   lottie-ios: 8f959969761e9c45d70353667d00af0e5b9cadb3
   RxCocoa: 4baf94bb35f2c0ab31bc0cb9f1900155f646ba42
   RxRelay: e72dbfd157807478401ef1982e1c61c945c94b2f
@@ -98,6 +92,6 @@ SPEC CHECKSUMS:
   SnapKit: 97b92857e3df3a0c71833cce143274bf6ef8e5eb
   SwiftyJSON: 6faa0040f8b59dead0ee07436cbf76b73c08fd08
 
-PODFILE CHECKSUM: 9b06a1da877c7d2934c2c4175b0c38198d1d9abb
+PODFILE CHECKSUM: 1d76189c16d1b80ba8467144a61cdbada83a6ef7
 
 COCOAPODS: 1.16.2
