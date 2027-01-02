@@ -46,7 +46,7 @@ Our rules, in this file and in `STANDARDS.md`, count for this work and afterward
 
 ## Steps
 
-- [ ] **1. Know that it works** Read `STANDARDS.md` in the app's main folder, `FINDINGS.md` and `EXAMPLE-GUIDE.md`. Build the app and run its tests before you change anything. The app uses CocoaPods: when the folder `Pods` is missing, run `pod install` first, and build the workspace. Write the commands into `Enhance/build.sh`: it builds the app, runs all tests without a question or a window, uses `set -euo pipefail`, looks for a simulator that is installed, and ends with an error when something fails. Write the result under "Notes". If the original build fails, record the failure in `Enhance/QUESTION.md` and stop. Never repair the baseline silently.
+- [x] **1. Know that it works** Read `STANDARDS.md` in the app's main folder, `FINDINGS.md` and `EXAMPLE-GUIDE.md`. Build the app and run its tests before you change anything. The app uses CocoaPods: when the folder `Pods` is missing, run `pod install` first, and build the workspace. Write the commands into `Enhance/build.sh`: it builds the app, runs all tests without a question or a window, uses `set -euo pipefail`, looks for a simulator that is installed, and ends with an error when something fails. Write the result under "Notes". If the original build fails, record the failure in `Enhance/QUESTION.md` and stop. Never repair the baseline silently.
 - [ ] **2. Draw the map** Read the code. Write `Enhance/MAP.md`: what the app does, its screens, how they open, where its data is saved, what it loads from where, and for each file its new place. Correct what `FINDINGS.md` got wrong. Give me a short version and go on.
 - [ ] **3. Write down what goes in and comes out** Write `Enhance/BEHAVIOUR.md`: what goes into the app and what comes out today, so we can prove that nothing broke. It is one table, `| ID | Where | What goes in | What comes out | Saved or sent | How it is checked | State |`, with the IDs `B1`, `B2` and so on. Write one row for each thing a person, a server or the system can do: every button, field, gesture and way to open a screen, every link, notification, widget, permission and purchase, every request with its method, address, headers, body and answer, every saved value with its name, type and place, and what happens with no connection, an empty list, a wrong answer and an old saved version. Read it from the code, and try it in the simulator where you can. "How it is checked" names a test, or the steps to do by hand. The state is `open` until you checked the row, then `ok`.
 - [ ] **4. Protect what works** Write tests that describe what the most important logic does today, before you move it: money, dates, saving, signing in, and whatever this app is about. They have to pass without changing the code. Begin with the rows of `Enhance/BEHAVIOUR.md` that matter most, and write the name of each test into its row. Requests are tested with the answers a server really gives, without calling it.
@@ -89,3 +89,20 @@ Our rules, in this file and in `STANDARDS.md`, count for this work and afterward
 ## Notes
 
 Write the commands, results, decisions and open questions here.
+
+### Step 1 — Baseline & Repair Decision
+- **Decision (from `QUESTION.md`):** Repaired the unmodified baseline so it compiles on Xcode 27.3 (`27C47`) using `sh Enhance/finish-step.sh repair`, preserving all app behaviour:
+  - Raised `IPHONEOS_DEPLOYMENT_TARGET` from `14.1` to `15.0` in `Githubgenics.xcodeproj` and `Podfile` (`post_install`), then ran `pod install --no-repo-update` (`Podfile.lock` versions unchanged).
+  - Removed stale `DeepLinkURLDestnation.swift` reference from `Githubgenics.xcodeproj/project.pbxproj`.
+  - Added `import Foundation` to `RequestRouter .swift` and `RequestInterceptor.swift`.
+  - Updated `AnimationView`/`Animation` to `LottieAnimationView`/`LottieAnimation` in `SplashViewController.swift`, and `IQKeyboardManager.shared.enable`/`shouldResignOnTouchOutside` to `isEnabled`/`resignOnTouchOutside` in `AppDelegate.swift`.
+- **Baseline Evidence:**
+  - **Git revision:** `0e2d3cdd781848a192e3dfbf14382f1a54d98c57` (repair commit `0e2d3cd` on `stack-smith/enhance-20270102-053036`)
+  - **Xcode:** Xcode 27.3 (`27C47`)
+  - **Targets:** `Githubgenics` (app, `PRODUCT_BUNDLE_IDENTIFIER = comm.product.Genics`), `Pods-Githubgenics` (10 CocoaPods dependencies, 18 Pod targets)
+  - **Configurations:** `Debug`, `Release`
+  - **Destination:** `platform=iOS Simulator` (auto-selected available iPhone simulator via `Enhance/build.sh`)
+  - **Signing:** Automatic (Simulator: `Sign to Run Locally`)
+  - **Existing warnings:** 25 compiler/build warnings
+  - **Test counts:** 0 (no test targets exist yet)
+  - **Command:** `bash Enhance/build.sh` → `** BUILD SUCCEEDED **`
