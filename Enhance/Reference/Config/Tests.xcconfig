@@ -1,0 +1,7 @@
+// Unit tests. Everything else comes from the project.
+PRODUCT_NAME = GenicsTests
+PRODUCT_BUNDLE_IDENTIFIER = $(APP_BUNDLE_IDENTIFIER).tests
+INFOPLIST_FILE =
+LD_RUNPATH_SEARCH_PATHS = $(inherited) @loader_path/Frameworks
+TEST_HOST = $(BUILT_PRODUCTS_DIR)/Genics.app/Genics
+BUNDLE_LOADER = $(TEST_HOST)

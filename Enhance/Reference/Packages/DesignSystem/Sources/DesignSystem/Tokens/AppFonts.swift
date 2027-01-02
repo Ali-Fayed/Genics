@@ -1,0 +1,15 @@
+//
+//  AppFonts.swift
+//  Genics
+//
+//  Created by Ali Fayed on 02/01/2027.
+//  Copyright © 2027 Genics. All rights reserved.
+//
+
+import SwiftUI
+
+/// Every font in the app. All of them follow the user's text size.
+public enum AppFonts {
+    public static let title = Font.largeTitle.bold()
+    public static let body = Font.body
+}

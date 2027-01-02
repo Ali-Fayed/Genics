@@ -1,0 +1,12 @@
+#include "Shared.xcconfig"
+
+ONLY_ACTIVE_ARCH = YES
+ENABLE_TESTABILITY = YES
+DEBUG_INFORMATION_FORMAT = dwarf
+SWIFT_OPTIMIZATION_LEVEL = -Onone
+SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG
+GCC_OPTIMIZATION_LEVEL = 0
+COPY_PHASE_STRIP = NO
+
+// The server for Debug builds, such as api.example.com/v1. Leave out https://, because // starts a comment here. The example uses GitHub.
+API_HOST = api.github.com

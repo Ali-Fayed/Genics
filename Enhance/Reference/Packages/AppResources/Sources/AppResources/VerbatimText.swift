@@ -1,0 +1,20 @@
+//
+//  VerbatimText.swift
+//  Genics
+//
+//  Created by Ali Fayed on 02/01/2027.
+//  Copyright © 2027 Genics. All rights reserved.
+//
+
+import Foundation
+
+/// Text that is never translated, such as a version number.
+public struct VerbatimText: LocalizedText {
+    private let string: String
+
+    public init(_ string: String) {
+        self.string = string
+    }
+
+    public func text(in locale: Locale) -> String { string }
+}
