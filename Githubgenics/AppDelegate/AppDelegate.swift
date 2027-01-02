@@ -19,8 +19,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         print(NSSearchPathForDirectoriesInDomains(.documentDirectory, .userDomainMask, true).last! as String)
         GitNetworkMonitor.shared.startMonitoring()
         GitNetwrokReachability.shared.startNetworkMonitoring()
-        IQKeyboardManager.shared.enable = true
-        IQKeyboardManager.shared.shouldResignOnTouchOutside = true
+        IQKeyboardManager.shared.isEnabled = true
+        IQKeyboardManager.shared.resignOnTouchOutside = true
         window?.overrideUserInterfaceStyle = .dark
         return true
     }

@@ -87,7 +87,6 @@
 		EAA588C4271B0D3700F98A60 /* APIError.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAA588C3271B0D3700F98A60 /* APIError.swift */; };
 		EAA588C7271B47E400F98A60 /* CustomFailScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAA588C6271B47E400F98A60 /* CustomFailScreen.swift */; };
 		EAA588CB271B481800F98A60 /* CustomFailScreen.xib in Resources */ = {isa = PBXBuildFile; fileRef = EAA588C9271B481800F98A60 /* CustomFailScreen.xib */; };
-		EAA588CF271B4A3000F98A60 /* DeepLinkURLDestnation.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAA588CE271B4A3000F98A60 /* DeepLinkURLDestnation.swift */; };
 		EAA588D1271B4AC100F98A60 /* AppDeepLinks.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAA588D0271B4AC100F98A60 /* AppDeepLinks.swift */; };
 		EAA588D3271B4B6100F98A60 /* CustomViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAA588D2271B4B6100F98A60 /* CustomViews.swift */; };
 		EAA710F525BD4707004D7E21 /* NetworkingManger.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAA710F425BD4707004D7E21 /* NetworkingManger.swift */; };
@@ -233,7 +232,6 @@
 		EAA588C5271B3A0B00F98A60 /* Githubgenics.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Githubgenics.entitlements; sourceTree = "<group>"; };
 		EAA588C6271B47E400F98A60 /* CustomFailScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomFailScreen.swift; sourceTree = "<group>"; };
 		EAA588C9271B481800F98A60 /* CustomFailScreen.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = CustomFailScreen.xib; sourceTree = "<group>"; };
-		EAA588CE271B4A3000F98A60 /* DeepLinkURLDestnation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = DeepLinkURLDestnation.swift; path = ../../../../../../Downloads/DeepLinkURLDestnation.swift; sourceTree = "<group>"; };
 		EAA588D0271B4AC100F98A60 /* AppDeepLinks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDeepLinks.swift; sourceTree = "<group>"; };
 		EAA588D2271B4B6100F98A60 /* CustomViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomViews.swift; sourceTree = "<group>"; };
 		EAA710F425BD4707004D7E21 /* NetworkingManger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkingManger.swift; sourceTree = "<group>"; };
@@ -1045,7 +1043,6 @@
 		EAA588CD271B4A1700F98A60 /* DeepLink */ = {
 			isa = PBXGroup;
 			children = (
-				EAA588CE271B4A3000F98A60 /* DeepLinkURLDestnation.swift */,
 			);
 			path = DeepLink;
 			sourceTree = "<group>";
@@ -1591,7 +1588,6 @@
 				EA1EABDA2620E278001CE23F /* OVC TableView.swift in Sources */,
 				EADCFE19261EA9B400E8A1A3 /* CM TableView.swift in Sources */,
 				EA50D2B825FD6F7800EE32F8 /* GitEntities.swift in Sources */,
-				EAA588CF271B4A3000F98A60 /* DeepLinkURLDestnation.swift in Sources */,
 				EAB2AD1325BBF573001B6DD7 /* SearchHistory+CoreDataClass.swift in Sources */,
 				EA000B6D25ED4E76005EF5D0 /* SearchHistoryCell.swift in Sources */,
 				EADCFDD9261E71DC00E8A1A3 /* ProfileViewModel.swift in Sources */,
@@ -1746,7 +1742,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 14.1;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -1802,7 +1798,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 14.1;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;

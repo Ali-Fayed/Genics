@@ -41,5 +41,8 @@
     "legacyGroups": 120
   },
   "branch": "main",
-  "plan": "1798860636864163000"
+  "plan": "1798860636864163000",
+  "repairs": [
+    "Raised deployment target from 14.1 to 15.0 for Xcode 27.3 compatibility, removed missing DeepLinkURLDestnation.swift reference, added missing Foundation imports in RequestRouter .swift and RequestInterceptor.swift, and updated Lottie and IQKeyboardManagerSwift renamed APIs in SplashViewController.swift and AppDelegate.swift."
+  ]
 }

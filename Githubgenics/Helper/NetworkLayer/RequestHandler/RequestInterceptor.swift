@@ -5,6 +5,7 @@
 //  Created by Ali Fayed on 31/01/2021.
 //
 
+import Foundation
 import Alamofire
 
 class RequestIntercptor: RequestInterceptor {

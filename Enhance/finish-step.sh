@@ -2,6 +2,7 @@
 # Finishes one step of Enhance/PLAN.md: checks the rules, builds and tests the app, ticks the step, and commits what is in this app's folder.
 # Use it in the app's folder: sh Enhance/finish-step.sh 3 "What changed, in one sentence"
 # To build and test the last commit once more, without a new one: sh Enhance/finish-step.sh check
+# When the app didn't build before the plan: sh Enhance/finish-step.sh repair "What was broken, and what repaired it"
 set -u
 cd "$(dirname "$0")/.." || exit 2
 number="${1:-}"
@@ -28,7 +29,9 @@ if [ -n "$origin" ] && git cat-file -e "$origin:./Enhance/verify.py" 2>/dev/null
   export STACK_SMITH_RESULTS
   trap 'rm -rf "$STACK_SMITH_RESULTS"' EXIT
   git diff --quiet "$origin" -- Enhance/verify.py || { echo "Restore Enhance/verify.py." >&2; exit 2; }
+  if [ "$number" = repair ]; then echo "1 0" > "$STACK_SMITH_RESULTS/stage"; else
   python3 Enhance/verify.py before "$number" > "$STACK_SMITH_RESULTS/stage" || { cat "$STACK_SMITH_RESULTS/stage" >&2; exit 1; }
+  fi
 fi
 check_rules() {
   if grep -q '^- \*\*Rename target:' "$plan" || git show HEAD:./Enhance/PLAN.md | grep -q '^- \*\*Rename target:'; then
@@ -134,7 +137,19 @@ build_and_test() {
   log="$(place stack-smith-build.log)"
   started="$(date +%s)"
   { bash Enhance/build.sh 2>&1; echo "$?" > "$log.end"; } | tee "$log"
-  [ "$(cat "$log.end")" = "0" ] || { echo "The app doesn't build, or a test fails. Repair it and run this again. Nothing was committed." >&2; return 1; }
+  if [ "$(cat "$log.end")" != "0" ]; then
+    echo "The app doesn't build, or a test fails. Repair it and run this again. Nothing was committed." >&2
+    if [ "$number" = 1 ]; then
+      git rev-parse HEAD > "$(place stack-smith-broken)"
+      cat >&2 <<'REPAIR_HELP'
+If Enhance/build.sh is right and the app itself was broken before this plan, repair it now and go on. Don't stop and don't ask, also when step 1 of the plan says so:
+1. Repair only what keeps it from building or its tests from running: run pod install or resolve the packages, raise a deployment target to the lowest one this Xcode accepts, add a missing import, use the new name of a renamed API, remove a reference to a file that exists nowhere. Change nothing else, and never weaken or delete a test.
+2. Run: sh Enhance/finish-step.sh repair "What was broken, and what repaired it". It builds, tests and commits the repairs on their own. The repaired app is then what the work is compared with.
+3. Delete Enhance/QUESTION.md if it was about this, and finish step 1.
+REPAIR_HELP
+    fi
+    return 1
+  fi
   after="$(tree_now)" || return 1
   if [ "$tested" != "$after" ]; then
     echo "Building changed these files, so what was tested is not what is here now:" >&2
@@ -144,7 +159,7 @@ build_and_test() {
   fi
   if $strict; then
     verified_tests="$(python3 Enhance/verify.py after "$STACK_SMITH_RESULTS" "$started")" || return 1
-    if [ "$number" != check ]; then
+    if [ "$number" != check ] && [ "$number" != repair ]; then
       cp "$STACK_SMITH_RESULTS/verification.json" Enhance/verification.json || return 1
       # Only the generated evidence file may differ from the tested tree.
       recorded="$(tree_now)" || return 1
@@ -177,6 +192,38 @@ if [ "$number" = check ]; then
   rm -f "$numbers"
   [ "$result" -ne 0 ] || echo "The commit $(git rev-parse --short HEAD) is built and tested."
   exit "$result"
+fi
+# Repairs an app that was broken before the plan. Its commit also changes before.json, so everything later is compared with the app that builds.
+if [ "$number" = repair ]; then
+  case "$(git branch --show-current)" in stack-smith/enhance*) ;; *) echo "This is not the branch of the plan." >&2; exit 2 ;; esac
+  if grep -q '^- \[[xX]\]' "$plan" || [ -n "$(git log --format=%s "$origin..HEAD" | grep '^Step [0-9]')" ]; then echo "Repairs come before step 1. A step is finished already, so repair the app as part of the open step." >&2; exit 2; fi
+  if [ -z "$note" ]; then echo "Say what was broken: sh Enhance/finish-step.sh repair \"What was broken, and what repaired it\"" >&2; exit 2; fi
+  if [ ! -f Enhance/build.sh ]; then echo "Write Enhance/build.sh first." >&2; exit 2; fi
+  if [ "$(cat "$(place stack-smith-broken)" 2>/dev/null)" != "$(git rev-parse HEAD)" ]; then echo "First show that the app is broken without your changes: put them aside with git stash, run sh Enhance/finish-step.sh 1, and take them back with git stash pop." >&2; exit 2; fi
+  if ! git diff --quiet HEAD -- Enhance/before.json Enhance/check.py STANDARDS.md; then echo "Restore Enhance/before.json, Enhance/check.py and STANDARDS.md." >&2; exit 2; fi
+  python3 - <<'REPAIR_PLAN' || { echo "Restore the plan above Notes." >&2; exit 2; }
+import pathlib, subprocess, sys
+steps = lambda text: text.split("\n## Notes\n")[0]
+sys.exit(steps(pathlib.Path("Enhance/PLAN.md").read_text(encoding="utf-8")) != steps(subprocess.check_output(["git", "show", "HEAD:./Enhance/PLAN.md"]).decode("utf-8")))
+REPAIR_PLAN
+  # Step 1 counts these from the repaired app.
+  rm -f Enhance/rules.json Enhance/verification.json
+  build_and_test || { echo "The app is still broken. Nothing was committed." >&2; exit 1; }
+  python3 - "$note" <<'REPAIR_NOTE' || exit 1
+import json, pathlib, sys
+file = pathlib.Path("Enhance/before.json")
+before = json.loads(file.read_text(encoding="utf-8"))
+before["repairs"] = [*before.get("repairs", []), sys.argv[1][:500]]
+file.write_text(json.dumps(before, indent=2), encoding="utf-8")
+REPAIR_NOTE
+  if git add --all -- . && git commit --quiet --message "Repair the app before the plan" --message "$note" -- .; then
+    rm -f "$(place stack-smith-broken)"
+    echo "The app builds again. The repairs are committed as $(git rev-parse --short HEAD). Write them under Notes, and go on with step 1 now."
+    exit 0
+  fi
+  git checkout --quiet HEAD -- Enhance/before.json
+  echo "Git didn't commit. Read its message above." >&2
+  exit 1
 fi
 case "$number" in ''|*[!0-9]*) echo "Say which step: sh Enhance/finish-step.sh 3 \"What changed\"" >&2; exit 2 ;; esac
 case "$(git branch --show-current)" in stack-smith/enhance*) ;; *) echo "This is not the branch of the plan. Switch back to the stack-smith/enhance branch first." >&2; exit 2 ;; esac

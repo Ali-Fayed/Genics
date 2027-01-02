@@ -10,7 +10,7 @@ import Lottie
 
 class SplashViewController: CommonViews {
     
-    let animationView = AnimationView()
+    let animationView = LottieAnimationView()
     static let animation = "loadingspinner"
 
     override func viewDidLoad() {
@@ -25,7 +25,7 @@ class SplashViewController: CommonViews {
     }
         
     private func startAnimation () {
-        animationView.animation = Animation.named(SplashViewController.animation)
+        animationView.animation = LottieAnimation.named(SplashViewController.animation)
         animationView.frame = CGRect(x: 0, y: 0, width: 150, height: 150)
         animationView.center = view.center
         animationView.contentMode = .scaleAspectFit

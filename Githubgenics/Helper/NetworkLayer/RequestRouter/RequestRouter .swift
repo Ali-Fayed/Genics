@@ -5,6 +5,7 @@
 //  Created by Ali Fayed on 18/01/2021.
 //
 
+import Foundation
 import Alamofire
 
 enum GitRequestRouter {
